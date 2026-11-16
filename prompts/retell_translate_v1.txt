@@ -1,0 +1,9 @@
+Translate the following message into {pivot}. Output only the translation.
+
+Message:
+{text}
+---
+Translate the following message into English. Output only the translation.
+
+Message:
+{text}

@@ -1,0 +1,7 @@
+unit: source_family     # seed + both paths + all descendants
+train: 25
+dev: 10
+test: 15
+random_seed: 18
+gold: [dev, test]       # human-annotated
+silver: [train]         # LLM labels, 10% human spot-check

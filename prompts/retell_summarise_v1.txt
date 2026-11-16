@@ -1,0 +1,4 @@
+Summarise the following message in two or three sentences for someone who has not read it. Output only the summary.
+
+Message:
+{text}

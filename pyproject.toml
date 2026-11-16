@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rumor_tracer"
+version = "0.1.0"
+description = "Claim drift detection in telephone-game chains (50.040 NLP, Team 18)"
+requires-python = ">=3.10"
+dependencies = [
+  "pandas>=2.1",
+  "pyyaml>=6.0",
+  "numpy>=1.26",
+  "scikit-learn>=1.4",
+  "torch>=2.2",
+  "transformers>=4.44",
+  "sentence-transformers>=3.0",
+  "scipy>=1.11",
+  "tqdm>=4.66",
+]
+
+[project.optional-dependencies]
+gen = ["accelerate>=0.33", "bitsandbytes>=0.43"]   # local 4-bit Qwen; skip if using an API
+demo = ["gradio>=4.40", "networkx>=3.2"]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+rumor_tracer = "rumor_tracer.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

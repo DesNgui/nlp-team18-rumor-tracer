@@ -1,0 +1,15 @@
+# Per child claim, judged against one reference (parent or root)
+relation:
+  preserved: same fact, possibly reworded
+  contradicted: conflicts with a fact in the reference (number, date, entity, polarity, certainty)
+  added: not stated in the reference (may still be true in the world)
+# Per reference claim with no aligned child claim
+omission:
+  omitted: fact in the reference that the child dropped
+# Derived from the two relations above (needs both references)
+provenance:
+  new_at_hop: changed vs parent
+  inherited: changed vs root, preserved vs parent
+  faithful: preserved vs both
+# Stretch: fine-grained mutation tags
+mutation_tags: [quantity, time, entity, certainty, scope, negation]

@@ -1,0 +1,4 @@
+You read the message below a few minutes ago and are now telling a friend about it from memory, casually, in a short paragraph. Output only what you would say.
+
+Message:
+{text}

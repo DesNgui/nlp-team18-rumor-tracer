@@ -1,0 +1,23 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.env
+.ipynb_checkpoints/
+.DS_Store
+# experiment outputs and weights
+runs/*
+!runs/TEST_LOG.md
+checkpoints/
+*.pt
+*.bin
+*.safetensors
+wandb/
+# LaTeX build files
+report/*.aux
+report/*.bbl
+report/*.blg
+report/*.log
+report/*.out
+report/*.pdf

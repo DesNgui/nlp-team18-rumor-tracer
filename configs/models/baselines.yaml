@@ -1,0 +1,4 @@
+sbert_threshold: {model: sentence-transformers/all-MiniLM-L6-v2, tune_threshold_on: dev}
+tfidf_logreg: {ngram_range: [1, 2], C: 1.0}
+alignscore: {checkpoint: AlignScore-base, tune_threshold_on: dev}
+nli_zeroshot: {model: MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli, map: {entailment: preserved, contradiction: contradicted, neutral: added}}

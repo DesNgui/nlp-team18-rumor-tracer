@@ -1,0 +1,16 @@
+generator:
+  model: Qwen/Qwen2.5-7B-Instruct
+  quantization: 4bit
+  temperature: 0.7
+  top_p: 0.9
+  max_new_tokens: 256
+  fresh_context_per_hop: true     # each hop sees only its parent
+types:                            # prompt files in prompts/
+  paraphrase: retell_paraphrase_v1
+  summarise: retell_summarise_v1
+  retell_from_memory: retell_memory_v1
+  translate_roundtrip: {prompt: retell_translate_v1, pivots: [zh, ms]}
+schedule:
+  hops: 5
+  same_schedule_both_paths: true  # human->AI and AI->AI share one schedule per seed
+  random_seed: 18

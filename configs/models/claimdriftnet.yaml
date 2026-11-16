@@ -1,0 +1,10 @@
+name: claimdriftnet
+encoder: MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli
+context: both
+features: [number_mismatch, date_mismatch, entity_mismatch, negation_flip, hedge_delta, sbert_sim, nli_probs_parent, nli_probs_root]
+heads: [local, cumulative]   # vs parent, vs root
+loss_weights: {local: 1.0, cumulative: 1.0}
+lr: 2.0e-5
+batch_size: 16
+epochs: 5
+seeds: [13, 42, 87]

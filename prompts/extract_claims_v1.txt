@@ -1,0 +1,4 @@
+List every atomic factual claim in the message below. One fact per claim. Keep numbers, dates, names and hedging words (e.g. "may", "most") exactly as written. Do not add facts. Return JSON: {"claims": ["...", "..."]}
+
+Message:
+{text}

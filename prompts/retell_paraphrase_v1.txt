@@ -1,0 +1,4 @@
+Rewrite the following message in your own words, as if passing it on to a colleague. Keep it about the same length. Output only the rewritten message.
+
+Message:
+{text}

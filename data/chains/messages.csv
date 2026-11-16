@@ -1,0 +1,1 @@
+message_id,chain_id,round_index,parent_message_id,author_type,actor_id,transformation_type,text,model_revision,prompt_id,decoding_settings,previous_message_visibility

@@ -120,3 +120,38 @@ def test_api_endpoints(client):
     s = client.get("/api/hops/A_001_h5/score").json()
     assert s["root"]["unsupported_addition"] == 1.0
     assert client.get("/api/hops/nope").status_code == 404
+
+
+def test_fact_tracker_kept_changed_dropped_new():
+    from rumor_tracer.api.facts import compare, extract
+    ref = ("Total employment rose by 11,400 in 2Q 2026, up from 9,400 in 1Q 2026. "
+           "Growth was led by Health & Social Services, according to the Ministry of Manpower.")
+    tgt = ("Jobs grew by 11,400 in the second quarter of 2026, up from 9,400 in the second quarter in 2026. "
+           "Growth was led by health and social sciences, and by 3,000 new hires.")
+    keys = {(f["kind"], f["key"]) for f in extract(ref)}
+    assert {("number", "11400"), ("time", "Q2 2026"), ("time", "Q1 2026"),
+            ("name", "health and social services"), ("name", "ministry of manpower")} <= keys
+    c = compare(ref, tgt)
+    status = {f["ref"]["key"]: f["status"] for f in c["facts"]}
+    assert status["11400"] == "kept" and status["Q2 2026"] == "kept"
+    assert status["Q1 2026"] == "changed"          # 1Q 2026 retold as a second Q2 2026
+    assert status["health and social services"] == "changed"
+    assert status["ministry of manpower"] == "dropped"
+    assert [n["tgt"]["text"] for n in c["new"]] == ["3,000"]
+    changed = next(f for f in c["facts"] if f["ref"]["key"] == "Q1 2026")
+    assert tgt[changed["tgt"]["start"]:changed["tgt"]["end"]] == changed["tgt"]["text"]
+
+
+def test_fact_matrix_endpoint(client):
+    m = client.get("/api/seeds/seed_001/facts").json()
+    keys = [r["key"] for r in m["rows"]]
+    assert "4.9m" in keys and "12" in keys and "2026" in keys
+    a = m["chains"]["A"]
+    assert len(a) == 5 and all(len(col["cells"]) == len(keys) for col in a)
+    twelve = keys.index("12")
+    assert a[0]["cells"][twelve]["status"] == "kept"
+    assert a[4]["cells"][twelve]["status"] != "kept"   # "20 new parks" by hop 5
+    hop = client.get("/api/hops/A_001_h5").json()
+    c = hop["facts_vs_root"]["counts"]
+    assert c["kept"] + c["changed"] + c["dropped"] == len(keys) and c["changed"] >= 1  # $4.9m -> $5m
+    assert hop["facts_vs_parent"]["counts"]["new"] >= 1                                 # "20" new vs hop 4

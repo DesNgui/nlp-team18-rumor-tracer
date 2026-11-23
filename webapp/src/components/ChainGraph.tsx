@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import {
   ReactFlow, Background, Controls, Handle, Position, MarkerType,
   type Node, type Edge, type NodeProps, type ReactFlowInstance,
@@ -8,7 +8,7 @@ import type { HopSummary, SeedDetail } from "../api";
 import { COLOUR_BY_LABEL, hopValue, pct, ramp, type ColourBy } from "../colour";
 
 type HopData = { hop: HopSummary; colour: string; dim: boolean; selected: boolean };
-type RootData = { text: string; words: number; dim: boolean };
+type RootData = { text: string; words: number; selected: boolean };
 type LaneData = { text: string };
 
 function HopNode({ data }: NodeProps<Node<HopData>>) {
@@ -16,8 +16,7 @@ function HopNode({ data }: NodeProps<Node<HopData>>) {
   const who = h.author === "human" ? "Team member" : h.model;
   return (
     <div className={`node${data.dim ? " dim" : ""}${data.selected ? " selected" : ""}`}
-      style={{ ["--c" as string]: data.colour }}
-      title={`${h.row_id}: click to inspect`}>
+      style={{ ["--c" as string]: data.colour }}>
       <Handle type="target" position={Position.Left} />
       <div className="h"><span>Hop {h.hop}</span><span className="who">{who}</span></div>
       <div className="k"><span>Wording kept</span><b>{pct(h.root_similarity)}</b></div>
@@ -30,7 +29,7 @@ function HopNode({ data }: NodeProps<Node<HopData>>) {
 
 function RootNode({ data }: NodeProps<Node<RootData>>) {
   return (
-    <div className={`node root${data.dim ? " dim" : ""}`}>
+    <div className={`node root${data.selected ? " selected" : ""}`}>
       <div className="h"><span>Original</span><span className="who">{data.words} words</span></div>
       <div className="snip">{data.text}</div>
       <Handle type="source" position={Position.Right} />
@@ -44,13 +43,16 @@ function LaneNode({ data }: NodeProps<Node<LaneData>>) {
 
 const nodeTypes = { hop: HopNode, root: RootNode, lane: LaneNode };
 
-const X0 = 260, DX = 215, LANE_Y = { A: 0, B: 250 } as const;
-const LANE_NAME = { A: "Chain A: a team member retells it first, then AI", B: "Chain B: AI from the start" };
+const X0 = 268, DX = 216, LANE_Y = { A: 0, B: 256 } as const;
+const LANE_NAME = { A: "Chain A · team member first", B: "Chain B · AI only" };
+const EDGE_LIVE = "#4b535b", EDGE_IDLE = "#d6d5d0";
 
-export default function ChainGraph({ detail, selected, onSelect }: {
+export default function ChainGraph({ detail, selected, onSelect, lead, footer }: {
   detail: SeedDetail;
   selected: string | null;
   onSelect: (rowId: string) => void;
+  lead: ReactNode;
+  footer?: ReactNode;
 }) {
   const [colourBy, setColourBy] = useState<ColourBy>("root_similarity");
   const [step, setStep] = useState(5);
@@ -59,16 +61,13 @@ export default function ChainGraph({ detail, selected, onSelect }: {
   const box = useRef<HTMLDivElement | null>(null);
   const flow = useRef<ReactFlowInstance | null>(null);
 
-  // keep the whole chain in view when the panel beside it opens or the window resizes
+  // keep the whole chain in view when the window resizes
   useEffect(() => {
     if (!box.current) return;
-    const ro = new ResizeObserver(() => flow.current?.fitView({ padding: 0.12 }));
+    const ro = new ResizeObserver(() => flow.current?.fitView({ padding: 0.1 }));
     ro.observe(box.current);
     return () => ro.disconnect();
   }, []);
-
-  // restart view when the seed changes
-  useEffect(() => { setStep(5); setPlaying(false); }, [detail.source.seed_id]);
 
   useEffect(() => {
     if (!playing) return;
@@ -86,7 +85,7 @@ export default function ChainGraph({ detail, selected, onSelect }: {
   const { nodes, edges } = useMemo(() => {
     const nodes: Node[] = [{
       id: "root", type: "root", position: { x: 0, y: 105 },
-      data: { text: detail.source.root_text, words: detail.source.root_text.split(/\s+/).length, dim: false },
+      data: { text: detail.source.root_text, words: detail.source.root_text.split(/\s+/).length, selected: selected === "root" },
     }];
     const edges: Edge[] = [];
     (["A", "B"] as const).forEach((lane) => {
@@ -106,8 +105,8 @@ export default function ChainGraph({ detail, selected, onSelect }: {
         edges.push({
           id: `${prev}->${h.row_id}`, source: prev, target: h.row_id,
           animated: travelling,
-          style: { stroke: live ? "#4a5866" : "#dde3e8", strokeWidth: travelling ? 2.5 : 1.5 },
-          markerEnd: { type: MarkerType.ArrowClosed, color: live ? "#4a5866" : "#dde3e8" },
+          style: { stroke: live ? EDGE_LIVE : EDGE_IDLE, strokeWidth: travelling ? 2.5 : 1.5 },
+          markerEnd: { type: MarkerType.ArrowClosed, color: live ? EDGE_LIVE : EDGE_IDLE },
         });
         prev = h.row_id;
       });
@@ -116,35 +115,38 @@ export default function ChainGraph({ detail, selected, onSelect }: {
   }, [detail, colourBy, step, playing, selected]);
 
   return (
-    <div className="graph-wrap">
-      <div className="graph-tools">
-        <button className="play" onClick={play} disabled={playing}>
-          {playing ? `Passing on… hop ${step}` : "Play the chain"}
-        </button>
-        <label>
-          Colour hops by
-          <select value={colourBy} onChange={(e) => setColourBy(e.target.value as ColourBy)}>
+    <div className="stage-inner">
+      <div className="stage-bar">
+        {lead}
+        <div className="stage-tools">
+          <label className="sr-only" htmlFor="colour-by">Colour hops by</label>
+          <select id="colour-by" className="input" value={colourBy} onChange={(e) => setColourBy(e.target.value as ColourBy)}>
             {Object.entries(COLOUR_BY_LABEL).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
           </select>
-        </label>
-        <div className="legend" aria-hidden>
-          <span>drifted</span><span className="ramp" /><span>faithful</span>
+          <button className="btn btn--primary" onClick={play} disabled={playing}>
+            <svg viewBox="0 0 14 14" aria-hidden><path d="M3 1.8v10.4L12 7z" fill="currentColor" /></svg>
+            {playing ? <span className="num">Hop {step}</span> : "Play chain"}
+          </button>
         </div>
       </div>
       <div className="graph" ref={box}>
         <ReactFlow
           nodes={nodes} edges={edges} nodeTypes={nodeTypes}
-          fitView fitViewOptions={{ padding: 0.12 }}
+          fitView fitViewOptions={{ padding: 0.1 }}
           onInit={(inst) => { flow.current = inst as unknown as ReactFlowInstance; }}
           nodesDraggable={false} nodesConnectable={false} elementsSelectable
-          onNodeClick={(_, n) => { if (n.type === "hop") onSelect(n.id); }}
+          onNodeClick={(_, n) => { if (n.type === "hop" || n.type === "root") onSelect(n.id); }}
           proOptions={{ hideAttribution: true }}
           minZoom={0.3}
         >
-          <Background gap={24} color="#e8edf1" />
-          <Controls showInteractive={false} />
+          <Background gap={24} color="rgba(29, 35, 41, .08)" />
+          <Controls showInteractive={false} position="bottom-left" />
         </ReactFlow>
+        <div className="legend" aria-hidden>
+          <span>Drifted</span><span className="ramp" /><span>Faithful</span>
+        </div>
       </div>
+      {footer}
     </div>
   );
 }

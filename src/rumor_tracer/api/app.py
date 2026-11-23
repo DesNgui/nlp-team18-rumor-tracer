@@ -21,6 +21,7 @@ from pydantic import BaseModel
 
 from rumor_tracer import paths
 from rumor_tracer.api import scorers
+from rumor_tracer.api.facts import chain_matrix, compare as fact_compare
 from rumor_tracer.api.textdiff import number_check, similarity, word_diff
 from rumor_tracer.sheet import FLAG_COLS, SHEET_DIR
 
@@ -167,6 +168,22 @@ def seed_detail(seed_id: str):
             "chains": {label: [_summary(h) for h in hs] for label, hs in sorted(chains.items())}}
 
 
+@app.get("/api/seeds/{seed_id}/facts")
+def seed_facts(seed_id: str):
+    """Fact matrix: every fact in the original, followed through each hop of both chains."""
+    store.load()
+    src = _source(seed_id)
+    chains = store.chains_for(seed_id)
+    out = {"rows": [], "chains": {}}
+    for label, hs in sorted(chains.items()):
+        m = chain_matrix(src["root_text"], hs)
+        out["rows"] = m["rows"]
+        out["chains"][label] = m["cols"]
+    if not chains:
+        out["rows"] = chain_matrix(src["root_text"], [])["rows"]
+    return out
+
+
 @app.get("/api/chains/{chain_id}/graph")
 def chain_graph(chain_id: str):
     """Nodes (root + hops) and edges (one transmission each), ready for a graph view."""
@@ -202,6 +219,8 @@ def hop_detail(row_id: str):
         "diff_vs_root": word_diff(h["root_text"], h["child_text"]),
         "numbers_vs_parent": h["parent_numbers"],
         "numbers_vs_root": h["root_numbers"],
+        "facts_vs_parent": fact_compare(h["parent_text"], h["child_text"]),
+        "facts_vs_root": fact_compare(h["root_text"], h["child_text"]),
         "claims": None,  # filled once Esther's claim splits land in data/claims/
     }
 

@@ -5,7 +5,7 @@ export type ColourBy = "root_similarity" | "number_retention" | "human_flags";
 export const COLOUR_BY_LABEL: Record<ColourBy, string> = {
   root_similarity: "Wording kept from the original",
   number_retention: "Numbers kept from the original",
-  human_flags: "Team flags (vs original)",
+  human_flags: "Team flags against the original",
 };
 
 const STOPS: [number, [number, number, number]][] = [
@@ -16,7 +16,7 @@ const STOPS: [number, [number, number, number]][] = [
 
 /** v in [0,1], 1 = faithful to the original. */
 export function ramp(v: number | null | undefined): string {
-  if (v === null || v === undefined || Number.isNaN(v)) return "#dde3e8";
+  if (v === null || v === undefined || Number.isNaN(v)) return "#d6d5d0";
   const x = Math.max(0, Math.min(1, v));
   for (let i = 1; i < STOPS.length; i++) {
     const [p1, c1] = STOPS[i];

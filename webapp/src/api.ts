@@ -76,6 +76,29 @@ export interface HopDetail extends HopSummary {
   diff_vs_root: Segment[];
   numbers_vs_parent: NumberCheck;
   numbers_vs_root: NumberCheck;
+  facts_vs_parent: FactCompare;
+  facts_vs_root: FactCompare;
+}
+
+export type FactKind = "number" | "time" | "name";
+export type FactStatus = "kept" | "changed" | "dropped";
+export interface Span { text: string; start: number; end: number }
+
+/** Each reference fact followed into the hop, plus facts only the hop has. */
+export interface FactCompare {
+  facts: { kind: FactKind; ref: { text: string; key: string }; status: FactStatus; tgt: Span | null }[];
+  new: { kind: FactKind; tgt: Span }[];
+  counts: { kept: number; changed: number; dropped: number; new: number };
+}
+
+/** Every fact in the original, followed through each hop of both chains. */
+export interface FactMatrix {
+  rows: { kind: FactKind; text: string; key: string }[];
+  chains: Partial<Record<"A" | "B", {
+    row_id: string; hop: number;
+    cells: { status: FactStatus; text: string | null }[];
+    new: string[];
+  }[]>>;
 }
 
 export interface Meta {
@@ -127,6 +150,7 @@ export const api = {
   seeds: () => get<SeedRow[]>("/api/seeds"),
   seed: (id: string) => get<SeedDetail>(`/api/seeds/${id}`),
   hop: (id: string) => get<HopDetail>(`/api/hops/${id}`),
+  facts: (seedId: string) => get<FactMatrix>(`/api/seeds/${seedId}/facts`),
   stats: () => get<Stats>("/api/stats"),
   score: (id: string, scorer: string) => get<ScoreResult>(`/api/hops/${id}/score?scorer=${scorer}`),
 };

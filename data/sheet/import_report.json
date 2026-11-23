@@ -1,0 +1,15 @@
+{
+  "imported_at": "2026-11-23T07:16:16+00:00",
+  "sources": 50,
+  "sources_with_text": 40,
+  "seeds_with_hops": 30,
+  "hops": 300,
+  "complete_chains": 60,
+  "hops_fully_labelled": 1,
+  "hops_by_member": {
+    "Shani": 100,
+    "Esther": 100,
+    "Desmond": 100
+  },
+  "warnings": []
+}

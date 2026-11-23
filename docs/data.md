@@ -30,6 +30,19 @@ Do not annotate chains that start with your own retelling.
 
 Full column lists live in `src/rumor_tracer/schema.py`.
 
+## Team sheet data (`data/sheet/`)
+
+The chains the team collected by hand in the Google Sheet are imported with
+`python -m rumor_tracer import-sheet <export.xlsx>`:
+
+| File | Holds |
+|---|---|
+| `sheet/sources.csv` | one row per seed: `seed_id, assigned_to, source_group, source_url, publisher, title, published_date, root_text, root_words` |
+| `sheet/hops.jsonl` | one record per filled hop: the standard input fields (`seed_id, chain_id, hop, root_text, parent_text, child_text, chain_type`) plus model, prompt, the 6 flags, `parent_change`, `root_change`, status, notes |
+| `sheet/import_report.json` | counts and data-quality warnings (gaps, parent mismatches, root length, bad flags) |
+
+Re-run the import after each round of sheet edits; the files are overwritten.
+
 ## Other data
 
 `data/external/datasets_catalogue.csv` lists 28 public datasets with licence and label mapping. Priority: FRANK (validation), VitaminC (optional pre-fine-tuning), Broken Telephone (comparison). Experiment 3 candidates: `exp3_diversesumm_events.csv`.

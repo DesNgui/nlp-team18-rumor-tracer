@@ -1,0 +1,132 @@
+export type Flags = Record<string, 0 | 1 | null>;
+
+export interface HopSummary {
+  row_id: string;
+  chain_id: string;
+  chain_label: "A" | "B";
+  hop: number;
+  author: string;
+  model: string;
+  model_version: string;
+  child_text: string;
+  child_words: number;
+  words_vs_parent: number | null;
+  root_similarity: number;
+  parent_similarity: number;
+  number_retention: number | null;
+  new_numbers: string[];
+  labels: Flags;
+  parent_change: 0 | 1 | null;
+  root_change: 0 | 1 | null;
+  status: string;
+}
+
+export interface Source {
+  seed_id: string;
+  assigned_to: string;
+  source_group: string;
+  source_url: string;
+  publisher: string;
+  title: string;
+  published_date: string;
+  root_text: string;
+  root_words: string;
+}
+
+export interface ChainSummary {
+  chain_id: string;
+  hops: number;
+  final_root_similarity: number;
+  final_number_retention: number | null;
+  root_changes_flagged: number;
+  hops_labelled: number;
+}
+
+export interface SeedRow extends Source {
+  chains: Partial<Record<"A" | "B", ChainSummary>>;
+}
+
+export interface SeedDetail {
+  source: Source;
+  chains: Partial<Record<"A" | "B", HopSummary[]>>;
+}
+
+export interface Segment {
+  op: "equal" | "insert" | "delete";
+  text: string;
+}
+
+export interface NumberCheck {
+  reference_numbers: string[];
+  kept: string[];
+  dropped: string[];
+  new: string[];
+  retention: number | null;
+}
+
+export interface HopDetail extends HopSummary {
+  seed_id: string;
+  chain_type: string;
+  prompt_id: string;
+  prompt_template: string;
+  notes: string;
+  root_text: string;
+  parent_text: string;
+  diff_vs_parent: Segment[];
+  diff_vs_root: Segment[];
+  numbers_vs_parent: NumberCheck;
+  numbers_vs_root: NumberCheck;
+}
+
+export interface Meta {
+  report: {
+    imported_at?: string;
+    hops?: number;
+    seeds_with_hops?: number;
+    complete_chains?: number;
+    hops_fully_labelled?: number;
+    warnings?: { kind: string; where: string; message: string }[];
+  };
+  models: { model: string; model_version: string }[];
+  members: string[];
+  source_groups: string[];
+  scorers: { name: string; description: string; kind: string }[];
+}
+
+export interface Agg {
+  n: number;
+  words: number | null;
+  words_vs_parent: number | null;
+  root_similarity: number | null;
+  parent_similarity: number | null;
+  number_retention: number | null;
+  new_numbers_rate: number | null;
+  n_labelled: number;
+  flag_rates: Record<string, number | null> | null;
+}
+
+export interface Stats {
+  by_hop: (Agg & { chain_label: "A" | "B"; hop: number })[];
+  by_model: (Agg & { model: string })[];
+}
+
+export interface ScoreResult {
+  scorer: string;
+  parent: Record<string, number | null>;
+  root: Record<string, number | null>;
+}
+
+async function get<T>(path: string): Promise<T> {
+  const r = await fetch(path);
+  if (!r.ok) throw new Error(`${path} returned ${r.status}. Is the API running? (python -m rumor_tracer serve)`);
+  return r.json();
+}
+
+export const api = {
+  meta: () => get<Meta>("/api/meta"),
+  seeds: () => get<SeedRow[]>("/api/seeds"),
+  seed: (id: string) => get<SeedDetail>(`/api/seeds/${id}`),
+  hop: (id: string) => get<HopDetail>(`/api/hops/${id}`),
+  stats: () => get<Stats>("/api/stats"),
+  score: (id: string, scorer: string) => get<ScoreResult>(`/api/hops/${id}/score?scorer=${scorer}`),
+};

@@ -23,6 +23,7 @@ Each stage reads one folder and writes the next. Re-run a stage without touching
 |---|---|---|---|---|
 | 1 | Seeds | `rumor_tracer seeds` | `data/seeds/` | [data](docs/data.md) |
 | 2 | Chains (AI hops + team retellings) | `rumor_tracer generate` | `data/chains/` | [generate](src/rumor_tracer/generate/README.md) |
+| 2b | Chains collected in the team sheet | `rumor_tracer import-sheet <export.xlsx>` | `data/sheet/` | [web app](webapp/README.md) |
 | 3 | Claim extraction | `rumor_tracer extract` | `data/claims/` | [extract](src/rumor_tracer/extract/README.md) |
 | 4 | Claim alignment | `rumor_tracer align` | `data/claims/` | [align](src/rumor_tracer/align/README.md) |
 | 5 | Annotation (human) | — | `data/annotations/` | [rubric](data/annotations/rubric.md) |
@@ -37,10 +38,22 @@ data/        seeds -> chains -> claims -> annotations; splits; external refs
 src/         rumor_tracer package, one subpackage per stage
 tests/       data checks (one parent per message, no family across splits)
 runs/        experiment outputs (git-ignored, except TEST_LOG.md)
-demo/        Gradio demo
+demo/        Gradio demo (stub)
+webapp/      React + React Flow web app (evolution graph, hop inspector, drift charts)
 report/      ACL LaTeX report
 docs/        short guides: data, experiments, workflow
 ```
+
+## Web app
+
+```bash
+pip install -e ".[web,dev]"
+python -m rumor_tracer import-sheet path/to/chain_log.xlsx   # refresh data/sheet/
+cd webapp && npm install && npm run build && cd ..
+python -m rumor_tracer serve                                  # http://127.0.0.1:8000
+```
+
+Details and the API: [webapp/README.md](webapp/README.md).
 
 ## Docs
 

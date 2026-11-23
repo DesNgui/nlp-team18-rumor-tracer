@@ -39,6 +39,20 @@ def cmd_eval(a):
     raise NotImplementedError("Evaluation: see src/rumor_tracer/eval/README.md")
 
 
+def cmd_import_sheet(a):
+    from rumor_tracer.sheet import import_sheet
+    r = import_sheet(a.path)
+    print(f"{r['hops']} hops from {r['seeds_with_hops']} seeds ({r['complete_chains']} complete chains, "
+          f"{r['hops_fully_labelled']} fully labelled) -> data/sheet/")
+    for w in r["warnings"]:
+        print(f"  [{w['kind']}] {w['where']}: {w['message']}")
+
+
+def cmd_serve(a):
+    import uvicorn
+    uvicorn.run("rumor_tracer.api.app:app", host=a.host, port=a.port, reload=a.reload)
+
+
 def _todo(stage):
     def f(_):
         raise NotImplementedError(f"Not built yet: see src/rumor_tracer/{stage}/README.md")
@@ -52,6 +66,14 @@ def main(argv=None):
     s = sub.add_parser("seeds", help="data pack -> data/seeds/seeds.csv")
     s.add_argument("--main-only", action="store_true")
     s.set_defaults(fn=cmd_seeds)
+    s = sub.add_parser("import-sheet", help="team Google Sheet export (.xlsx) -> data/sheet/")
+    s.add_argument("path")
+    s.set_defaults(fn=cmd_import_sheet)
+    s = sub.add_parser("serve", help="run the web app API (and built frontend) on localhost")
+    s.add_argument("--host", default="127.0.0.1")
+    s.add_argument("--port", type=int, default=8000)
+    s.add_argument("--reload", action="store_true")
+    s.set_defaults(fn=cmd_serve)
     s = sub.add_parser("split", help="freeze train/dev/test families")
     s.add_argument("--overwrite", action="store_true")
     s.set_defaults(fn=cmd_split)

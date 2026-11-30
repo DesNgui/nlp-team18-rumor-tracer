@@ -49,7 +49,7 @@ AUROC is the main metric. We also report macro-F1, with thresholds tuned by 5-fo
 - Their paired differences are within ±0.003 and every interval includes zero. All three beat Sentence-BERT by +0.13 [0.09, 0.18].
 - Word-overlap and similarity baselines detect length-like changes: 0.68–0.73 AUROC on addition and omission, above word count alone (0.641). They are near chance on contradiction, so their six-flag means fall to 0.63–0.71.
 - Omission is the easiest flag (0.94–0.96 for the parent) and contradiction the hardest (0.59–0.68).
-- Excluding the ten hops with collection errors changes no score by more than 0.006.
+- Excluding the ten hops with collection errors changes no score by more than 0.006 (thresholds kept fixed; re-tuning them moves F1 by up to 0.012).
 
 **Exp 2.** On matched targets (root flags with the original alone vs both, parent flags with the parent alone vs both), no baseline improves (Table B).
 - For AlignScore, NLI and Sentence-BERT the difference is exactly zero by construction: with both references, each flag is still judged against its own reference.
@@ -95,7 +95,7 @@ AUROC is the main metric. We also report macro-F1, with thresholds tuned by 5-fo
 ## Limitations (baselines, 5 bullets)
 
 - **Flags:** first-pass and single-annotator, with no agreement measured. Annotators differ, and some flags are wrong (see the Appendix example). The root flags for seeds 021–030 were drafted with AI help, then reviewed.
-- **Collection errors:** ten hops contain copy-paste errors and are included. Excluding them changes no result by more than 0.006.
+- **Collection errors:** ten hops contain copy-paste errors and are included. Excluding them changes no result by more than 0.006 with thresholds kept fixed (up to 0.012 in F1 if re-tuned).
 - **Fixed model order:** every chain uses the same model at each hop, so hop position and model are confounded, especially Llama-3.1-8B at hop 4.
 - **Evaluation level:** sentences stand in for claims and scoring is at message level, so a baseline can be right for the wrong sentence. The intervals hold the cross-validated decisions fixed.
 - **Exp 2:** AlignScore, NLI and Sentence-BERT cannot test the hypothesis by design; only the trained baselines and ClaimDriftNet combine both references.

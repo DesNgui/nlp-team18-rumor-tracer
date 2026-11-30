@@ -33,10 +33,32 @@ def cmd_split(a):
     print({k: len(v) for k, v in s.items()})
 
 
+def cmd_train(a):
+    from rumor_tracer.models.baselines import train
+    train(a.models, a.sheet_dir, a.weights_dir, a.retrain, a.chains_per_seed, a.seed)
+
+
+def cmd_score(a):
+    from rumor_tracer.models.baselines import score
+    score(a.run, a.models, a.nli_model, a.alignscore_size, a.sheet_dir, a.member, a.seed_range, a.first,
+          a.weights_dir, a.retrain, a.chains_per_seed, a.seed, a.overwrite)
+
+
 def cmd_eval(a):
     from rumor_tracer.eval import guard_test_access
+    if a.split != "all":
+        # Family splits (data/splits/) cover the GOV.UK pack, not the sheet's 50 passages, so there is no
+        # dev/test list for the sheet yet. The baselines never train on the sheet, and thresholds are tuned
+        # with cross-validation by passage, so evaluating on all flagged hops is honest.
+        raise SystemExit("No dev/test split exists for the sheet's passages yet: use --split all.")
     guard_test_access(a.split, a.final, a.run)
-    raise NotImplementedError("Evaluation: see src/rumor_tracer/eval/README.md")
+    from rumor_tracer.models.baselines import evaluate
+    res = evaluate(a.run, a.sheet_dir, a.bootstrap, a.folds, a.seed)
+    for m in res["metrics"]:
+        if "macro_f1" in m and m["context"] == "both":
+            ci = m.get("mean_auroc_ci95")
+            print(f"  {m['model']:28} mean AUROC {m.get('mean_auroc') or 0:.3f}"
+                  + (f" [{ci[0]:.3f}, {ci[1]:.3f}]" if ci else "") + f"   macro-F1 {m['macro_f1']:.3f}")
 
 
 def cmd_import_sheet(a):
@@ -78,12 +100,39 @@ def main(argv=None):
     s.add_argument("--overwrite", action="store_true")
     s.set_defaults(fn=cmd_split)
     for stage, desc in [("generate", "AI hops -> data/chains/"), ("extract", "atomic claims -> data/claims/"),
-                        ("align", "claim alignment -> data/claims/"), ("train", "train a model -> runs/")]:
-        sub.add_parser(stage, help=desc).set_defaults(fn=_todo(stage if stage != "train" else "models"))
-    s = sub.add_parser("eval", help="score a run")
+                        ("align", "claim alignment -> data/claims/")]:
+        sub.add_parser(stage, help=desc).set_defaults(fn=_todo(stage))
+
+    def model_args(s, models_default):
+        s.add_argument("--models", default=models_default,
+                       help="comma-separated: tfidf_lr, sbert_cosine, sbert_lr, nli_zeroshot, alignscore")
+        s.add_argument("--sheet-dir", default=str(paths.DATA / "sheet"), help="output of import-sheet")
+        s.add_argument("--weights-dir", default=str(paths.RUNS / "models"), help="where learned baselines are saved")
+        s.add_argument("--retrain", action="store_true", help="ignore saved models and train again")
+        s.add_argument("--chains-per-seed", type=int, default=4, help="synthetic training chains per GOV.UK passage")
+        s.add_argument("--seed", type=int, default=18)
+
+    s = sub.add_parser("train", help="train the learned baselines -> runs/models/")
+    model_args(s, "tfidf_lr,sbert_cosine,sbert_lr")
+    s.set_defaults(fn=cmd_train)
+    s = sub.add_parser("score", help="score the imported sheet with the baselines -> runs/<run>/preds.jsonl")
+    s.add_argument("--run", required=True, help="run name, e.g. baselines-2026-12-01")
+    model_args(s, "tfidf_lr,sbert_cosine,sbert_lr")
+    s.add_argument("--nli-model", help="NLI checkpoint(s), comma-separated (adds nli_zeroshot)")
+    s.add_argument("--alignscore-size", default="large", choices=["large", "base"])
+    s.add_argument("--member", help='only passages assigned to this name in Sources, e.g. "Zhi Kai"')
+    s.add_argument("--seed-range", help='e.g. "seed_001-seed_020" or "seed_021,seed_022"')
+    s.add_argument("--first", type=int, default=0, help="first N chains of each type (0 = all)")
+    s.add_argument("--overwrite", action="store_true")
+    s.set_defaults(fn=cmd_score)
+    s = sub.add_parser("eval", help="metrics + report tables for a scored run -> runs/<run>/")
     s.add_argument("--run", required=True)
-    s.add_argument("--split", choices=["dev", "test"], default="dev")
+    s.add_argument("--sheet-dir", default=str(paths.DATA / "sheet"))
+    s.add_argument("--split", choices=["all", "dev", "test"], default="all")
     s.add_argument("--final", action="store_true", help="required for --split test")
+    s.add_argument("--bootstrap", type=int, default=10000, help="passage resamples for the 95%% intervals")
+    s.add_argument("--folds", type=int, default=5, help="cross-validation groups for tuning thresholds")
+    s.add_argument("--seed", type=int, default=18)
     s.set_defaults(fn=cmd_eval)
     a = p.parse_args(argv)
     a.fn(a)

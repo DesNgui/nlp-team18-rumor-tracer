@@ -27,7 +27,7 @@ Each stage reads one folder and writes the next. Re-run a stage without touching
 | 3 | Claim extraction | `rumor_tracer extract` | `data/claims/` | [extract](src/rumor_tracer/extract/README.md) |
 | 4 | Claim alignment | `rumor_tracer align` | `data/claims/` | [align](src/rumor_tracer/align/README.md) |
 | 5 | Annotation (human) | — | `data/annotations/` | [rubric](data/annotations/rubric.md) |
-| 6 | Train / evaluate | `rumor_tracer train`, `rumor_tracer eval` | `runs/` | [models](src/rumor_tracer/models/README.md), [eval](src/rumor_tracer/eval/README.md) |
+| 6 | Baselines: train / score / evaluate | `rumor_tracer train`, `score`, `eval` | `runs/` | [baselines](docs/baselines.md), [models](src/rumor_tracer/models/README.md), [eval](src/rumor_tracer/eval/README.md) |
 
 ## Repo map
 
@@ -35,14 +35,26 @@ Each stage reads one folder and writes the next. Re-run a stage without touching
 configs/     decisions as YAML: labels, transforms, splits, models
 prompts/     versioned LLM prompts (referenced by prompt_id)
 data/        seeds -> chains -> claims -> annotations; splits; external refs
-src/         rumor_tracer package, one subpackage per stage
-tests/       data checks (one parent per message, no family across splits)
+src/         rumor_tracer package (one subpackage per stage) and rt_baselines (the baseline models and statistics)
+tests/       data checks, web app, baseline pipeline; tests/baselines/ for rt_baselines
 runs/        experiment outputs (git-ignored, except TEST_LOG.md)
 demo/        Gradio demo (stub)
 webapp/      React + React Flow web app (evolution graph, hop inspector, drift charts)
 report/      ACL LaTeX report
 docs/        short guides: data, experiments, workflow
 ```
+
+## Baselines
+
+```bash
+pip install -e ".[web,dev]"
+python -m rumor_tracer import-sheet path/to/chain_log.xlsx              # data/sheet/
+python -m rumor_tracer score --run baselines-cheap                      # TF-IDF + LR, SBERT cosine, SBERT + LR
+python -m rumor_tracer eval --run baselines-cheap                       # runs/baselines-cheap/: scores.xlsx, metrics.json, tables.md/.tex
+```
+
+NLI and AlignScore need a GPU (Colab works). How the numbers are made, and the commands for the full run:
+[docs/baselines.md](docs/baselines.md).
 
 ## Web app
 
@@ -60,6 +72,8 @@ Details and the API: [webapp/README.md](webapp/README.md).
 - [Data](docs/data.md): sources, licence, schemas
 - [Experiments](docs/experiments.md): Exp 1–3, context conditions, metrics
 - [Workflow](docs/workflow.md): branches, run naming, test-set rule
+- [Baselines](docs/baselines.md): models, commands, how thresholds and intervals are computed; research notes in
+  [docs/baselines_research.md](docs/baselines_research.md)
 
 ## Team
 

@@ -17,6 +17,9 @@ dependencies = [
   "sentence-transformers>=3.0",
   "scipy>=1.11",
   "tqdm>=4.66",
+  "openpyxl>=3.1",        # eval writes the score workbook
+  "sentencepiece",        # DeBERTa-v3 tokenizer (NLI baseline)
+  "protobuf",
 ]
 
 [project.optional-dependencies]
@@ -30,3 +33,6 @@ rumor_tracer = "rumor_tracer.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+rt_baselines = ["data/*.jsonl"]   # GOV.UK passages for synthetic training (never the sheet's passages)

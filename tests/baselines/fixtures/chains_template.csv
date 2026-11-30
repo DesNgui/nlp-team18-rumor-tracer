@@ -1,0 +1,8 @@
+seed_id,chain_id,chain_type,hop,text
+seed_001,chain_A_001,human_ai,0,The study found 60% of patients improved after the new treatment.
+seed_001,chain_A_001,human_ai,1,A study showed that 60% of patients got better with the new treatment.
+seed_001,chain_A_001,human_ai,2,The treatment helped most patients.
+seed_001,chain_A_001,human_ai,3,The treatment cured most patients.
+seed_001,chain_B_001,ai_ai,0,The study found 60% of patients improved after the new treatment.
+seed_001,chain_B_001,ai_ai,1,Researchers report that six in ten patients improved on the new treatment.
+seed_001,chain_B_001,ai_ai,2,Six in ten patients improved on the new treatment, which will be available nationwide next year.

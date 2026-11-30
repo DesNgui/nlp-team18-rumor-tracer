@@ -21,7 +21,7 @@ The final baseline run on the team's Chain Log: all 500 hops (50 passages × 2 c
 | Flag every message | 0.500 | 0.356 |
 | Word-count change only (4 flags) | 0.641 | – |
 
-- **The top three tie:** paired differences are within ±0.003. On the four flags SBERT can score, they beat it by about +0.13 (paired 95% interval about +0.09 to +0.18).
+- **The top three tie:** paired differences are at most 0.02 AUROC and 0.006 F1, and every interval includes zero. Over all six flags they beat TF-IDF + LR by 0.10 to 0.12; on the four flags SBERT can score they beat it by about +0.13 (paired 95% interval about +0.09 to +0.18).
 - **Exp 2, judging each flag against its matching reference:** no baseline gains from seeing both references.
   - AlignScore, NLI and SBERT cosine: exactly 0 by design. They judge each flag against its own reference.
   - TF-IDF + LR: +0.000 [−0.008, +0.008]. SBERT + LR: −0.006 [−0.014, +0.002].

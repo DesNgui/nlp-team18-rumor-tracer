@@ -63,36 +63,20 @@ first 10 Chain A + 10 Chain B chains. `score` refuses to overwrite a run unless 
   are scored on the same resampled passages. "Shared flags" keeps only flags both contexts can score.
 - **Floors to beat:** "flag every message" (F1 = 2p/(1+p) per flag) and "length change only" (AUROC of word count).
 
-## Results on the 28 Nov sheet (Colab run, 400 flagged hops from 40 passages)
+## Results (final run, 30 Nov 2026: 500 hops, 50 passages)
 
-| Model (both references) | Mean AUROC [95% CI] | Macro-F1 |
-|---|---|---|
-| AlignScore-large | 0.785 [0.751, 0.818] | 0.505 |
-| DeBERTa-v3 NLI (base) | 0.783 [0.742, 0.822] | 0.510 |
-| DeBERTa-v3 NLI (large) | 0.774 [0.735, 0.815] | 0.515 |
-| SBERT cosine (4 flags) | 0.741 [0.706, 0.777] | 0.319 |
-| TF-IDF + LR | 0.665 [0.629, 0.704] | 0.376 |
-| SBERT + LR | 0.660 [0.608, 0.711] | 0.395 |
-| Flag every message | 0.500 | 0.345 |
-| Length change only (4 flags) | 0.636 | – |
+The final numbers, files and how to reproduce them are in [results/baselines/README.md](../results/baselines/README.md);
+the full write-up is [report/sections/baselines_draft.md](../report/sections/baselines_draft.md). In short:
 
-- The top three are tied with each other. On the 4 flags SBERT can score, they beat it by about +0.11 (paired 95%
-  interval roughly +0.06 to +0.16).
-- **Exp 2, AUROC change on shared flags:**
-
-  | Model | Adding the original (both − parent only) | Adding the parent (both − original only) |
-  |---|---|---|
-  | AlignScore | +0.067 [0.045, 0.088] | +0.009, interval includes 0 |
-  | NLI base | +0.053 [0.030, 0.080] | +0.019, interval includes 0 |
-  | NLI large | +0.044 [0.025, 0.065] | +0.023, interval includes 0 |
-
-  The original is the reference that matters most. For the zero-shot models, "both" judges each flag against its own
-  reference; it does not fuse the two.
-- **Caveat:** 72 of the 89 parent-omission flags are at hop 4 (Llama-3.1-8B shortens text the most). Without hop 4,
-  AlignScore and NLI still reach 0.80–0.86 on that flag, while SBERT and TF-IDF fall to about 0.65; that rests on
-  only 17 flagged hops.
-- `rumor_tracer score` + `eval` on the same sheet reproduces the TF-IDF and SBERT rows exactly. That was checked
-  locally; the NLI and AlignScore rows need a GPU.
+- AlignScore and the two NLI models detect drift best (mean AUROC 0.76–0.78) and are tied: paired differences are at
+  most 0.02 AUROC and 0.006 F1, and every interval includes zero. Over all six flags they beat TF-IDF + LR by 0.10 to
+  0.12; on the 4 flags SBERT can score they beat it by about 0.13.
+- **Exp 2:** on matched targets (each flag judged against its own reference alone vs both), no baseline gains from
+  seeing both references, so the hypothesis needs a model that fuses them.
+- **Caveat:** 87 of the 110 parent-omission flags are at hop 4 (Llama-3.1-8B shortens text the most). Without hop 4,
+  AlignScore and NLI still reach 0.85–0.88 on that flag, while SBERT and TF-IDF fall to about 0.67 (23 flagged hops).
+- `rumor_tracer score` + `eval` on `data/sheet/` reproduce the TF-IDF and SBERT cosine rows exactly (checked on a
+  laptop CPU); NLI and AlignScore need a GPU.
 
 ## Tests
 

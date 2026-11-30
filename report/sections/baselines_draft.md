@@ -46,7 +46,7 @@ AUROC is the main metric. We also report macro-F1, with thresholds tuned by 5-fo
 
 **Results text:**
 - AlignScore and both NLI models reach mean AUROC 0.76–0.78 and macro-F1 0.51–0.52, far above the "flag every message" floor (0.356).
-- Their paired differences are within ±0.003 and every interval includes zero. All three beat Sentence-BERT by +0.13 [0.09, 0.18].
+- Their paired differences are at most 0.020 in AUROC and 0.006 in F1, and every interval includes zero. On the four addition and omission flags, all three beat Sentence-BERT by +0.13 [0.09, 0.18].
 - Word-overlap and similarity baselines detect length-like changes: 0.68–0.73 AUROC on addition and omission, above word count alone (0.641). They are near chance on contradiction, so their six-flag means fall to 0.63–0.71.
 - Omission is the easiest flag (0.94–0.96 for the parent) and contradiction the hardest (0.59–0.68).
 - Excluding the ten hops with collection errors changes no score by more than 0.006 (thresholds kept fixed; re-tuning them moves F1 by up to 0.012).
@@ -69,7 +69,7 @@ AUROC is the main metric. We also report macro-F1, with thresholds tuned by 5-fo
 **Change status.** Only the combined condition can tell whether a change is new at a hop (parent and root flags both set), carried over (root only) or corrected back (parent only).
 - In the team flags, contradictions are mostly new at hop 4 (40 of 61) and then carried to hop 5 (45 of 75). Corrections are rare: 13 of 1,500 judgements.
 - Deriving the status from each model's two decisions, NLI-base reaches macro-F1 0.483 and AlignScore 0.455 (Table C), against 0.202 for always predicting the most common status.
-- "Corrected back" stays almost undetectable (F1 0.07 and 0.19 for those two models).
+- "Corrected back" stays almost undetectable (F1 0.19 for NLI-base and 0.07 for AlignScore).
 
 **Shortcuts.**
 - 87 of the 110 parent omissions occur at hop 4 (Llama-3.1-8B), so "this is hop 4" alone reaches AUROC 0.879.

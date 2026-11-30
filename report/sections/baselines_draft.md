@@ -2,7 +2,7 @@
 
 Source: the final Colab run, 30 Nov 2026 (`results/baselines/baseline_scores_all_passages.xlsx`), on the final team Chain Log (imported in `data/sheet/`).
 - **Data:** all 500 hops (50 passages × 2 chains × 5 hops), every hop with all 6 team flags.
-- **Collection errors:** three Chain B tails (B_033 h3–h5, B_037 h4–h5, B_049 h2–h5; 9 hops) contain copy-paste errors and are included as they are.
+- **Collection errors:** three Chain B tails (B_033 h3–h5, B_037 h4–h5, B_049 h2–h5; 9 hops) contain copy-paste errors, and A_040_h5 repeats its parent word for word. All are included as they are.
 - **Intervals:** 95% confidence intervals from resampling whole passages: 10,000 resamples for F1, 2,000 for AUROC.
 
 Part A is the version for the report; it fits about one page. Part B holds the extra material for the Analysis section, the appendix and the slides.
@@ -186,7 +186,7 @@ How to read it:
   - First-pass and single-annotator per passage, with no agreement measured.
   - Annotators differ: one marks additions about twice as often as another.
   - The root flags for seeds 021–030 were drafted with AI help, then reviewed.
-- **Collection errors:** 9 hops in three Chain B tails contain copy-paste errors, and are included as they are.
+- **Collection errors:** 9 hops in three Chain B tails contain copy-paste errors, and one hop (A_040_h5) repeats its parent word for word. All are included as they are.
 - **Fixed model order:** every chain uses the same model order, so the effects of hop position and of model (especially Llama-3.1-8B at hop 4) are confounded.
 - **Message-level evaluation:** a baseline can be right for the wrong sentence.
 - **Intervals:** they hold the cross-validated decisions fixed, so they leave out the variance from re-tuning thresholds.

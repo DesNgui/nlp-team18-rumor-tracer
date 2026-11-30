@@ -110,7 +110,7 @@ demo/        Gradio demo (stub)
 
 - [Data](docs/data.md): sources, licence, schemas
 - [Experiments](docs/experiments.md): experiments, context conditions, metrics
-- [Baselines](docs/baselines.md): models, commands, how thresholds and intervals are computed. Research notes: [docs/baselines_research.md](docs/baselines_research.md)
+- [Baselines](docs/baselines.md): models, commands, how thresholds and intervals are computed. In plain words: [docs/four_scores_explained.md](docs/four_scores_explained.md). Research notes: [docs/baselines_research.md](docs/baselines_research.md)
 - [Workflow](docs/workflow.md): branches, run naming, test-set rule
 - [Web app](webapp/README.md): views and API
 

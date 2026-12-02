@@ -51,7 +51,7 @@ export default function FactTracker({ text, cmp, against }: {
           <h4>Changed</h4>
           <ul>
             {changed.map((f, i) => (
-              <li key={i}><span className="from">{f.ref.text}</span><span className="arrow" aria-label="became">→</span>
+              <li key={i}><span className="from">{f.ref.text}</span><svg className="arrow" viewBox="0 0 14 14" role="img" aria-label="became"><path d="M2 7h9M8 3.5 11.5 7 8 10.5" stroke="currentColor" strokeWidth="1.6" fill="none" strokeLinecap="round" strokeLinejoin="round" /></svg>
                 <span className="to">{f.tgt?.text}</span></li>
             ))}
           </ul>

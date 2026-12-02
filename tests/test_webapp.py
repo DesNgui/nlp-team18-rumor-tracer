@@ -155,3 +155,78 @@ def test_fact_matrix_endpoint(client):
     c = hop["facts_vs_root"]["counts"]
     assert c["kept"] + c["changed"] + c["dropped"] == len(keys) and c["changed"] >= 1  # $4.9m -> $5m
     assert hop["facts_vs_parent"]["counts"]["new"] >= 1                                 # "20" new vs hop 4
+
+
+def test_change_status_from_flags():
+    from rumor_tracer.api.app import change_status
+    flags = lambda p, r: {**{f"parent_{k}": p[i] for i, k in enumerate(("contradiction", "addition", "omission"))},  # noqa: E731
+                          **{f"root_{k}": r[i] for i, k in enumerate(("contradiction", "addition", "omission"))}}
+    c = change_status(flags((0, 1, 0), (1, 1, 0)))
+    assert c["by_kind"] == {"contradiction": "inherited", "addition": "new", "omission": "faithful"}
+    assert c["overall"] == "new"                       # new wins over inherited
+    assert change_status(flags((1, 0, 0), (0, 0, 0)))["overall"] == "corrected"
+    assert change_status(flags((0, 0, 0), (0, 0, 1)))["overall"] == "inherited"
+    assert change_status(flags((0, 0, 0), (0, 0, 0)))["overall"] == "faithful"
+    assert change_status(flags((None, 0, 0), (0, 0, 0)))["overall"] is None    # not fully flagged
+
+
+@pytest.fixture()
+def client_with_run(tmp_path, monkeypatch):
+    """The synthetic sheet plus a one-hop baseline run, so no real model or run is touched."""
+    from rumor_tracer.api import baselines_view
+    sheet_dir, runs_dir = tmp_path / "sheet", tmp_path / "runs"
+    s, h, r = sheet.convert(_book())
+    sheet.write(s, h, r, sheet_dir)
+    run = runs_dir / "test-run"
+    run.mkdir(parents=True)
+    rec = {"seed_id": "seed_001", "chain_id": "A_001", "hop": 3, "model": "tfidf_lr", "model_version": "v1",
+           "context": "both", "decision_thresholds": {"root_addition": 0.4},
+           "claims": [{"claim_id": "c1", "child_claim": "x", "parent": {"contradiction": 0.1, "unsupported_addition": 0.2},
+                       "root": {"contradiction": 0.3, "unsupported_addition": 0.9}},
+                      {"claim_id": "c2", "child_claim": "y", "parent": {"contradiction": 0.6, "unsupported_addition": 0.1},
+                       "root": {"contradiction": 0.2, "unsupported_addition": 0.5}}],
+           "omissions": [{"reference_type": "root", "reference_claim_id": "r1", "reference_claim": "z", "omitted": 0.7}]}
+    (run / "preds.jsonl").write_text(json.dumps(rec) + "\n", encoding="utf-8")
+    (run / "metrics.json").write_text(json.dumps({"metrics": [
+        {"model": "tfidf_lr", "context": "both", "mean_auroc": 0.66, "mean_auroc_ci95": [0.62, 0.7], "macro_f1": 0.4}]}),
+        encoding="utf-8")
+    monkeypatch.delenv("RT_BASELINE_RUN", raising=False)
+    monkeypatch.setattr(api_app, "store", api_app.Store(sheet_dir))
+    monkeypatch.setattr(api_app, "runs", baselines_view.RunStore(runs_dir))
+    monkeypatch.setattr(baselines_view, "score_chain", lambda root, hops: {})  # no model loading in tests
+    return TestClient(api_app.app)
+
+
+def test_hop_carries_change_status_and_baselines(client_with_run):
+    c = client_with_run
+    hop = c.get("/api/hops/A_001_h3").json()
+    assert hop["change"]["overall"] == "new"
+    assert hop["change"]["by_kind"] == {"contradiction": "faithful", "addition": "new", "omission": "new"}
+    both = hop["baselines"]["tfidf_lr"]["both"]
+    assert both["scores"]["root_addition"] == 0.9 and both["scores"]["parent_contradiction"] == 0.6  # max over claims
+    assert both["scores"]["root_omission"] == 0.7 and both["scores"]["parent_omission"] is None
+    assert both["thresholds"]["root_addition"] == 0.4
+    assert c.get("/api/hops/A_001_h1").json()["baselines"] is None                        # not in the run
+    meta = c.get("/api/meta").json()
+    assert meta["baselines"]["run"] == "test-run" and meta["baselines"]["models"][0]["name"] == "TF-IDF + LR"
+    assert meta["baselines"]["auroc"][0]["mean_auroc"] == 0.66
+    stats = c.get("/api/stats").json()
+    row = next(r for r in stats["by_hop"] if r["chain_label"] == "A" and r["hop"] == 3)
+    assert row["change_counts"]["new"] == 1
+
+
+def test_analyze_submitted_chain(client_with_run):
+    c = client_with_run
+    r = c.post("/api/analyze", json={"root_text": ROOT, "hops": HOPS_A[:3], "labels": ["Ana", "", "GPT"]})
+    assert r.status_code == 200
+    j = r.json()
+    hops = j["chains"]["U"]
+    assert [h["row_id"] for h in hops] == ["U_h1", "U_h2", "U_h3"] and hops[0]["model"] == "Ana"
+    assert hops[1]["model"] == ""                       # no "written by" given
+    d = j["hops"]["U_h2"]
+    assert d["parent_text"] == HOPS_A[0] and d["root_text"] == " ".join(ROOT.split())
+    assert d["facts_vs_root"]["counts"]["kept"] >= 1
+    assert len(j["facts"]["chains"]["U"]) == 3 and j["facts"]["rows"]
+    assert c.post("/api/analyze", json={"root_text": "  ", "hops": ["x"]}).status_code == 422
+    assert c.post("/api/analyze", json={"root_text": "x", "hops": ["ok", " "]}).status_code == 422
+    assert c.post("/api/analyze", json={"root_text": "x", "hops": ["a"] * 11}).status_code == 422

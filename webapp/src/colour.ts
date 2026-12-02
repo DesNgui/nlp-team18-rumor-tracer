@@ -1,12 +1,27 @@
-import type { HopSummary } from "./api";
+import type { ChangeStatus, HopSummary } from "./api";
 
-export type ColourBy = "root_similarity" | "number_retention" | "human_flags";
+export type ColourBy = "root_similarity" | "number_retention" | "change";
 
 export const COLOUR_BY_LABEL: Record<ColourBy, string> = {
   root_similarity: "Wording kept from the original",
   number_retention: "Numbers kept from the original",
-  human_flags: "Team flags against the original",
+  change: "Change status (team flags)",
 };
+
+/* Change status: what the team flags say happened at a hop (report, Section 3). */
+export const STATUS: Record<ChangeStatus, { label: string; colour: string; tip: string }> = {
+  // Validated with the dataviz palette checker (adjacent CVD ΔE ≥ 15, normal-vision ΔE ≥ 21).
+  // Faithful is a deliberate neutral ("no change"), like the grey midpoint of a diverging scale.
+  // Yellow sits below 3:1 on white, so every status always carries its text label.
+  new: { label: "New here", colour: "#ec4647", tip: "Changed at this hop and still differs from the original" },
+  inherited: { label: "Inherited", colour: "#f2a600", tip: "Differs from the original, carried over from an earlier hop" },
+  corrected: { label: "Corrected", colour: "#008a17", tip: "This hop restored something earlier hops had changed" },
+  faithful: { label: "Faithful", colour: "#c9c9c9", tip: "No change against the previous hop or the original" },
+};
+/* Chain series: categorical slots 1-2 (blue, orange), validated; both clear 3:1 on white. */
+export const SERIES = { A: "#257de0", B: "#e76624" } as const;
+export const STATUS_ORDER: ChangeStatus[] = ["new", "inherited", "corrected", "faithful"];
+export const KIND_LABEL = { contradiction: "Contradiction", addition: "Addition", omission: "Omission" } as const;
 
 const STOPS: [number, [number, number, number]][] = [
   [0, [181, 68, 46]], // drifted
@@ -30,12 +45,12 @@ export function ramp(v: number | null | undefined): string {
   return "rgb(31,111,139)";
 }
 
-/** Similarity scores rarely reach 1 even for faithful retellings; stretch 0..0.7 onto the ramp. */
-export function hopValue(h: HopSummary, by: ColourBy): number | null {
-  if (by === "root_similarity") return Math.min(1, h.root_similarity / 0.7);
-  if (by === "number_retention") return h.number_retention;
-  if (h.root_change === null) return null;
-  return h.root_change === 1 ? 0 : 1;
+/** The colour a hop node takes under the chosen measure. */
+export function hopColour(h: HopSummary, by: ColourBy): string {
+  if (by === "change") return h.change?.overall ? STATUS[h.change.overall].colour : "#d6d5d0";
+  // Similarity scores rarely reach 1 even for faithful retellings; stretch 0..0.7 onto the ramp.
+  if (by === "root_similarity") return ramp(Math.min(1, h.root_similarity / 0.7));
+  return ramp(h.number_retention);
 }
 
 export const pct = (v: number | null | undefined, digits = 0) =>

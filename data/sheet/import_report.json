@@ -1,15 +1,23 @@
 {
-  "imported_at": "2026-11-23T07:16:16+00:00",
+  "imported_at": "2026-12-02T08:18:26+00:00",
   "sources": 50,
-  "sources_with_text": 40,
-  "seeds_with_hops": 30,
-  "hops": 300,
-  "complete_chains": 60,
-  "hops_fully_labelled": 1,
+  "sources_with_text": 50,
+  "seeds_with_hops": 50,
+  "hops": 500,
+  "complete_chains": 100,
+  "hops_fully_labelled": 500,
   "hops_by_member": {
     "Shani": 100,
     "Esther": 100,
+    "Zhi Kai": 100,
+    "Ko Ko": 100,
     "Desmond": 100
   },
-  "warnings": []
+  "warnings": [
+    {
+      "kind": "copied",
+      "where": "A_040_h5",
+      "message": "child_text is identical to parent_text"
+    }
+  ]
 }

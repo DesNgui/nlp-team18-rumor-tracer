@@ -1,15 +1,19 @@
-import { useEffect, useState } from "react";
-import { api, type Meta, type SeedDetail, type SeedRow } from "./api";
+import { useEffect, useMemo, useState } from "react";
+import { api, type ChangeStatus, type FactMatrix as Matrix, type Meta, type SeedDetail, type SeedRow } from "./api";
 import SeedList from "./components/SeedList";
 import ChainGraph from "./components/ChainGraph";
 import Inspector from "./components/Inspector";
 import StatsView from "./components/StatsView";
 import FactMatrix from "./components/FactMatrix";
+import TryView from "./components/TryView";
 
-/** URL hash holds the view: #/chains/<seed_id>/<row_id?>  or  #/drift */
+type View = "chains" | "drift" | "try";
+
+/** URL hash holds the view: #/chains/<seed_id>/<row_id?>, #/drift or #/try */
 function readHash() {
-  const [, view, seed, hop] = window.location.hash.split("/");
-  return { view: view === "drift" ? "drift" : "chains", seed: seed || null, hop: hop || null } as const;
+  const [, v, seed, hop] = window.location.hash.split("/");
+  const view: View = v === "drift" ? "drift" : v === "try" ? "try" : "chains";
+  return { view, seed: seed || null, hop: hop || null };
 }
 
 export default function App() {
@@ -17,6 +21,7 @@ export default function App() {
   const [meta, setMeta] = useState<Meta | null>(null);
   const [seeds, setSeeds] = useState<SeedRow[]>([]);
   const [detail, setDetail] = useState<SeedDetail | null>(null);
+  const [matrix, setMatrix] = useState<Matrix | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [listOpen, setListOpen] = useState(false);
 
@@ -35,18 +40,19 @@ export default function App() {
   const seedId = route.seed ?? seeds[0]?.seed_id ?? null;
   useEffect(() => {
     if (!seedId) return;
-    setDetail(null);
+    setDetail(null); setMatrix(null);
     api.seed(seedId).then(setDetail).catch((e) => setError(String(e.message ?? e)));
+    api.facts(seedId).then(setMatrix).catch(() => setMatrix(null));
   }, [seedId]);
 
-  const go = (view: string, seed?: string | null, hop?: string | null) => {
+  const go = (view: View, seed?: string | null, hop?: string | null) => {
     window.location.hash = ["", view, seed ?? "", hop ?? ""].join("/").replace(/\/+$/, "");
   };
 
-  // Esc closes the open drawer, hop details first
+  // Esc closes the open drawer, hop details first (the Try view handles its own)
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key !== "Escape") return;
+      if (e.key !== "Escape" || route.view !== "chains") return;
       if (route.hop) go("chains", seedId);
       else if (listOpen) setListOpen(false);
     };
@@ -54,7 +60,14 @@ export default function App() {
     return () => window.removeEventListener("keydown", onKey);
   });
 
+  const status = useMemo(() => {
+    const out: Record<string, ChangeStatus | null> = {};
+    Object.values(detail?.chains ?? {}).forEach((hs) => hs?.forEach((h) => { out[h.row_id] = h.change?.overall ?? null; }));
+    return out;
+  }, [detail]);
+
   const s = detail?.source;
+  const views: [View, string][] = [["chains", "Chains"], ["drift", "Drift by hop"], ["try", "Try your own"]];
   return (
     <div className="shell">
       <header className="topbar">
@@ -64,8 +77,10 @@ export default function App() {
           <span className="name">Rumor Tracer</span>
         </div>
         <nav className="views" aria-label="Views">
-          <button aria-current={route.view === "chains" ? "page" : undefined} onClick={() => go("chains", seedId)}>Chains</button>
-          <button aria-current={route.view === "drift" ? "page" : undefined} onClick={() => go("drift")}>Drift by hop</button>
+          {views.map(([v, label]) => (
+            <button key={v} aria-current={route.view === v ? "page" : undefined}
+              onClick={() => go(v, v === "chains" ? seedId : null)}>{label}</button>
+          ))}
         </nav>
       </header>
 
@@ -73,13 +88,15 @@ export default function App() {
 
       {!error && route.view === "drift" && <main className="main" id="top"><StatsView meta={meta} /></main>}
 
+      {!error && route.view === "try" && <TryView />}
+
       {!error && route.view === "chains" && (
         <main className="stage" id="top">
-          {!seeds.length && <p className="empty">No chains yet. Run <code>python -m rumor_tracer import-sheet</code>.</p>}
+          {!seeds.length && meta && <p className="empty">No chains yet. Run <code>python -m rumor_tracer import-sheet</code> with the team Sheet export.</p>}
           {detail && s && (
             <ChainGraph key={s.seed_id} detail={detail} selected={route.hop}
               onSelect={(h) => go("chains", seedId, h)}
-              footer={<FactMatrix seedId={s.seed_id} selected={route.hop} onSelect={(h) => go("chains", seedId, h)} />}
+              footer={<FactMatrix matrix={matrix} status={status} selected={route.hop} onSelect={(h) => go("chains", seedId, h)} />}
               lead={
                 <div className="passage-head">
                   <button className="btn btn--secondary" onClick={() => setListOpen(true)} aria-expanded={listOpen}
@@ -98,7 +115,8 @@ export default function App() {
               } />
           )}
           {route.hop && detail && (
-            <Inspector rowId={route.hop} detail={detail} meta={meta} onClose={() => go("chains", seedId)} />
+            <Inspector rowId={route.hop} detail={detail} onClose={() => go("chains", seedId)}
+              baselineModels={meta?.baselines?.models ?? []} run={meta?.baselines?.run} />
           )}
         </main>
       )}

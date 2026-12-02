@@ -1,9 +1,29 @@
 export type Flags = Record<string, 0 | 1 | null>;
+/** A: team member first · B: AI only · U: a chain the visitor submitted */
+export type Lane = "A" | "B" | "U";
+export type ChangeKind = "contradiction" | "addition" | "omission";
+/** From the team flags: changed here (new), carried from an earlier hop (inherited), restored (corrected), none. */
+export type ChangeStatus = "new" | "inherited" | "corrected" | "faithful";
+export interface Change { overall: ChangeStatus | null; by_kind: Record<ChangeKind, ChangeStatus | null> }
+
+/** Message-level baseline scores for one hop: {model: {context: {scores, thresholds}}}, keys like "root_addition". */
+export type BaselineContext = "both" | "parent" | "root";
+export type HopBaselines = Record<string, Partial<Record<BaselineContext, {
+  scores: Record<string, number | null>; thresholds: Record<string, number>;
+}>>>;
+export interface BaselineModel { model: string; name: string }
+export interface BaselineSummary {
+  run: string;
+  models: BaselineModel[];
+  auroc: { model: string; name: string; context: BaselineContext; mean_auroc: number | null;
+    ci95: [number, number] | null; macro_f1: number | null }[];
+}
 
 export interface HopSummary {
   row_id: string;
   chain_id: string;
-  chain_label: "A" | "B";
+  chain_label: Lane;
+  change: Change;
   hop: number;
   author: string;
   model: string;
@@ -48,7 +68,7 @@ export interface SeedRow extends Source {
 
 export interface SeedDetail {
   source: Source;
-  chains: Partial<Record<"A" | "B", HopSummary[]>>;
+  chains: Partial<Record<Lane, HopSummary[]>>;
 }
 
 export interface Segment {
@@ -78,6 +98,7 @@ export interface HopDetail extends HopSummary {
   numbers_vs_root: NumberCheck;
   facts_vs_parent: FactCompare;
   facts_vs_root: FactCompare;
+  baselines: HopBaselines | null;
 }
 
 export type FactKind = "number" | "time" | "name";
@@ -94,7 +115,7 @@ export interface FactCompare {
 /** Every fact in the original, followed through each hop of both chains. */
 export interface FactMatrix {
   rows: { kind: FactKind; text: string; key: string }[];
-  chains: Partial<Record<"A" | "B", {
+  chains: Partial<Record<Lane, {
     row_id: string; hop: number;
     cells: { status: FactStatus; text: string | null }[];
     new: string[];
@@ -114,6 +135,8 @@ export interface Meta {
   members: string[];
   source_groups: string[];
   scorers: { name: string; description: string; kind: string }[];
+  baselines: BaselineSummary | null;
+  live_models: BaselineModel[];
 }
 
 export interface Agg {
@@ -126,11 +149,20 @@ export interface Agg {
   new_numbers_rate: number | null;
   n_labelled: number;
   flag_rates: Record<string, number | null> | null;
+  change_counts: Record<ChangeStatus, number>;
 }
 
 export interface Stats {
   by_hop: (Agg & { chain_label: "A" | "B"; hop: number })[];
   by_model: (Agg & { model: string })[];
+  baselines: BaselineSummary | null;
+}
+
+/** POST /api/analyze: a submitted chain, shaped like a seed so the same views can show it. */
+export interface AnalyzeResult extends SeedDetail {
+  hops: Record<string, HopDetail>;
+  facts: FactMatrix;
+  baseline_models: BaselineModel[];
 }
 
 export interface ScoreResult {
@@ -153,4 +185,15 @@ export const api = {
   facts: (seedId: string) => get<FactMatrix>(`/api/seeds/${seedId}/facts`),
   stats: () => get<Stats>("/api/stats"),
   score: (id: string, scorer: string) => get<ScoreResult>(`/api/hops/${id}/score?scorer=${scorer}`),
+  analyze: async (root_text: string, hops: string[], labels: string[]): Promise<AnalyzeResult> => {
+    const r = await fetch("/api/analyze", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ root_text, hops, labels }),
+    });
+    if (!r.ok) {
+      const detail = await r.json().catch(() => null);
+      throw new Error(typeof detail?.detail === "string" ? detail.detail : `The server returned ${r.status}.`);
+    }
+    return r.json();
+  },
 };

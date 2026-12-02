@@ -20,7 +20,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
 from rumor_tracer import paths
-from rumor_tracer.api import scorers
+from rumor_tracer.api import baselines_view, scorers
 from rumor_tracer.api.facts import chain_matrix, compare as fact_compare
 from rumor_tracer.api.textdiff import number_check, similarity, word_diff
 from rumor_tracer.sheet import FLAG_COLS, SHEET_DIR
@@ -85,6 +85,33 @@ class Store:
 
 
 store = Store()
+runs = baselines_view.RunStore()
+
+KINDS = ("contradiction", "addition", "omission")
+STATUS_ORDER = ("new", "inherited", "corrected", "faithful")
+
+
+def _status(p, r):
+    """Change status from one parent flag and one root flag (report, Section 3).
+    new: changed at this hop and still off the original; inherited: carried from an earlier hop;
+    corrected: this hop restored the original; faithful: no change against either reference."""
+    if p not in (0, 1) or r not in (0, 1):
+        return None
+    if p and r:
+        return "new"
+    if p:
+        return "corrected"
+    if r:
+        return "inherited"
+    return "faithful"
+
+
+def change_status(labels: dict) -> dict:
+    """{"overall": status, "by_kind": {kind: status}}. Overall takes the first of new > inherited > corrected."""
+    by_kind = {k: _status(labels.get(f"parent_{k}"), labels.get(f"root_{k}")) for k in KINDS}
+    known = [s for s in by_kind.values() if s]
+    overall = next((s for s in STATUS_ORDER if s in known), None) if len(known) == len(KINDS) else None
+    return {"overall": overall, "by_kind": by_kind}
 
 
 def _summary(h: dict) -> dict:
@@ -97,7 +124,7 @@ def _summary(h: dict) -> dict:
         "number_retention": h["root_numbers"]["retention"],
         "new_numbers": h["root_numbers"]["new"],
         "labels": h["labels"], "parent_change": h["parent_change"], "root_change": h["root_change"],
-        "status": h["status"],
+        "status": h["status"], "change": change_status(h["labels"]),
     }
 
 
@@ -118,6 +145,20 @@ def _avg(xs):
 
 app = FastAPI(title="Rumor Tracer API", version="0.1.0",
               description="Telephone-game chains from the team sheet, for the evolution graph and claim inspector.")
+@app.on_event("startup")
+def _warm_models():
+    """Load the CPU baselines in the background, so the first submitted chain doesn't wait for them."""
+    import threading
+
+    def warm():
+        try:  # scoring a tiny chain also loads the sentence encoder the SBERT models need
+            baselines_view.score_chain("The council approved 12 parks in 2026.", ["The council approved 12 parks."])
+        except Exception:  # noqa: BLE001  warming is best effort; /api/analyze reports real failures
+            pass
+
+    threading.Thread(target=warm, daemon=True).start()
+
+
 app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
                    allow_methods=["*"], allow_headers=["*"])
 
@@ -134,6 +175,9 @@ def meta():
         "flags": FLAG_COLS,
         "chain_names": CHAIN_NAMES,
         "scorers": scorers.list_scorers(),
+        "baselines": runs.load().summary(),
+        "live_models": [{"model": m, "name": baselines_view.display_name(m)}
+                        for m in baselines_view.live_available()],
     }
 
 
@@ -221,6 +265,7 @@ def hop_detail(row_id: str):
         "numbers_vs_root": h["root_numbers"],
         "facts_vs_parent": fact_compare(h["parent_text"], h["child_text"]),
         "facts_vs_root": fact_compare(h["root_text"], h["child_text"]),
+        "baselines": runs.load().for_hop(h["chain_id"], h["hop"]),
         "claims": None,  # filled once Esther's claim splits land in data/claims/
     }
 
@@ -248,11 +293,80 @@ def stats():
             "new_numbers_rate": _avg([1.0 if h["root_numbers"]["new"] else 0.0 for h in hs]),
             "n_labelled": len(labelled),
             "flag_rates": {f: _avg([h["labels"][f] for h in labelled]) for f in FLAG_COLS} if labelled else None,
+            "change_counts": {s: sum(change_status(h["labels"])["overall"] == s for h in hs) for s in STATUS_ORDER},
         }
 
     return {
         "by_hop": [{"chain_label": c, "hop": hop, **agg(hs)} for (c, hop), hs in sorted(by_hop.items())],
         "by_model": [{"model": m, **agg(hs)} for m, hs in sorted(by_model.items())],
+        "baselines": runs.load().summary(),
+    }
+
+
+class SubmitIn(BaseModel):
+    root_text: str
+    hops: list[str]
+    labels: list[str] | None = None   # who or what wrote each hop, optional
+
+
+MAX_CHARS, MAX_HOPS = 4000, 10
+
+
+@app.post("/api/analyze")
+def analyze(body: SubmitIn):
+    """Analyse a chain a visitor submits: the same hop records, fact matrix and CPU baseline scores as the team
+    chains, computed on the fly. Nothing is stored."""
+    root = " ".join(body.root_text.split())
+    hops = [" ".join(t.split()) for t in body.hops]
+    if not root:
+        raise HTTPException(422, "Write the original message first.")
+    if not hops or not all(hops):
+        raise HTTPException(422, "Every retelling needs some text. Remove empty ones.")
+    if len(hops) > MAX_HOPS:
+        raise HTTPException(422, f"Use at most {MAX_HOPS} retellings.")
+    if any(len(t) > MAX_CHARS for t in [root, *hops]):
+        raise HTTPException(422, f"Keep each message under {MAX_CHARS} characters.")
+    labels = [(x or "").strip() for x in (body.labels or [])] + [""] * len(hops)
+
+    try:
+        scores = baselines_view.score_chain(root, hops)
+        scored_ok = True
+    except Exception:  # noqa: BLE001  the fact tracker still works without the models
+        scores, scored_ok = {}, False
+
+    records, details, parent = [], {}, root
+    for i, text in enumerate(hops, 1):
+        rid = f"U_h{i}"
+        pw, cw = len(parent.split()), len(text.split())
+        rec = {
+            "row_id": rid, "chain_id": "U", "chain_label": "U", "hop": i,
+            "author": "submitted", "model": labels[i - 1], "model_version": labels[i - 1],
+            "child_text": text, "child_words": cw, "words_vs_parent": round((cw - pw) / pw, 3) if pw else None,
+            "root_similarity": similarity(root, text), "parent_similarity": similarity(parent, text),
+            "number_retention": number_check(root, text)["retention"], "new_numbers": number_check(root, text)["new"],
+            "labels": {f: None for f in FLAG_COLS}, "parent_change": None, "root_change": None, "status": "",
+            "change": {"overall": None, "by_kind": {k: None for k in KINDS}},
+        }
+        records.append(rec)
+        details[rid] = {
+            **rec, "seed_id": "submitted", "chain_type": "submitted", "prompt_id": "", "prompt_template": "",
+            "notes": "", "root_text": root, "parent_text": parent,
+            "diff_vs_parent": word_diff(parent, text), "diff_vs_root": word_diff(root, text),
+            "numbers_vs_parent": number_check(parent, text), "numbers_vs_root": number_check(root, text),
+            "facts_vs_parent": fact_compare(parent, text), "facts_vs_root": fact_compare(root, text),
+            "baselines": scores.get(i), "claims": None,
+        }
+        parent = text
+
+    m = chain_matrix(root, [{"row_id": r["row_id"], "hop": r["hop"], "child_text": r["child_text"]} for r in records])
+    return {
+        "source": {"seed_id": "submitted", "assigned_to": "", "source_group": "", "source_url": "", "publisher": "",
+                   "title": "Your chain", "published_date": "", "root_text": root, "root_words": str(len(root.split()))},
+        "chains": {"U": records},
+        "hops": details,
+        "facts": {"rows": m["rows"], "chains": {"U": m["cols"]}},
+        "baseline_models": [{"model": x, "name": baselines_view.display_name(x)}
+                            for x in baselines_view.live_available()] if scored_ok else [],
     }
 
 

@@ -1,6 +1,8 @@
 # Baseline results (final, 30 Nov 2026)
 
-The final baseline run on the team's Chain Log: all 500 hops (50 passages × 2 chains × 5 hops), every hop with all 6 team flags (the data in `data/sheet/`). It was run on a free Google Colab T4 GPU with the code in `src/rt_baselines/`.
+The final baseline run on the team's Chain Log: all 500 hops (50 passages × 2 chains × 5 hops), every hop with all 6 team flags. It was run on a free Google Colab T4 GPU with the code in `src/rt_baselines/`.
+
+**Which data:** the 30 Nov sheet import. On 2 Dec, B_049 h2–h5 were re-collected in the sheet (new message texts, flags not yet re-checked), so `data/sheet/` now differs from this run in those 4 hops only. Re-run once their flags are re-checked. These 4 hops are among the 10 problem hops; dropping all 10 changed no score by more than 0.006 with the thresholds kept fixed.
 
 | File | What it is |
 |---|---|
@@ -30,7 +32,7 @@ The final baseline run on the team's Chain Log: all 500 hops (50 passages × 2 c
 ## Reproduce
 
 ```bash
-python -m rumor_tracer import-sheet <final chain log export.xlsx>     # or use data/sheet/ as committed
+python -m rumor_tracer import-sheet <final chain log export.xlsx>     # data/sheet/ as committed has the re-collected B_049
 python -m rumor_tracer score --run baselines-full \
   --models tfidf_lr,sbert_cosine,sbert_lr,alignscore --alignscore-size large \
   --nli-model MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli,MoritzLaurer/DeBERTa-v3-large-mnli-fever-anli-ling-wanli

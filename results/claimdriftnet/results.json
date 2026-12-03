@@ -1,0 +1,1072 @@
+{
+ "config": {
+  "C": 1.0,
+  "class_weight": "balanced",
+  "folds": 5,
+  "seed": 18,
+  "n_boot": 10000,
+  "n_auc": 2000
+ },
+ "n_hops": 500,
+ "n_passages": 50,
+ "learned_features": {
+  "parent": 37,
+  "root": 37,
+  "both": 120,
+  "both_nocross": 74
+ },
+ "results": [
+  {
+   "model": "alignscore",
+   "context": "both",
+   "n_messages": 500,
+   "n_seeds": 50,
+   "parent_contradiction": {
+    "f1": 0.2332,
+    "support": 69,
+    "predicted": 154,
+    "auroc": 0.6587
+   },
+   "parent_addition": {
+    "f1": 0.3243,
+    "support": 41,
+    "predicted": 33,
+    "auroc": 0.7761
+   },
+   "parent_omission": {
+    "f1": 0.7531,
+    "support": 110,
+    "predicted": 129,
+    "auroc": 0.9457
+   },
+   "root_contradiction": {
+    "f1": 0.4975,
+    "support": 136,
+    "predicted": 262,
+    "auroc": 0.66
+   },
+   "root_addition": {
+    "f1": 0.4664,
+    "support": 86,
+    "predicted": 167,
+    "auroc": 0.7754
+   },
+   "root_omission": {
+    "f1": 0.7944,
+    "support": 248,
+    "predicted": 321,
+    "auroc": 0.8677
+   },
+   "macro_f1": 0.5115,
+   "mean_auroc": 0.7806,
+   "macro_f1_ci95": [
+    0.4635,
+    0.5547
+   ],
+   "mean_auroc_ci95": [
+    0.755,
+    0.8077
+   ]
+  },
+  {
+   "model": "alignscore",
+   "context": "parent",
+   "n_messages": 500,
+   "n_seeds": 50,
+   "parent_contradiction": {
+    "f1": 0.2332,
+    "support": 69,
+    "predicted": 154,
+    "auroc": 0.6587
+   },
+   "parent_addition": {
+    "f1": 0.3243,
+    "support": 41,
+    "predicted": 33,
+    "auroc": 0.7761
+   },
+   "parent_omission": {
+    "f1": 0.7531,
+    "support": 110,
+    "predicted": 129,
+    "auroc": 0.9457
+   },
+   "root_contradiction": {
+    "f1": 0.4083,
+    "support": 136,
+    "predicted": 393,
+    "auroc": 0.5775
+   },
+   "root_addition": {
+    "f1": 0.3262,
+    "support": 86,
+    "predicted": 196,
+    "auroc": 0.6486
+   },
+   "root_omission": {
+    "f1": 0.0,
+    "support": 248,
+    "predicted": 0,
+    "auroc": null
+   },
+   "macro_f1": 0.3409,
+   "mean_auroc": 0.7213,
+   "macro_f1_ci95": [
+    0.3015,
+    0.376
+   ],
+   "mean_auroc_ci95": [
+    0.6875,
+    0.7543
+   ]
+  },
+  {
+   "model": "alignscore",
+   "context": "root",
+   "n_messages": 500,
+   "n_seeds": 50,
+   "parent_contradiction": {
+    "f1": 0.2928,
+    "support": 69,
+    "predicted": 252,
+    "auroc": 0.6013
+   },
+   "parent_addition": {
+    "f1": 0.2482,
+    "support": 41,
+    "predicted": 96,
+    "auroc": 0.7362
+   },
+   "parent_omission": {
+    "f1": 0.0,
+    "support": 110,
+    "predicted": 0,
+    "auroc": null
+   },
+   "root_contradiction": {
+    "f1": 0.4975,
+    "support": 136,
+    "predicted": 262,
+    "auroc": 0.66
+   },
+   "root_addition": {
+    "f1": 0.4664,
+    "support": 86,
+    "predicted": 167,
+    "auroc": 0.7754
+   },
+   "root_omission": {
+    "f1": 0.7944,
+    "support": 248,
+    "predicted": 321,
+    "auroc": 0.8677
+   },
+   "macro_f1": 0.3832,
+   "mean_auroc": 0.7281,
+   "macro_f1_ci95": [
+    0.3442,
+    0.4157
+   ],
+   "mean_auroc_ci95": [
+    0.6928,
+    0.7633
+   ]
+  },
+  {
+   "model": "claimdriftnet",
+   "context": "both",
+   "n_messages": 500,
+   "n_seeds": 50,
+   "parent_contradiction": {
+    "f1": 0.2909,
+    "support": 69,
+    "predicted": 151,
+    "auroc": 0.6728
+   },
+   "parent_addition": {
+    "f1": 0.3457,
+    "support": 41,
+    "predicted": 40,
+    "auroc": 0.8097
+   },
+   "parent_omission": {
+    "f1": 0.8201,
+    "support": 110,
+    "predicted": 129,
+    "auroc": 0.9571
+   },
+   "root_contradiction": {
+    "f1": 0.4523,
+    "support": 136,
+    "predicted": 346,
+    "auroc": 0.6427
+   },
+   "root_addition": {
+    "f1": 0.4653,
+    "support": 86,
+    "predicted": 159,
+    "auroc": 0.7979
+   },
+   "root_omission": {
+    "f1": 0.8178,
+    "support": 248,
+    "predicted": 268,
+    "auroc": 0.8901
+   },
+   "macro_f1": 0.532,
+   "mean_auroc": 0.7951,
+   "macro_f1_ci95": [
+    0.485,
+    0.5746
+   ],
+   "mean_auroc_ci95": [
+    0.7627,
+    0.8274
+   ]
+  },
+  {
+   "model": "claimdriftnet",
+   "context": "parent",
+   "n_messages": 500,
+   "n_seeds": 50,
+   "parent_contradiction": {
+    "f1": 0.2909,
+    "support": 69,
+    "predicted": 151,
+    "auroc": 0.6728
+   },
+   "parent_addition": {
+    "f1": 0.3457,
+    "support": 41,
+    "predicted": 40,
+    "auroc": 0.8097
+   },
+   "parent_omission": {
+    "f1": 0.8201,
+    "support": 110,
+    "predicted": 129,
+    "auroc": 0.9571
+   },
+   "root_contradiction": {
+    "f1": 0.4068,
+    "support": 136,
+    "predicted": 454,
+    "auroc": 0.5427
+   },
+   "root_addition": {
+    "f1": 0.3481,
+    "support": 86,
+    "predicted": 207,
+    "auroc": 0.6886
+   },
+   "root_omission": {
+    "f1": 0.6613,
+    "support": 248,
+    "predicted": 499,
+    "auroc": 0.6112
+   },
+   "macro_f1": 0.4788,
+   "mean_auroc": 0.7137,
+   "macro_f1_ci95": [
+    0.4376,
+    0.5164
+   ],
+   "mean_auroc_ci95": [
+    0.684,
+    0.7421
+   ]
+  },
+  {
+   "model": "claimdriftnet",
+   "context": "root",
+   "n_messages": 500,
+   "n_seeds": 50,
+   "parent_contradiction": {
+    "f1": 0.2682,
+    "support": 69,
+    "predicted": 356,
+    "auroc": 0.5992
+   },
+   "parent_addition": {
+    "f1": 0.2182,
+    "support": 41,
+    "predicted": 69,
+    "auroc": 0.7205
+   },
+   "parent_omission": {
+    "f1": 0.4938,
+    "support": 110,
+    "predicted": 214,
+    "auroc": 0.7793
+   },
+   "root_contradiction": {
+    "f1": 0.4764,
+    "support": 136,
+    "predicted": 372,
+    "auroc": 0.6249
+   },
+   "root_addition": {
+    "f1": 0.4492,
+    "support": 86,
+    "predicted": 150,
+    "auroc": 0.7967
+   },
+   "root_omission": {
+    "f1": 0.8301,
+    "support": 248,
+    "predicted": 270,
+    "auroc": 0.8983
+   },
+   "macro_f1": 0.456,
+   "mean_auroc": 0.7365,
+   "macro_f1_ci95": [
+    0.415,
+    0.4925
+   ],
+   "mean_auroc_ci95": [
+    0.6982,
+    0.7755
+   ]
+  },
+  {
+   "model": "claimdriftnet_learned",
+   "context": "both",
+   "n_messages": 500,
+   "n_seeds": 50,
+   "parent_contradiction": {
+    "f1": 0.3507,
+    "support": 69,
+    "predicted": 142,
+    "auroc": 0.7062
+   },
+   "parent_addition": {
+    "f1": 0.2857,
+    "support": 41,
+    "predicted": 57,
+    "auroc": 0.6912
+   },
+   "parent_omission": {
+    "f1": 0.7068,
+    "support": 110,
+    "predicted": 139,
+    "auroc": 0.9189
+   },
+   "root_contradiction": {
+    "f1": 0.3977,
+    "support": 136,
+    "predicted": 397,
+    "auroc": 0.5398
+   },
+   "root_addition": {
+    "f1": 0.2862,
+    "support": 86,
+    "predicted": 494,
+    "auroc": 0.44
+   },
+   "root_omission": {
+    "f1": 0.7881,
+    "support": 248,
+    "predicted": 257,
+    "auroc": 0.8757
+   },
+   "macro_f1": 0.4692,
+   "mean_auroc": 0.6953,
+   "macro_f1_ci95": [
+    0.4255,
+    0.5126
+   ],
+   "mean_auroc_ci95": [
+    0.6537,
+    0.7394
+   ]
+  },
+  {
+   "model": "claimdriftnet_learned",
+   "context": "both_nocross",
+   "n_messages": 500,
+   "n_seeds": 50,
+   "parent_contradiction": {
+    "f1": 0.3348,
+    "support": 69,
+    "predicted": 152,
+    "auroc": 0.6939
+   },
+   "parent_addition": {
+    "f1": 0.1905,
+    "support": 41,
+    "predicted": 43,
+    "auroc": 0.6597
+   },
+   "parent_omission": {
+    "f1": 0.7783,
+    "support": 110,
+    "predicted": 111,
+    "auroc": 0.9279
+   },
+   "root_contradiction": {
+    "f1": 0.4057,
+    "support": 136,
+    "predicted": 426,
+    "auroc": 0.5355
+   },
+   "root_addition": {
+    "f1": 0.2882,
+    "support": 86,
+    "predicted": 490,
+    "auroc": 0.4614
+   },
+   "root_omission": {
+    "f1": 0.7619,
+    "support": 248,
+    "predicted": 256,
+    "auroc": 0.882
+   },
+   "macro_f1": 0.4599,
+   "mean_auroc": 0.6934,
+   "macro_f1_ci95": [
+    0.4222,
+    0.4978
+   ],
+   "mean_auroc_ci95": [
+    0.6556,
+    0.7344
+   ]
+  },
+  {
+   "model": "claimdriftnet_learned",
+   "context": "parent",
+   "n_messages": 500,
+   "n_seeds": 50,
+   "parent_contradiction": {
+    "f1": 0.4188,
+    "support": 69,
+    "predicted": 165,
+    "auroc": 0.7651
+   },
+   "parent_addition": {
+    "f1": 0.32,
+    "support": 41,
+    "predicted": 34,
+    "auroc": 0.6835
+   },
+   "parent_omission": {
+    "f1": 0.7931,
+    "support": 110,
+    "predicted": 122,
+    "auroc": 0.9425
+   },
+   "root_contradiction": {
+    "f1": 0.3979,
+    "support": 136,
+    "predicted": 427,
+    "auroc": 0.5042
+   },
+   "root_addition": {
+    "f1": 0.2089,
+    "support": 86,
+    "predicted": 297,
+    "auroc": 0.5347
+   },
+   "root_omission": {
+    "f1": 0.6424,
+    "support": 248,
+    "predicted": 440,
+    "auroc": 0.6536
+   },
+   "macro_f1": 0.4635,
+   "mean_auroc": 0.6806,
+   "macro_f1_ci95": [
+    0.4244,
+    0.4998
+   ],
+   "mean_auroc_ci95": [
+    0.6493,
+    0.711
+   ]
+  },
+  {
+   "model": "claimdriftnet_learned",
+   "context": "root",
+   "n_messages": 500,
+   "n_seeds": 50,
+   "parent_contradiction": {
+    "f1": 0.2005,
+    "support": 69,
+    "predicted": 330,
+    "auroc": 0.509
+   },
+   "parent_addition": {
+    "f1": 0.18,
+    "support": 41,
+    "predicted": 59,
+    "auroc": 0.5435
+   },
+   "parent_omission": {
+    "f1": 0.5017,
+    "support": 110,
+    "predicted": 193,
+    "auroc": 0.7543
+   },
+   "root_contradiction": {
+    "f1": 0.4185,
+    "support": 136,
+    "predicted": 318,
+    "auroc": 0.5539
+   },
+   "root_addition": {
+    "f1": 0.2857,
+    "support": 86,
+    "predicted": 474,
+    "auroc": 0.4913
+   },
+   "root_omission": {
+    "f1": 0.8015,
+    "support": 248,
+    "predicted": 271,
+    "auroc": 0.8963
+   },
+   "macro_f1": 0.398,
+   "mean_auroc": 0.6247,
+   "macro_f1_ci95": [
+    0.3593,
+    0.4351
+   ],
+   "mean_auroc_ci95": [
+    0.5875,
+    0.6649
+   ]
+  },
+  {
+   "model": "nli_DeBERTa-v3-base-mnli-fever-anli",
+   "context": "both",
+   "n_messages": 500,
+   "n_seeds": 50,
+   "parent_contradiction": {
+    "f1": 0.3474,
+    "support": 69,
+    "predicted": 144,
+    "auroc": 0.6783
+   },
+   "parent_addition": {
+    "f1": 0.3038,
+    "support": 41,
+    "predicted": 38,
+    "auroc": 0.773
+   },
+   "parent_omission": {
+    "f1": 0.7521,
+    "support": 110,
+    "predicted": 132,
+    "auroc": 0.9364
+   },
+   "root_contradiction": {
+    "f1": 0.4615,
+    "support": 136,
+    "predicted": 332,
+    "auroc": 0.619
+   },
+   "root_addition": {
+    "f1": 0.4533,
+    "support": 86,
+    "predicted": 139,
+    "auroc": 0.7935
+   },
+   "root_omission": {
+    "f1": 0.7886,
+    "support": 248,
+    "predicted": 315,
+    "auroc": 0.8607
+   },
+   "macro_f1": 0.5178,
+   "mean_auroc": 0.7768,
+   "macro_f1_ci95": [
+    0.4685,
+    0.5607
+   ],
+   "mean_auroc_ci95": [
+    0.7409,
+    0.8105
+   ]
+  },
+  {
+   "model": "nli_DeBERTa-v3-base-mnli-fever-anli",
+   "context": "parent",
+   "n_messages": 500,
+   "n_seeds": 50,
+   "parent_contradiction": {
+    "f1": 0.3474,
+    "support": 69,
+    "predicted": 144,
+    "auroc": 0.6783
+   },
+   "parent_addition": {
+    "f1": 0.3038,
+    "support": 41,
+    "predicted": 38,
+    "auroc": 0.773
+   },
+   "parent_omission": {
+    "f1": 0.7521,
+    "support": 110,
+    "predicted": 132,
+    "auroc": 0.9364
+   },
+   "root_contradiction": {
+    "f1": 0.4277,
+    "support": 136,
+    "predicted": 500,
+    "auroc": 0.5238
+   },
+   "root_addition": {
+    "f1": 0.3302,
+    "support": 86,
+    "predicted": 229,
+    "auroc": 0.657
+   },
+   "root_omission": {
+    "f1": 0.0,
+    "support": 248,
+    "predicted": 0,
+    "auroc": null
+   },
+   "macro_f1": 0.3602,
+   "mean_auroc": 0.7137,
+   "macro_f1_ci95": [
+    0.3181,
+    0.3978
+   ],
+   "mean_auroc_ci95": [
+    0.6699,
+    0.7537
+   ]
+  },
+  {
+   "model": "nli_DeBERTa-v3-base-mnli-fever-anli",
+   "context": "root",
+   "n_messages": 500,
+   "n_seeds": 50,
+   "parent_contradiction": {
+    "f1": 0.2917,
+    "support": 69,
+    "predicted": 219,
+    "auroc": 0.6094
+   },
+   "parent_addition": {
+    "f1": 0.2529,
+    "support": 41,
+    "predicted": 46,
+    "auroc": 0.6998
+   },
+   "parent_omission": {
+    "f1": 0.0,
+    "support": 110,
+    "predicted": 0,
+    "auroc": null
+   },
+   "root_contradiction": {
+    "f1": 0.4615,
+    "support": 136,
+    "predicted": 332,
+    "auroc": 0.619
+   },
+   "root_addition": {
+    "f1": 0.4533,
+    "support": 86,
+    "predicted": 139,
+    "auroc": 0.7935
+   },
+   "root_omission": {
+    "f1": 0.7886,
+    "support": 248,
+    "predicted": 315,
+    "auroc": 0.8607
+   },
+   "macro_f1": 0.3747,
+   "mean_auroc": 0.7165,
+   "macro_f1_ci95": [
+    0.3299,
+    0.4118
+   ],
+   "mean_auroc_ci95": [
+    0.6733,
+    0.7594
+   ]
+  },
+  {
+   "model": "nli_DeBERTa-v3-large-mnli-fever-anli-ling-wanli",
+   "context": "both",
+   "n_messages": 500,
+   "n_seeds": 50,
+   "parent_contradiction": {
+    "f1": 0.3294,
+    "support": 69,
+    "predicted": 101,
+    "auroc": 0.5952
+   },
+   "parent_addition": {
+    "f1": 0.411,
+    "support": 41,
+    "predicted": 32,
+    "auroc": 0.7844
+   },
+   "parent_omission": {
+    "f1": 0.7782,
+    "support": 110,
+    "predicted": 129,
+    "auroc": 0.957
+   },
+   "root_contradiction": {
+    "f1": 0.3603,
+    "support": 136,
+    "predicted": 297,
+    "auroc": 0.5898
+   },
+   "root_addition": {
+    "f1": 0.4053,
+    "support": 86,
+    "predicted": 215,
+    "auroc": 0.7465
+   },
+   "root_omission": {
+    "f1": 0.7925,
+    "support": 248,
+    "predicted": 282,
+    "auroc": 0.8851
+   },
+   "macro_f1": 0.5128,
+   "mean_auroc": 0.7597,
+   "macro_f1_ci95": [
+    0.4613,
+    0.5604
+   ],
+   "mean_auroc_ci95": [
+    0.7207,
+    0.799
+   ]
+  },
+  {
+   "model": "nli_DeBERTa-v3-large-mnli-fever-anli-ling-wanli",
+   "context": "parent",
+   "n_messages": 500,
+   "n_seeds": 50,
+   "parent_contradiction": {
+    "f1": 0.3294,
+    "support": 69,
+    "predicted": 101,
+    "auroc": 0.5952
+   },
+   "parent_addition": {
+    "f1": 0.411,
+    "support": 41,
+    "predicted": 32,
+    "auroc": 0.7844
+   },
+   "parent_omission": {
+    "f1": 0.7782,
+    "support": 110,
+    "predicted": 129,
+    "auroc": 0.957
+   },
+   "root_contradiction": {
+    "f1": 0.4277,
+    "support": 136,
+    "predicted": 500,
+    "auroc": 0.5082
+   },
+   "root_addition": {
+    "f1": 0.3088,
+    "support": 86,
+    "predicted": 186,
+    "auroc": 0.6315
+   },
+   "root_omission": {
+    "f1": 0.0,
+    "support": 248,
+    "predicted": 0,
+    "auroc": null
+   },
+   "macro_f1": 0.3759,
+   "mean_auroc": 0.6953,
+   "macro_f1_ci95": [
+    0.3334,
+    0.4158
+   ],
+   "mean_auroc_ci95": [
+    0.6575,
+    0.735
+   ]
+  },
+  {
+   "model": "nli_DeBERTa-v3-large-mnli-fever-anli-ling-wanli",
+   "context": "root",
+   "n_messages": 500,
+   "n_seeds": 50,
+   "parent_contradiction": {
+    "f1": 0.2273,
+    "support": 69,
+    "predicted": 195,
+    "auroc": 0.577
+   },
+   "parent_addition": {
+    "f1": 0.1726,
+    "support": 41,
+    "predicted": 156,
+    "auroc": 0.6893
+   },
+   "parent_omission": {
+    "f1": 0.0,
+    "support": 110,
+    "predicted": 0,
+    "auroc": null
+   },
+   "root_contradiction": {
+    "f1": 0.3603,
+    "support": 136,
+    "predicted": 297,
+    "auroc": 0.5898
+   },
+   "root_addition": {
+    "f1": 0.4053,
+    "support": 86,
+    "predicted": 215,
+    "auroc": 0.7465
+   },
+   "root_omission": {
+    "f1": 0.7925,
+    "support": 248,
+    "predicted": 282,
+    "auroc": 0.8851
+   },
+   "macro_f1": 0.3263,
+   "mean_auroc": 0.6975,
+   "macro_f1_ci95": [
+    0.2885,
+    0.3607
+   ],
+   "mean_auroc_ci95": [
+    0.6489,
+    0.7455
+   ]
+  }
+ ],
+ "exp2_matched": {
+  "claimdriftnet": {
+   "root labels: both - root": {
+    "f1": -0.0067,
+    "f1_ci95": [
+     -0.0238,
+     0.0097
+    ],
+    "auroc": 0.0036,
+    "auroc_ci95": [
+     -0.0061,
+     0.0135
+    ]
+   },
+   "parent labels: both - parent": {
+    "f1": 0.0,
+    "f1_ci95": [
+     0.0,
+     0.0
+    ],
+    "auroc": 0.0,
+    "auroc_ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "claimdriftnet_learned": {
+   "root labels: both - root": {
+    "f1": -0.0112,
+    "f1_ci95": [
+     -0.0294,
+     0.0066
+    ],
+    "auroc": -0.0287,
+    "auroc_ci95": [
+     -0.0545,
+     -0.0024
+    ]
+   },
+   "parent labels: both - parent": {
+    "f1": -0.0629,
+    "f1_ci95": [
+     -0.1032,
+     -0.0222
+    ],
+    "auroc": -0.0249,
+    "auroc_ci95": [
+     -0.0644,
+     0.0144
+    ]
+   },
+   "root labels: both - both without cross features": {
+    "f1": 0.0054,
+    "f1_ci95": [
+     -0.0091,
+     0.02
+    ],
+    "auroc": -0.0078,
+    "auroc_ci95": [
+     -0.028,
+     0.0092
+    ]
+   },
+   "parent labels: both - both without cross features": {
+    "f1": 0.0132,
+    "f1_ci95": [
+     -0.0346,
+     0.0615
+    ],
+    "auroc": 0.0116,
+    "auroc_ci95": [
+     -0.0215,
+     0.0429
+    ]
+   }
+  }
+ },
+ "both_minus_baseline": {
+  "claimdriftnet - alignscore": {
+   "f1": 0.0205,
+   "f1_ci95": [
+    -0.0097,
+    0.0492
+   ],
+   "auroc": 0.0145,
+   "auroc_ci95": [
+    -0.0047,
+    0.0342
+   ]
+  },
+  "claimdriftnet - nli_DeBERTa-v3-base-mnli-fever-anli": {
+   "f1": 0.0142,
+   "f1_ci95": [
+    -0.0073,
+    0.0352
+   ],
+   "auroc": 0.0182,
+   "auroc_ci95": [
+    0.0008,
+    0.037
+   ]
+  },
+  "claimdriftnet - nli_DeBERTa-v3-large-mnli-fever-anli-ling-wanli": {
+   "f1": 0.0192,
+   "f1_ci95": [
+    -0.0075,
+    0.047
+   ],
+   "auroc": 0.0354,
+   "auroc_ci95": [
+    0.0101,
+    0.0617
+   ]
+  },
+  "claimdriftnet_learned - alignscore": {
+   "f1": -0.0423,
+   "f1_ci95": [
+    -0.0835,
+    -0.0012
+   ],
+   "auroc": -0.0853,
+   "auroc_ci95": [
+    -0.1297,
+    -0.0407
+   ]
+  },
+  "claimdriftnet_learned - nli_DeBERTa-v3-base-mnli-fever-anli": {
+   "f1": -0.0486,
+   "f1_ci95": [
+    -0.0891,
+    -0.0069
+   ],
+   "auroc": -0.0815,
+   "auroc_ci95": [
+    -0.1228,
+    -0.0404
+   ]
+  },
+  "claimdriftnet_learned - nli_DeBERTa-v3-large-mnli-fever-anli-ling-wanli": {
+   "f1": -0.0436,
+   "f1_ci95": [
+    -0.0834,
+    -0.0033
+   ],
+   "auroc": -0.0644,
+   "auroc_ci95": [
+    -0.099,
+    -0.0281
+   ]
+  }
+ },
+ "change_status": {
+  "ClaimDriftNet": {
+   "macro_f1": 0.4501,
+   "ci95": [
+    0.416,
+    0.4857
+   ],
+   "per_status": {
+    "new": 0.503,
+    "carried": 0.53,
+    "corrected": 0.06,
+    "none": 0.708
+   }
+  },
+  "ClaimDriftNet (learned)": {
+   "macro_f1": 0.3111,
+   "ci95": [
+    0.2816,
+    0.3422
+   ],
+   "per_status": {
+    "new": 0.489,
+    "carried": 0.349,
+    "corrected": 0.039,
+    "none": 0.367
+   }
+  },
+  "NLI-base": {
+   "macro_f1": 0.4825,
+   "ci95": [
+    0.4268,
+    0.5308
+   ],
+   "per_status": {
+    "new": 0.513,
+    "carried": 0.513,
+    "corrected": 0.194,
+    "none": 0.711
+   }
+  },
+  "AlignScore": {
+   "macro_f1": 0.4554,
+   "ci95": [
+    0.4193,
+    0.49
+   ],
+   "per_status": {
+    "new": 0.512,
+    "carried": 0.52,
+    "corrected": 0.068,
+    "none": 0.723
+   }
+  }
+ },
+ "change_status_diff_ci95": {
+  "ClaimDriftNet - NLI-base": [
+   -0.0623,
+   0.001
+  ],
+  "ClaimDriftNet - AlignScore": [
+   -0.028,
+   0.0184
+  ],
+  "ClaimDriftNet - ClaimDriftNet (learned)": [
+   0.0999,
+   0.1788
+  ]
+ }
+}

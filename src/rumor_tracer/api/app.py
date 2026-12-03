@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import csv
 import json
+import threading
 from collections import defaultdict
 from pathlib import Path
 from statistics import mean
@@ -37,6 +38,7 @@ class Store:
     def __init__(self, folder: Path = SHEET_DIR):
         self.folder = folder
         self._stamp = None
+        self._lock = threading.Lock()
         self.sources: dict[str, dict] = {}
         self.hops: list[dict] = []
         self.report: dict = {}
@@ -45,26 +47,33 @@ class Store:
         return [self.folder / "sources.csv", self.folder / "hops.jsonl", self.folder / "import_report.json"]
 
     def load(self):
+        """Reload when the files change. Thread-safe: FastAPI runs requests in a thread pool and the page asks for
+        several endpoints at once, so two loads must never interleave (one could read hops before root_similarity
+        was added: KeyError on a fresh server). The new data is built in locals and swapped in at the end."""
         files = self._files()
         stamp = tuple(f.stat().st_mtime if f.exists() else 0 for f in files)
         if stamp == self._stamp:
             return self
-        src, hops, rep = files
-        self.sources = {}
-        if src.exists():
-            with open(src, encoding="utf-8") as f:
-                self.sources = {r["seed_id"]: r for r in csv.DictReader(f)}
-        self.hops = []
-        if hops.exists():
-            with open(hops, encoding="utf-8") as f:
-                self.hops = [json.loads(line) for line in f if line.strip()]
-        for h in self.hops:
-            h["root_similarity"] = similarity(h["root_text"], h["child_text"])
-            h["parent_similarity"] = similarity(h["parent_text"], h["child_text"])
-            h["root_numbers"] = number_check(h["root_text"], h["child_text"])
-            h["parent_numbers"] = number_check(h["parent_text"], h["child_text"])
-        self.report = json.loads(rep.read_text(encoding="utf-8")) if rep.exists() else {}
-        self._stamp = stamp
+        with self._lock:
+            if stamp == self._stamp:          # another request finished the reload while we waited
+                return self
+            src, hops_file, rep = files
+            sources = {}
+            if src.exists():
+                with open(src, encoding="utf-8") as f:
+                    sources = {r["seed_id"]: r for r in csv.DictReader(f)}
+            hops = []
+            if hops_file.exists():
+                with open(hops_file, encoding="utf-8") as f:
+                    hops = [json.loads(line) for line in f if line.strip()]
+            for h in hops:
+                h["root_similarity"] = similarity(h["root_text"], h["child_text"])
+                h["parent_similarity"] = similarity(h["parent_text"], h["child_text"])
+                h["root_numbers"] = number_check(h["root_text"], h["child_text"])
+                h["parent_numbers"] = number_check(h["parent_text"], h["child_text"])
+            report = json.loads(rep.read_text(encoding="utf-8")) if rep.exists() else {}
+            self.sources, self.hops, self.report = sources, hops, report
+            self._stamp = stamp
         return self
 
     # helpers

@@ -1,0 +1,303 @@
+{
+  "v6_rank": {
+    "macro_f1": 0.383421631347461,
+    "flags": {
+      "parent_contradiction": {
+        "caught": 8,
+        "false_alarms": 13,
+        "missed": 12,
+        "f1": 0.3902439024390244
+      },
+      "parent_addition": {
+        "caught": 12,
+        "false_alarms": 35,
+        "missed": 2,
+        "f1": 0.39344262295081966
+      },
+      "root_contradiction": {
+        "caught": 20,
+        "false_alarms": 18,
+        "missed": 22,
+        "f1": 0.5
+      },
+      "root_addition": {
+        "caught": 5,
+        "false_alarms": 5,
+        "missed": 25,
+        "f1": 0.25
+      }
+    },
+    "root_only": {
+      "contradiction": {
+        "caught": 9,
+        "actual": 25,
+        "false_alarms": 14
+      },
+      "addition": {
+        "caught": 2,
+        "actual": 17,
+        "false_alarms": 0
+      }
+    },
+    "root_only_caught": 11,
+    "without_hop4": 0.35242551566080976
+  },
+  "histogram": {
+    "macro_f1": 0.34844943626323055,
+    "flags": {
+      "parent_contradiction": {
+        "caught": 10,
+        "false_alarms": 34,
+        "missed": 10,
+        "f1": 0.3125
+      },
+      "parent_addition": {
+        "caught": 14,
+        "false_alarms": 136,
+        "missed": 0,
+        "f1": 0.17073170731707318
+      },
+      "root_contradiction": {
+        "caught": 21,
+        "false_alarms": 37,
+        "missed": 21,
+        "f1": 0.42
+      },
+      "root_addition": {
+        "caught": 13,
+        "false_alarms": 10,
+        "missed": 17,
+        "f1": 0.49056603773584906
+      }
+    },
+    "root_only": {
+      "contradiction": {
+        "caught": 7,
+        "actual": 25,
+        "false_alarms": 15
+      },
+      "addition": {
+        "caught": 0,
+        "actual": 17,
+        "false_alarms": 0
+      }
+    },
+    "root_only_caught": 7,
+    "without_hop4": 0.28796703793988615
+  },
+  "attention": {
+    "macro_f1": 0.33952135493372604,
+    "flags": {
+      "parent_contradiction": {
+        "caught": 14,
+        "false_alarms": 64,
+        "missed": 6,
+        "f1": 0.2857142857142857
+      },
+      "parent_addition": {
+        "caught": 13,
+        "false_alarms": 73,
+        "missed": 1,
+        "f1": 0.26
+      },
+      "root_contradiction": {
+        "caught": 20,
+        "false_alarms": 35,
+        "missed": 22,
+        "f1": 0.41237113402061853
+      },
+      "root_addition": {
+        "caught": 14,
+        "false_alarms": 26,
+        "missed": 16,
+        "f1": 0.4
+      }
+    },
+    "root_only": {
+      "contradiction": {
+        "caught": 2,
+        "actual": 25,
+        "false_alarms": 13
+      },
+      "addition": {
+        "caught": 2,
+        "actual": 17,
+        "false_alarms": 4
+      }
+    },
+    "root_only_caught": 4,
+    "without_hop4": 0.30788866930171277
+  },
+  "attention_separate": {
+    "macro_f1": 0.35151862026862024,
+    "flags": {
+      "parent_contradiction": {
+        "caught": 11,
+        "false_alarms": 59,
+        "missed": 9,
+        "f1": 0.24444444444444444
+      },
+      "parent_addition": {
+        "caught": 4,
+        "false_alarms": 6,
+        "missed": 10,
+        "f1": 0.3333333333333333
+      },
+      "root_contradiction": {
+        "caught": 27,
+        "false_alarms": 43,
+        "missed": 15,
+        "f1": 0.48214285714285715
+      },
+      "root_addition": {
+        "caught": 9,
+        "false_alarms": 13,
+        "missed": 21,
+        "f1": 0.34615384615384615
+      }
+    },
+    "root_only": {
+      "contradiction": {
+        "caught": 6,
+        "actual": 25,
+        "false_alarms": 14
+      },
+      "addition": {
+        "caught": 6,
+        "actual": 17,
+        "false_alarms": 11
+      }
+    },
+    "root_only_caught": 12,
+    "without_hop4": 0.3095706141997376
+  },
+  "median_rank": {
+    "macro_f1": 0.342510965571111,
+    "flags": {
+      "parent_contradiction": {
+        "caught": 17,
+        "false_alarms": 52,
+        "missed": 3,
+        "f1": 0.38202247191011235
+      },
+      "parent_addition": {
+        "caught": 2,
+        "false_alarms": 1,
+        "missed": 12,
+        "f1": 0.23529411764705882
+      },
+      "root_contradiction": {
+        "caught": 24,
+        "false_alarms": 34,
+        "missed": 18,
+        "f1": 0.48
+      },
+      "root_addition": {
+        "caught": 6,
+        "false_alarms": 8,
+        "missed": 24,
+        "f1": 0.2727272727272727
+      }
+    },
+    "root_only": {
+      "contradiction": {
+        "caught": 9,
+        "actual": 25,
+        "false_alarms": 14
+      },
+      "addition": {
+        "caught": 3,
+        "actual": 17,
+        "false_alarms": 9
+      }
+    },
+    "root_only_caught": 12,
+    "without_hop4": 0.28447976483456383
+  },
+  "expanded_rank": {
+    "macro_f1": 0.39646464646464646,
+    "flags": {
+      "parent_contradiction": {
+        "caught": 6,
+        "false_alarms": 7,
+        "missed": 14,
+        "f1": 0.36363636363636365
+      },
+      "parent_addition": {
+        "caught": 6,
+        "false_alarms": 10,
+        "missed": 8,
+        "f1": 0.4
+      },
+      "root_contradiction": {
+        "caught": 22,
+        "false_alarms": 26,
+        "missed": 20,
+        "f1": 0.4888888888888889
+      },
+      "root_addition": {
+        "caught": 8,
+        "false_alarms": 10,
+        "missed": 22,
+        "f1": 0.3333333333333333
+      }
+    },
+    "root_only": {
+      "contradiction": {
+        "caught": 13,
+        "actual": 25,
+        "false_alarms": 21
+      },
+      "addition": {
+        "caught": 5,
+        "actual": 17,
+        "false_alarms": 7
+      }
+    },
+    "root_only_caught": 18,
+    "without_hop4": 0.40714285714285714
+  },
+  "stacked": {
+    "macro_f1": 0.30403726708074535,
+    "flags": {
+      "parent_contradiction": {
+        "caught": 6,
+        "false_alarms": 4,
+        "missed": 14,
+        "f1": 0.4
+      },
+      "parent_addition": {
+        "caught": 3,
+        "false_alarms": 29,
+        "missed": 11,
+        "f1": 0.13043478260869565
+      },
+      "root_contradiction": {
+        "caught": 15,
+        "false_alarms": 18,
+        "missed": 27,
+        "f1": 0.4
+      },
+      "root_addition": {
+        "caught": 7,
+        "false_alarms": 12,
+        "missed": 23,
+        "f1": 0.2857142857142857
+      }
+    },
+    "root_only": {
+      "contradiction": {
+        "caught": 10,
+        "actual": 25,
+        "false_alarms": 15
+      },
+      "addition": {
+        "caught": 3,
+        "actual": 17,
+        "false_alarms": 8
+      }
+    },
+    "root_only_caught": 13,
+    "without_hop4": 0.3025576036866359
+  }
+}

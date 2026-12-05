@@ -1,0 +1,473 @@
+{
+  "split": "dev",
+  "models": {
+    "alignscore": {
+      "messages": 100,
+      "passages": 10,
+      "per_flag": {
+        "parent_contradiction": {
+          "supported": true,
+          "positive_labels": 13,
+          "predicted_positive": 40,
+          "precision": 0.275,
+          "recall": 0.8461538461538461,
+          "f1": 0.41509433962264153,
+          "auroc": 0.7877984084880636,
+          "caught": 11,
+          "false_alarms": 29,
+          "missed": 2
+        },
+        "parent_addition": {
+          "supported": true,
+          "positive_labels": 6,
+          "predicted_positive": 21,
+          "precision": 0.14285714285714285,
+          "recall": 0.5,
+          "f1": 0.2222222222222222,
+          "auroc": 0.6391843971631205,
+          "caught": 3,
+          "false_alarms": 18,
+          "missed": 3
+        },
+        "parent_omission": {
+          "supported": false,
+          "positive_labels": 20,
+          "predicted_positive": null,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "auroc": null
+        },
+        "root_contradiction": {
+          "supported": true,
+          "positive_labels": 29,
+          "predicted_positive": 47,
+          "precision": 0.48936170212765956,
+          "recall": 0.7931034482758621,
+          "f1": 0.6052631578947368,
+          "auroc": 0.7484215638659544,
+          "caught": 23,
+          "false_alarms": 24,
+          "missed": 6
+        },
+        "root_addition": {
+          "supported": true,
+          "positive_labels": 12,
+          "predicted_positive": 19,
+          "precision": 0.3684210526315789,
+          "recall": 0.5833333333333334,
+          "f1": 0.45161290322580644,
+          "auroc": 0.7215909090909092,
+          "caught": 7,
+          "false_alarms": 12,
+          "missed": 5
+        },
+        "root_omission": {
+          "supported": false,
+          "positive_labels": 45,
+          "predicted_positive": null,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "auroc": null
+        }
+      },
+      "supported_flags": [
+        "parent_contradiction",
+        "parent_addition",
+        "root_contradiction",
+        "root_addition"
+      ],
+      "macro_f1_supported": 0.42354815574135174,
+      "macro_f1_six": null,
+      "macro_f1_common_four": null,
+      "mean_auroc_supported": 0.7242488196520119,
+      "auroc_flags_supported": [
+        "parent_contradiction",
+        "parent_addition",
+        "root_contradiction",
+        "root_addition"
+      ],
+      "mean_auroc_common_four": null,
+      "auroc_flags_common_four": [],
+      "later_hops": 0.42556125060662264,
+      "without_hop4": 0.37701612903225806
+    },
+    "qwen_claims": {
+      "messages": 100,
+      "passages": 10,
+      "per_flag": {
+        "parent_contradiction": {
+          "supported": true,
+          "positive_labels": 13,
+          "predicted_positive": 16,
+          "precision": 0.375,
+          "recall": 0.46153846153846156,
+          "f1": 0.41379310344827586,
+          "auroc": 0.7572944297082228,
+          "caught": 6,
+          "false_alarms": 10,
+          "missed": 7
+        },
+        "parent_addition": {
+          "supported": true,
+          "positive_labels": 6,
+          "predicted_positive": 4,
+          "precision": 0.25,
+          "recall": 0.16666666666666666,
+          "f1": 0.2,
+          "auroc": 0.6028368794326241,
+          "caught": 1,
+          "false_alarms": 3,
+          "missed": 5
+        },
+        "parent_omission": {
+          "supported": false,
+          "positive_labels": 20,
+          "predicted_positive": null,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "auroc": null
+        },
+        "root_contradiction": {
+          "supported": true,
+          "positive_labels": 29,
+          "predicted_positive": 59,
+          "precision": 0.423728813559322,
+          "recall": 0.8620689655172413,
+          "f1": 0.5681818181818182,
+          "auroc": 0.6998542982030111,
+          "caught": 25,
+          "false_alarms": 34,
+          "missed": 4
+        },
+        "root_addition": {
+          "supported": true,
+          "positive_labels": 12,
+          "predicted_positive": 19,
+          "precision": 0.3684210526315789,
+          "recall": 0.5833333333333334,
+          "f1": 0.45161290322580644,
+          "auroc": 0.7168560606060606,
+          "caught": 7,
+          "false_alarms": 12,
+          "missed": 5
+        },
+        "root_omission": {
+          "supported": false,
+          "positive_labels": 45,
+          "predicted_positive": null,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "auroc": null
+        }
+      },
+      "supported_flags": [
+        "parent_contradiction",
+        "parent_addition",
+        "root_contradiction",
+        "root_addition"
+      ],
+      "macro_f1_supported": 0.40839695621397515,
+      "macro_f1_six": null,
+      "macro_f1_common_four": null,
+      "mean_auroc_supported": 0.6942104169874797,
+      "auroc_flags_supported": [
+        "parent_contradiction",
+        "parent_addition",
+        "root_contradiction",
+        "root_addition"
+      ],
+      "mean_auroc_common_four": null,
+      "auroc_flags_common_four": [],
+      "later_hops": 0.3863430127041742,
+      "without_hop4": 0.3216640362488545
+    },
+    "single_reference": {
+      "messages": 100,
+      "passages": 10,
+      "per_flag": {
+        "parent_contradiction": {
+          "supported": true,
+          "positive_labels": 13,
+          "predicted_positive": 33,
+          "precision": 0.2727272727272727,
+          "recall": 0.6923076923076923,
+          "f1": 0.391304347826087,
+          "auroc": 0.7091069849690539,
+          "caught": 9,
+          "false_alarms": 24,
+          "missed": 4
+        },
+        "parent_addition": {
+          "supported": true,
+          "positive_labels": 6,
+          "predicted_positive": 22,
+          "precision": 0.13636363636363635,
+          "recall": 0.5,
+          "f1": 0.21428571428571427,
+          "auroc": 0.624113475177305,
+          "caught": 3,
+          "false_alarms": 19,
+          "missed": 3
+        },
+        "parent_omission": {
+          "supported": false,
+          "positive_labels": 20,
+          "predicted_positive": null,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "auroc": null
+        },
+        "root_contradiction": {
+          "supported": true,
+          "positive_labels": 29,
+          "predicted_positive": 50,
+          "precision": 0.46,
+          "recall": 0.7931034482758621,
+          "f1": 0.5822784810126582,
+          "auroc": 0.6711996114618747,
+          "caught": 23,
+          "false_alarms": 27,
+          "missed": 6
+        },
+        "root_addition": {
+          "supported": true,
+          "positive_labels": 12,
+          "predicted_positive": 25,
+          "precision": 0.28,
+          "recall": 0.5833333333333334,
+          "f1": 0.3783783783783784,
+          "auroc": 0.6742424242424242,
+          "caught": 7,
+          "false_alarms": 18,
+          "missed": 5
+        },
+        "root_omission": {
+          "supported": false,
+          "positive_labels": 45,
+          "predicted_positive": null,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "auroc": null
+        }
+      },
+      "supported_flags": [
+        "parent_contradiction",
+        "parent_addition",
+        "root_contradiction",
+        "root_addition"
+      ],
+      "macro_f1_supported": 0.3915617303757095,
+      "macro_f1_six": null,
+      "macro_f1_common_four": null,
+      "mean_auroc_supported": 0.6696656239626645,
+      "auroc_flags_supported": [
+        "parent_contradiction",
+        "parent_addition",
+        "root_contradiction",
+        "root_addition"
+      ],
+      "mean_auroc_common_four": null,
+      "auroc_flags_common_four": [],
+      "later_hops": 0.4104377719467234,
+      "without_hop4": 0.28234791735935905
+    },
+    "both_references": {
+      "messages": 100,
+      "passages": 10,
+      "per_flag": {
+        "parent_contradiction": {
+          "supported": true,
+          "positive_labels": 13,
+          "predicted_positive": 47,
+          "precision": 0.2127659574468085,
+          "recall": 0.7692307692307693,
+          "f1": 0.3333333333333333,
+          "auroc": 0.6445623342175066,
+          "caught": 10,
+          "false_alarms": 37,
+          "missed": 3
+        },
+        "parent_addition": {
+          "supported": true,
+          "positive_labels": 6,
+          "predicted_positive": 12,
+          "precision": 0.3333333333333333,
+          "recall": 0.6666666666666666,
+          "f1": 0.4444444444444444,
+          "auroc": 0.7056737588652482,
+          "caught": 4,
+          "false_alarms": 8,
+          "missed": 2
+        },
+        "parent_omission": {
+          "supported": false,
+          "positive_labels": 20,
+          "predicted_positive": null,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "auroc": null
+        },
+        "root_contradiction": {
+          "supported": true,
+          "positive_labels": 29,
+          "predicted_positive": 48,
+          "precision": 0.4375,
+          "recall": 0.7241379310344828,
+          "f1": 0.5454545454545454,
+          "auroc": 0.6605148130160271,
+          "caught": 21,
+          "false_alarms": 27,
+          "missed": 8
+        },
+        "root_addition": {
+          "supported": true,
+          "positive_labels": 12,
+          "predicted_positive": 25,
+          "precision": 0.28,
+          "recall": 0.5833333333333334,
+          "f1": 0.3783783783783784,
+          "auroc": 0.6742424242424242,
+          "caught": 7,
+          "false_alarms": 18,
+          "missed": 5
+        },
+        "root_omission": {
+          "supported": false,
+          "positive_labels": 45,
+          "predicted_positive": null,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "auroc": null
+        }
+      },
+      "supported_flags": [
+        "parent_contradiction",
+        "parent_addition",
+        "root_contradiction",
+        "root_addition"
+      ],
+      "macro_f1_supported": 0.4254026754026754,
+      "macro_f1_six": null,
+      "macro_f1_common_four": null,
+      "mean_auroc_supported": 0.6712483325853016,
+      "auroc_flags_supported": [
+        "parent_contradiction",
+        "parent_addition",
+        "root_contradiction",
+        "root_addition"
+      ],
+      "mean_auroc_common_four": null,
+      "auroc_flags_common_four": [],
+      "later_hops": 0.4276628222523745,
+      "without_hop4": 0.34214709214709216
+    }
+  },
+  "paired_story_comparisons": [
+    {
+      "first": "qwen_claims",
+      "second": "alignscore",
+      "subset": "all",
+      "delta": -0.015151199527376591,
+      "ci95": [
+        -0.09144441029227732,
+        0.07520026592602723
+      ],
+      "flags": [
+        "parent_contradiction",
+        "parent_addition",
+        "root_contradiction",
+        "root_addition"
+      ],
+      "messages": 100
+    },
+    {
+      "first": "single_reference",
+      "second": "alignscore",
+      "subset": "all",
+      "delta": -0.031986425365642224,
+      "ci95": [
+        -0.08267930310455514,
+        0.02130640967480002
+      ],
+      "flags": [
+        "parent_contradiction",
+        "parent_addition",
+        "root_contradiction",
+        "root_addition"
+      ],
+      "messages": 100
+    },
+    {
+      "first": "both_references",
+      "second": "alignscore",
+      "subset": "all",
+      "delta": 0.0018545196613236614,
+      "ci95": [
+        -0.049142476330108646,
+        0.05319341737634164
+      ],
+      "flags": [
+        "parent_contradiction",
+        "parent_addition",
+        "root_contradiction",
+        "root_addition"
+      ],
+      "messages": 100
+    },
+    {
+      "first": "both_references",
+      "second": "single_reference",
+      "subset": "later_hops",
+      "delta": 0.017225050305651135,
+      "ci95": [
+        -0.042624973692108936,
+        0.06082897807840933
+      ],
+      "flags": [
+        "parent_contradiction",
+        "parent_addition",
+        "root_contradiction",
+        "root_addition"
+      ],
+      "messages": 80
+    },
+    {
+      "first": "both_references",
+      "second": "single_reference",
+      "subset": "later_hops",
+      "delta": 0.059472049689440976,
+      "ci95": [
+        -0.04921979665071766,
+        0.14127976190476185
+      ],
+      "flags": [
+        "parent_contradiction",
+        "parent_addition"
+      ],
+      "messages": 80
+    },
+    {
+      "first": "both_references",
+      "second": "single_reference",
+      "subset": "later_hops",
+      "delta": -0.02502194907813876,
+      "ci95": [
+        -0.05633620689655158,
+        0.0
+      ],
+      "flags": [
+        "root_contradiction",
+        "root_addition"
+      ],
+      "messages": 80
+    }
+  ]
+}

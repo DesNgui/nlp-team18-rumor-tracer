@@ -1,0 +1,22 @@
+{
+  "declared_before_test_scoring": true,
+  "context_effect": {
+    "both_variant": "claims_both",
+    "single_variants": [
+      "claims_parent",
+      "claims_root"
+    ],
+    "features": "absent in all three",
+    "messages": "120 later-hop test messages",
+    "flags": "relevant two per reference"
+  },
+  "feature_effect": {
+    "with": "claimdriftnet",
+    "without": "claims_both",
+    "context": "both in both models",
+    "messages": 150,
+    "flags": "four contradiction/addition warnings"
+  },
+  "intervals": "2000 passage-paired resamples, averaging the three training seeds",
+  "joint_pipeline_comparisons": "claimdriftnet versus single-reference variants change both reference access and factual checks; not an isolated context effect"
+}

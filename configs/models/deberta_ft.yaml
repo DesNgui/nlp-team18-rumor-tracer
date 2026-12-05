@@ -1,3 +1,4 @@
+# Reference template. Actual executed message-baseline settings: fixed_split_baselines.yaml.
 name: deberta_ft
 init: MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli   # start from an NLI checkpoint
 context: both          # parent | root | both

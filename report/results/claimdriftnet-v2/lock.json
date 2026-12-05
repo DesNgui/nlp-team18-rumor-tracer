@@ -1,0 +1,20 @@
+{
+  "sources": {
+    "src/rumor_tracer/models/align_claims_v2.py": "0dd93adbe6f1244a1a30ad8ef7a0b4adfaf3f7ae506bdf1bff9f571a6c8467d9",
+    "data/claims/messages.jsonl": "0857ee3db3d1f453cef015d04f7e18dc9d5ed2688d3a99fd24a3b44ef04212c6",
+    "runs/fixed-split-v1/alignscore/both/seed-18/thresholds.json": "c69b8688bcff520ce29a047197aff2f5ba45214316955d4dcbff71bdde1e258d",
+    "runs/fixed-split-v1/alignscore/both/seed-18/preds_dev.jsonl": "9bdd0cce81e90c45c81d578c0c12eb5d2d4d9a4b548faccc146b00f3a9c93612",
+    "runs/fixed-split-v1/alignscore/both/seed-18/preds_test.jsonl": "02961c1761bcd3b8befe21ff7392455835d1dbf2ec16b7ae9aa16a26585abf8a",
+    "data/splits/train.jsonl": "0e2e17de78771d2095784d536452e9caebece33e1b002991d628e2b69094ed19",
+    "data/splits/dev.jsonl": "23beb27a5706890609dff3d388a987d0069a1d4cafecc1e611596a4d43f3db26",
+    "data/splits/test.jsonl": "f27a8fc76ff47f36ffc4a0afda834c50d767bbfb2fee9270aa04372e7d82ab6a",
+    "src/rt_baselines/alignscore.py": "d6f789536252f5ad90d0b18d2d65e7826b9e71a1aaef0e527ae2d9154a9fbf3d",
+    "src/rt_baselines/schema.py": "f38b211da4fd76f25d4261b7afa4109ded135afdd4a9f81b6ad3289d9fee61c5",
+    "src/rt_baselines/text.py": "935a64958813ccbab8f6df03b82803b35ba45756a0632eed81231c1a68fb6740",
+    "src/rumor_tracer/eval/fixed_split.py": "ed5ba53b0934647c52b622e4f7b75a3c636ea66a265d31f1083d10fb2b57e460",
+    "src/rumor_tracer/models/claim_experiment.py": "5c332d4fc0d03d054640f4f009c6b33d48feb069bde18db87fd2cfa00c1898ac"
+  },
+  "fitted_sha256": "83c9b2d99b9a777e731cd570da295581c1eb905d1f3638908eda765eb0429957",
+  "primary": "both_references versus alignscore, four-warning macro F1",
+  "context": "both versus single on hops 2-5; paired 2000 story draws"
+}

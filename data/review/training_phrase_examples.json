@@ -1,0 +1,68 @@
+[
+  {
+    "row_id": "B_001_h2",
+    "child_quote": "supported by stronger overall economic performance",
+    "parent_quote": "Driven by stronger overall economic performance",
+    "original_quote": "Alongside improved economic growth",
+    "matching_claim_ids": [
+      "a6ca963e94a3d9a7:c2"
+    ],
+    "message_root_addition": 1,
+    "interpretation": "Causal wording is inherited. The original describes events occurring together."
+  },
+  {
+    "row_id": "B_002_h2",
+    "child_quote": "there is no single common cause",
+    "parent_quote": "they do not share one specific root cause",
+    "original_quote": "do not point to any single underlying cause",
+    "matching_claim_ids": [
+      "936989eec33e191b:c2"
+    ],
+    "message_root_addition": 1,
+    "interpretation": "An inference about the evidence becomes an assertion about the cause. Addition versus stronger certainty is debatable."
+  },
+  {
+    "row_id": "B_003_h2",
+    "child_quote": "across every measure",
+    "parent_quote": "across the board",
+    "original_quote": "excluding platform workers",
+    "matching_claim_ids": [
+      "0daed0b4c61b4c1f:c1"
+    ],
+    "message_root_addition": 1,
+    "interpretation": "The original limits the record to specified rates. The previous retelling generalizes it."
+  },
+  {
+    "row_id": "A_005_h2",
+    "child_quote": "unit labour costs dropped by 0.8%",
+    "parent_quote": "unit labour cost fell by 0.8%",
+    "original_quote": "unit labour cost (ULC) fell by 0.8%",
+    "matching_claim_ids": [
+      "b8d3bb021f49c904:c2"
+    ],
+    "message_root_addition": 0,
+    "interpretation": "Faithful quantity paraphrase. Other clauses have separate labels."
+  },
+  {
+    "row_id": "A_008_h2",
+    "child_quote": "worth $10",
+    "parent_quote": "worth $10",
+    "original_quote": "worth $10",
+    "matching_claim_ids": [
+      "a15788f9595e0d47:c1"
+    ],
+    "message_root_addition": 0,
+    "interpretation": "The value stays the same."
+  },
+  {
+    "row_id": "A_011_h2",
+    "child_quote": "up to 6%",
+    "parent_quote": "a maximum of 6%",
+    "original_quote": "up to 6%",
+    "matching_claim_ids": [
+      "4b60d540b55c7181:c1"
+    ],
+    "message_root_addition": 0,
+    "interpretation": "The upper bound survives the paraphrase."
+  }
+]

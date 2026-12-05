@@ -11,16 +11,34 @@ def _rows(p):
 
 
 def cmd_status(_):
-    checks = [
-        ("seeds (data pack)", paths.SEEDS_RAW),
-        ("seeds.csv", paths.SEEDS_CSV),
-        ("team retellings", paths.RETELLINGS / "retellings.csv"),
-        ("chains", paths.CHAINS_CSV),
-        ("messages (target 500)", paths.MESSAGES_CSV),
-    ]
-    for name, p in checks:
-        print(f"{name:24} {_rows(p):>5} rows   {p.relative_to(paths.ROOT)}")
-    print(f"{'family split':24} {'frozen' if paths.SPLIT_JSON.exists() else 'missing':>5}")
+    import json
+    sheet = paths.DATA / "sheet"
+    if (sheet / "hops.jsonl").exists():
+        hops = [json.loads(line) for line in (sheet / "hops.jsonl").read_text(encoding="utf-8").splitlines() if line.strip()]
+        print("Working dataset: data/sheet/ (collected telephone-game chains)")
+        print(f"Passages: {_rows(sheet / 'sources.csv')}; chains: {len({h['chain_id'] for h in hops})}; messages: {len(hops)}")
+        print(f"Passage split: {'frozen in data/splits/' if paths.SPLIT_JSON.exists() else 'missing'}")
+        if paths.SPLIT_JSON.exists():
+            split = json.loads(paths.SPLIT_JSON.read_text(encoding='utf-8'))
+            print({name: len(members) for name, members in split.items()})
+    else:
+        print("No working hops found in data/sheet/hops.jsonl")
+    print("Original data templates and catalogues: archive/initial-data-scaffold/")
+    print("Synthetic baseline training passages: src/rt_baselines/data/")
+    claims = paths.DATA / 'claims/messages.jsonl'
+    if claims.exists():
+        print(f"Claim cache: {sum(bool(line.strip()) for line in claims.read_text(encoding='utf-8').splitlines())} distinct original/hop texts")
+    run = paths.RUNS / 'claimdriftnet-v1'
+    if (run / 'spec.json').exists():
+        spec = json.loads((run / 'spec.json').read_text())
+        trained = {v['name'] for v in spec['config']['variants']}
+        fits = list(run.glob('*/seed-*/fit_complete.json'))
+        learned = sum(p.parent.parent.name in trained for p in fits)
+        controls = len(fits) - learned
+        tests = len(list(run.glob('*/seed-*/metrics_test.json')))
+        expected = len(trained) * len(spec['config']['seeds'])
+        print(f"ClaimDriftNet: {learned}/{expected} trained fits; {controls}/3 frozen controls; {tests}/{expected+3} test jobs")
+        print('Required-fact coverage: ' + ('complete' if (run/'coverage_manifest.json').exists() else 'pending'))
 
 
 def cmd_seeds(a):
@@ -47,10 +65,8 @@ def cmd_score(a):
 def cmd_eval(a):
     from rumor_tracer.eval import guard_test_access
     if a.split != "all":
-        # Family splits (data/splits/) cover the GOV.UK pack, not the sheet's 50 passages, so there is no
-        # dev/test list for the sheet yet. The baselines never train on the sheet, and thresholds are tuned
-        # with cross-validation by passage, so evaluating on all flagged hops is honest.
-        raise SystemExit("No dev/test split exists for the sheet's passages yet: use --split all.")
+        raise SystemExit("This legacy eval command scores whole-sheet runs: use --split all. "
+                         "For the fixed split use: python -m rumor_tracer.models.fixed_split test --run <name>.")
     guard_test_access(a.split, a.final, a.run)
     from rumor_tracer.models.baselines import evaluate
     res = evaluate(a.run, a.sheet_dir, a.bootstrap, a.folds, a.seed)
@@ -63,7 +79,7 @@ def cmd_eval(a):
 
 def cmd_import_sheet(a):
     from rumor_tracer.sheet import import_sheet
-    r = import_sheet(a.path)
+    r = import_sheet(a.path, replace_reviewed=a.replace_reviewed)
     print(f"{r['hops']} hops from {r['seeds_with_hops']} seeds ({r['complete_chains']} complete chains, "
           f"{r['hops_fully_labelled']} fully labelled) -> data/sheet/")
     for w in r["warnings"]:
@@ -73,6 +89,16 @@ def cmd_import_sheet(a):
 def cmd_serve(a):
     import uvicorn
     uvicorn.run("rumor_tracer.api.app:app", host=a.host, port=a.port, reload=a.reload)
+
+
+def cmd_extract(a):
+    from rumor_tracer.extract.claims import main as extract
+    extract([a.stage])
+
+
+def cmd_align(_):
+    from rumor_tracer.align.claims import build
+    build()
 
 
 def _todo(stage):
@@ -85,22 +111,26 @@ def main(argv=None):
     p = argparse.ArgumentParser(prog="rumor_tracer")
     sub = p.add_subparsers(dest="cmd", required=True)
     sub.add_parser("status", help="what exists so far").set_defaults(fn=cmd_status)
-    s = sub.add_parser("seeds", help="data pack -> data/seeds/seeds.csv")
+    s = sub.add_parser("seeds", help="rebuild archived legacy seed CSV (separate from collected hops)")
     s.add_argument("--main-only", action="store_true")
     s.set_defaults(fn=cmd_seeds)
     s = sub.add_parser("import-sheet", help="team Google Sheet export (.xlsx) -> data/sheet/")
     s.add_argument("path")
+    s.add_argument("--replace-reviewed", action="store_true", help="replace corrected working data; invalidates the existing split snapshot")
     s.set_defaults(fn=cmd_import_sheet)
     s = sub.add_parser("serve", help="run the web app API (and built frontend) on localhost")
     s.add_argument("--host", default="127.0.0.1")
     s.add_argument("--port", type=int, default=8000)
     s.add_argument("--reload", action="store_true")
     s.set_defaults(fn=cmd_serve)
-    s = sub.add_parser("split", help="freeze train/dev/test families")
+    s = sub.add_parser("split", help="split actual sheet passages 25/10/15, keeping both complete chains together")
     s.add_argument("--overwrite", action="store_true")
     s.set_defaults(fn=cmd_split)
-    for stage, desc in [("generate", "AI hops -> data/chains/"), ("extract", "atomic claims -> data/claims/"),
-                        ("align", "claim alignment -> data/claims/")]:
+    s = sub.add_parser("extract", help="frozen Qwen claims; full run requires a checked training pilot")
+    s.add_argument("--stage", choices=["pilot", "all"], default="pilot")
+    s.set_defaults(fn=cmd_extract)
+    sub.add_parser("align", help="retrieve up to three related claims per reference").set_defaults(fn=cmd_align)
+    for stage, desc in [("generate", "AI hops -> data/chains/")]:
         sub.add_parser(stage, help=desc).set_defaults(fn=_todo(stage))
 
     def model_args(s, models_default):

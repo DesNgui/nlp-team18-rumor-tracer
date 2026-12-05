@@ -1,0 +1,43 @@
+{
+  "macro_f1": 0.383421631347461,
+  "flags": {
+    "parent_contradiction": {
+      "caught": 8,
+      "false_alarms": 13,
+      "missed": 12,
+      "f1": 0.3902439024390244
+    },
+    "parent_addition": {
+      "caught": 12,
+      "false_alarms": 35,
+      "missed": 2,
+      "f1": 0.39344262295081966
+    },
+    "root_contradiction": {
+      "caught": 20,
+      "false_alarms": 18,
+      "missed": 22,
+      "f1": 0.5
+    },
+    "root_addition": {
+      "caught": 5,
+      "false_alarms": 5,
+      "missed": 25,
+      "f1": 0.25
+    }
+  },
+  "root_only": {
+    "contradiction": {
+      "caught": 9,
+      "actual": 25,
+      "false_alarms": 14
+    },
+    "addition": {
+      "caught": 2,
+      "actual": 17,
+      "false_alarms": 0
+    }
+  },
+  "root_only_caught": 11,
+  "without_hop4": 0.35242551566080976
+}

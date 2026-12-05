@@ -1,0 +1,83 @@
+{
+  "config": {
+    "encoder": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+    "encoder_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+    "variants": [
+      {
+        "name": "claims_parent",
+        "context": "parent",
+        "factual_features": false
+      },
+      {
+        "name": "claims_root",
+        "context": "root",
+        "factual_features": false
+      },
+      {
+        "name": "claims_both",
+        "context": "both",
+        "factual_features": false
+      },
+      {
+        "name": "claimdriftnet",
+        "context": "both",
+        "factual_features": true
+      }
+    ],
+    "seeds": [
+      13,
+      42,
+      87
+    ],
+    "epochs": 4,
+    "lr": 2e-05,
+    "max_length": 512,
+    "effective_batch_size": 16,
+    "claim_chunk_size": 4,
+    "bootstrap_passages": 2000,
+    "pooling": "maximum_claim_logit_per_flag",
+    "labels": [
+      "parent_contradiction",
+      "parent_addition",
+      "root_contradiction",
+      "root_addition"
+    ],
+    "checkpoint_selection": "lowest_unweighted_dev_bce",
+    "threshold_selection": "dev_only_per_flag_f1"
+  },
+  "alignment": {
+    "dataset_sha256": "bde2fca5e41955776acf9ee4f1b254a8afd5a4a19263e44a1d9c6573388083d9",
+    "extractions_sha256": "0857ee3db3d1f453cef015d04f7e18dc9d5ed2688d3a99fd24a3b44ef04212c6",
+    "extractor_prompt_sha256": "7b2d1ce5dab03540878fcbd19950a4f7d2536d81e44f9b55bc6eb3b63ba0c3dd",
+    "encoder": "sentence-transformers/all-MiniLM-L6-v2",
+    "encoder_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "required_claims_sha256": "d1d6409bc7e5be09bb7e0e340dbd91766bd318f6b2f4a5a97bba8d3187e26038",
+    "top_k": 3,
+    "no_match_allowed": true,
+    "matching_is_support": false,
+    "counts": {
+      "train": {
+        "messages": 250,
+        "child_claims": 1179,
+        "sha256": "b560cc39dd06513074c055e67eda17620734a80afeedc866894c1cbbddfb6c6e"
+      },
+      "dev": {
+        "messages": 100,
+        "child_claims": 443,
+        "sha256": "4c292ee1e901212aa7c980039363ece81e4f0a21c9bdf9ea6684f86c49d82c15"
+      },
+      "test": {
+        "messages": 150,
+        "child_claims": 653,
+        "sha256": "c5c98a862540d3bda5ab7a921a1db09495aa97454065dfb75f6d54a114ae415c"
+      }
+    }
+  },
+  "code_sha256": {
+    "models/claimdriftnet.py": "62ab1b28ace3bd0f447bfc4eac8f51d8d2491409f79eff3756db174252b88e41",
+    "models/claim_experiment.py": "5c332d4fc0d03d054640f4f009c6b33d48feb069bde18db87fd2cfa00c1898ac",
+    "align/claims.py": "5f7804084e368592cc2c89ff4a8434337fac9845a4211bc198901bf991b18805",
+    "eval/fixed_split.py": "ed5ba53b0934647c52b622e4f7b75a3c636ea66a265d31f1083d10fb2b57e460"
+  },
+  "nli_code_sha256": "440afdc611216d97938ed5a34e9cf5d0a5f404659b3a6e884fbbf94f2d1711d8"
+}

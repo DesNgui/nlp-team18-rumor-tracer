@@ -1,0 +1,8 @@
+Task: retell the original's main factual findings, preserving important quantities, directions, conditions and uncertainty.
+Select the required claims for this task from the original claims below. Use ONLY their IDs. Do not inspect or imagine any retelling.
+Include the central outcome/action and facts necessary to interpret it: important measurements and their time/scope, contrasting findings, eligibility/exception conditions, and uncertainty.
+Exclude decorative details, source attribution, and optional historical background. Shortening alone is not a failure. Do not automatically select every claim.
+Return only JSON: {"required_claim_ids":["id", "id"]}.
+
+ORIGINAL CLAIMS:
+{claims}

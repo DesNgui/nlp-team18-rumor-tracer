@@ -1,0 +1,10 @@
+﻿# Review workload and version checks
+
+Run `python scripts/evaluate_review_workload.py` with the baseline environment and PYTHONPATH=src. The two compact score files and the fixed split are sufficient on a clean checkout. Columns inside each four-score list are previous contradiction, previous addition, original contradiction and original addition. Scores are warning ranks. Ties use message ID. Each inspected message is counted once.
+
+The primary historical comparison uses a 20% queue and the maximum of the four scores. On test V7 catches 24/64 positives in 30 inspections and V6 catches 20/64. Both catch 13 at 20 inspections on development. Results for 10%, 30% and the top-two mean are in results.json. Intervals resample entire source stories and rebuild the queues. Sampling duplicate stories preserves their multiplicity.
+
+- `scripts/export_review_scores.py` recreates compact scores from local experiment artifacts. Development rankings exclude the story being scored from rank calibration. Older model design and checkpoint selection have used development.
+- `scripts/check_story_049.py` repeats final calibration using nine development stories, with component models frozen. It changes V6/V7 macro F1 to 0.3908/0.3911. It does not undo previous development-based model choices.
+- `scripts/compare_team_ensemble.py` loads the team's archived scores and verifies original, previous and current text against the archived workbook, ignoring whitespace only. The four unmatched B_049 cases are excluded from calibration. The 150 test triples match. Thresholds use the original fixed-baseline development F1 rule. Run git fetch origin feat/final-results-claimdriftnet if commit b03a5db is missing locally.
+- [Training phrase examples](../../../data/review/training_phrase_examples.json) provide quotes and corresponding cached claim IDs. These six examples extend the [20-message addition review](../claimdriftnet-v3/additions_review.md). The examples are working interpretations for later independent annotation.

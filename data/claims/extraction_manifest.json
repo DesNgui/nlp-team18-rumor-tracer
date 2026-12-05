@@ -1,0 +1,18 @@
+{
+  "model": "Qwen/Qwen3-4B-Instruct-2507",
+  "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+  "prompt_sha256": "7b2d1ce5dab03540878fcbd19950a4f7d2536d81e44f9b55bc6eb3b63ba0c3dd",
+  "dataset_sha256": "bde2fca5e41955776acf9ee4f1b254a8afd5a4a19263e44a1d9c6573388083d9",
+  "quantization": "NF4 4-bit; frozen",
+  "generation": {
+    "do_sample": false,
+    "max_new_tokens": 768
+  },
+  "pilot_seed_ids": [
+    "seed_001",
+    "seed_011",
+    "seed_021",
+    "seed_033",
+    "seed_041"
+  ]
+}

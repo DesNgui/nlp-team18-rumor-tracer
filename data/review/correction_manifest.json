@@ -1,0 +1,10 @@
+{
+  "version": "targeted-corrections-v1",
+  "date": "2026-12-04",
+  "scope": "Seven messages only. Preserve original status fields. Other annotations have not been certified or comprehensively re-labelled.",
+  "changed_messages": 7,
+  "changed_flags": 13,
+  "original_sha256": "950d172bf494bbe626c1348898dce124953421e8886d6f326fd5c80bff3312bd",
+  "corrected_sha256": "bde2fca5e41955776acf9ee4f1b254a8afd5a4a19263e44a1d9c6573388083d9",
+  "status_fields": "preserved"
+}

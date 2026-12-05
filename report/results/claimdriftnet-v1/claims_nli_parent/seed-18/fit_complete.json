@@ -1,0 +1,10 @@
+{
+  "thresholds_sha256": "cd1e2dbd6e6c591102e584a2ec8386344b3995ea378e73413ed0ba73ac8ab7e0",
+  "checkpoint_sha256": {},
+  "variant": {
+    "name": "claims_nli_parent",
+    "context": "parent",
+    "frozen": true
+  },
+  "seed": 18
+}

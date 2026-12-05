@@ -1,0 +1,14 @@
+{
+  "tests_passed": 105,
+  "tests_skipped": 4,
+  "existing_deprecation_warnings": 3,
+  "frozen_sources_match": true,
+  "fitted_parameters_match": true,
+  "all_dev_test_scores_reproduced_exactly": true,
+  "train_messages": 250,
+  "development_messages": 100,
+  "test_messages": 150,
+  "trained_classifiers": 8,
+  "claims_sha256": "0857ee3db3d1f453cef015d04f7e18dc9d5ed2688d3a99fd24a3b44ef04212c6",
+  "dataset_sha256": "bde2fca5e41955776acf9ee4f1b254a8afd5a4a19263e44a1d9c6573388083d9"
+}

@@ -1,7 +1,8 @@
+dataset: sheet         # actual data/sheet passages, not the synthetic GOV.UK pack
 unit: source_family     # seed + both paths + all descendants
+balance_by: source_group  # 5 learning / 2 settings / 3 final-test passages per group
 train: 25
 dev: 10
 test: 15
 random_seed: 18
-gold: [dev, test]       # human-annotated
-silver: [train]         # LLM labels, 10% human spot-check
+# Existing annotation statuses are preserved. No set is newly certified as gold.

@@ -25,12 +25,13 @@ class ZeroShotNLI(Baseline):
     needs_training = False
 
     def __init__(self, model_name: str = DEFAULT_NLI, device: str | None = None, batch_size: int = 16,
-                 max_length: int = 512):
+                 max_length: int = 512, revision: str | None = None):
         super().__init__()
         self.model_name, self.device, self.batch_size, self.max_length = model_name, device, batch_size, max_length
         self._tok = self._model = None
         self._order: list[int] | None = None     # indices of [entailment, neutral, contradiction]
         self._cache: dict = {}
+        self.revision = revision
 
     def __getstate__(self):
         state = self.__dict__.copy()
@@ -46,8 +47,9 @@ class ZeroShotNLI(Baseline):
             return
         import torch
         from transformers import AutoModelForSequenceClassification, AutoTokenizer
-        self._tok = AutoTokenizer.from_pretrained(self.model_name)
-        self._model = AutoModelForSequenceClassification.from_pretrained(self.model_name).eval()
+        revision = getattr(self, 'revision', None)
+        self._tok = AutoTokenizer.from_pretrained(self.model_name, revision=revision)
+        self._model = AutoModelForSequenceClassification.from_pretrained(self.model_name, revision=revision).eval()
         self.device = self.device or ("cuda" if torch.cuda.is_available() else "cpu")
         if self.device == "cpu":
             # Some checkpoints (e.g. MoritzLaurer/*) are stored in float16 and transformers 5 keeps that dtype.

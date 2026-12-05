@@ -1,0 +1,76 @@
+{
+  "max_length": 512,
+  "claim_chunk_size": 4,
+  "contexts": {
+    "parent": {
+      "train": {
+        "messages": 250,
+        "claim_inputs": 1179,
+        "longest_untruncated_tokens": 224,
+        "truncated_claim_inputs": 0,
+        "affected_messages": []
+      },
+      "dev": {
+        "messages": 100,
+        "claim_inputs": 443,
+        "longest_untruncated_tokens": 211,
+        "truncated_claim_inputs": 0,
+        "affected_messages": []
+      },
+      "test": {
+        "messages": 150,
+        "claim_inputs": 653,
+        "longest_untruncated_tokens": 218,
+        "truncated_claim_inputs": 0,
+        "affected_messages": []
+      }
+    },
+    "root": {
+      "train": {
+        "messages": 250,
+        "claim_inputs": 1179,
+        "longest_untruncated_tokens": 224,
+        "truncated_claim_inputs": 0,
+        "affected_messages": []
+      },
+      "dev": {
+        "messages": 100,
+        "claim_inputs": 443,
+        "longest_untruncated_tokens": 211,
+        "truncated_claim_inputs": 0,
+        "affected_messages": []
+      },
+      "test": {
+        "messages": 150,
+        "claim_inputs": 653,
+        "longest_untruncated_tokens": 218,
+        "truncated_claim_inputs": 0,
+        "affected_messages": []
+      }
+    },
+    "both": {
+      "train": {
+        "messages": 250,
+        "claim_inputs": 1179,
+        "longest_untruncated_tokens": 384,
+        "truncated_claim_inputs": 0,
+        "affected_messages": []
+      },
+      "dev": {
+        "messages": 100,
+        "claim_inputs": 443,
+        "longest_untruncated_tokens": 347,
+        "truncated_claim_inputs": 0,
+        "affected_messages": []
+      },
+      "test": {
+        "messages": 150,
+        "claim_inputs": 653,
+        "longest_untruncated_tokens": 362,
+        "truncated_claim_inputs": 0,
+        "affected_messages": []
+      }
+    }
+  },
+  "limit": "Long text pairs are truncated by the tokenizer; all claim instances remain in message pooling."
+}

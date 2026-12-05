@@ -228,7 +228,10 @@ def write(sources: list[dict], hops: list[dict], report: dict, out_dir: Path = S
     (out_dir / REPORT_OUT.name).write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
-def import_sheet(path: str | Path, out_dir: Path = SHEET_DIR) -> dict:
+def import_sheet(path: str | Path, out_dir: Path = SHEET_DIR, *, replace_reviewed: bool = False) -> dict:
+    if (Path(out_dir).resolve() == SHEET_DIR.resolve()
+            and (paths.DATA / "review/correction_manifest.json").exists() and not replace_reviewed):
+        raise SystemExit("Working sheet contains targeted annotation corrections. Import into a separate folder, or explicitly use --replace-reviewed and rebuild the split after reconciling corrections.")
     sources, hops, report = convert(read_workbook(path))
     write(sources, hops, report, out_dir)
     return report

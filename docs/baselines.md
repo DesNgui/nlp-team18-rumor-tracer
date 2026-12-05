@@ -1,5 +1,11 @@
 # Baselines
 
+**Historical/exploratory workflow.** Scores below use the older sheet snapshot and whole-sheet threshold cross-validation, not the new fixed split.
+The new trained/fine-tuned baseline implementation is described in [running_fixed_baselines.md](running_fixed_baselines.md). Its model variants and split-specific outputs must be distinguished from the table below.
+See [the current split guide](data_and_split.md). The existing baseline commands do not yet enforce that split.
+Locally available outputs from before annotation corrections are archived under `runs/archive/pre-annotation-cleanup/`.
+Do not re-import over corrected annotations without reconciling the change table in `data/review/`.
+
 Four baseline families score every hop of the team's chains, judged against its parent, the original, or both:
 
 | Model | What it measures | Training |

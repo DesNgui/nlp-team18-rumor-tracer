@@ -1,0 +1,6 @@
+{
+  "advance": true,
+  "fitted_sha256": "e89260d9e72704ff707c402ea44ddbf85cc1247a4e15044612826f471cba442e",
+  "code_sha256": "a8b878aae69f97fe06f78e0eefb9ffcaa8d63eb2c55072031dda2b904b74d632",
+  "rule": "Strictly improve macro F1 over all four controls and later-hop root-only correct warning count over v2 both."
+}

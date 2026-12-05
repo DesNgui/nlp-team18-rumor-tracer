@@ -1,0 +1,358 @@
+{
+  "roots": [
+    {
+      "seed_ids": [
+        "seed_001"
+      ],
+      "required_claims": 6,
+      "classified_preserved": 6
+    },
+    {
+      "seed_ids": [
+        "seed_011"
+      ],
+      "required_claims": 4,
+      "classified_preserved": 3
+    },
+    {
+      "seed_ids": [
+        "seed_021"
+      ],
+      "required_claims": 7,
+      "classified_preserved": 7
+    },
+    {
+      "seed_ids": [
+        "seed_033"
+      ],
+      "required_claims": 5,
+      "classified_preserved": 5
+    },
+    {
+      "seed_ids": [
+        "seed_041"
+      ],
+      "required_claims": 6,
+      "classified_preserved": 4
+    },
+    {
+      "seed_ids": [
+        "seed_002"
+      ],
+      "required_claims": 5,
+      "classified_preserved": 5
+    },
+    {
+      "seed_ids": [
+        "seed_003"
+      ],
+      "required_claims": 5,
+      "classified_preserved": 5
+    },
+    {
+      "seed_ids": [
+        "seed_005"
+      ],
+      "required_claims": 5,
+      "classified_preserved": 5
+    },
+    {
+      "seed_ids": [
+        "seed_008"
+      ],
+      "required_claims": 3,
+      "classified_preserved": 3
+    },
+    {
+      "seed_ids": [
+        "seed_012"
+      ],
+      "required_claims": 3,
+      "classified_preserved": 3
+    },
+    {
+      "seed_ids": [
+        "seed_016"
+      ],
+      "required_claims": 6,
+      "classified_preserved": 6
+    },
+    {
+      "seed_ids": [
+        "seed_017"
+      ],
+      "required_claims": 4,
+      "classified_preserved": 4
+    },
+    {
+      "seed_ids": [
+        "seed_019"
+      ],
+      "required_claims": 4,
+      "classified_preserved": 4
+    },
+    {
+      "seed_ids": [
+        "seed_024"
+      ],
+      "required_claims": 5,
+      "classified_preserved": 3
+    },
+    {
+      "seed_ids": [
+        "seed_025"
+      ],
+      "required_claims": 4,
+      "classified_preserved": 4
+    },
+    {
+      "seed_ids": [
+        "seed_028"
+      ],
+      "required_claims": 5,
+      "classified_preserved": 5
+    },
+    {
+      "seed_ids": [
+        "seed_030"
+      ],
+      "required_claims": 3,
+      "classified_preserved": 3
+    },
+    {
+      "seed_ids": [
+        "seed_037"
+      ],
+      "required_claims": 6,
+      "classified_preserved": 6
+    },
+    {
+      "seed_ids": [
+        "seed_038"
+      ],
+      "required_claims": 6,
+      "classified_preserved": 6
+    },
+    {
+      "seed_ids": [
+        "seed_039"
+      ],
+      "required_claims": 5,
+      "classified_preserved": 5
+    },
+    {
+      "seed_ids": [
+        "seed_040"
+      ],
+      "required_claims": 4,
+      "classified_preserved": 4
+    },
+    {
+      "seed_ids": [
+        "seed_044"
+      ],
+      "required_claims": 6,
+      "classified_preserved": 5
+    },
+    {
+      "seed_ids": [
+        "seed_045"
+      ],
+      "required_claims": 3,
+      "classified_preserved": 3
+    },
+    {
+      "seed_ids": [
+        "seed_046"
+      ],
+      "required_claims": 9,
+      "classified_preserved": 8
+    },
+    {
+      "seed_ids": [
+        "seed_047"
+      ],
+      "required_claims": 4,
+      "classified_preserved": 4
+    },
+    {
+      "seed_ids": [
+        "seed_006"
+      ],
+      "required_claims": 3,
+      "classified_preserved": 3
+    },
+    {
+      "seed_ids": [
+        "seed_007"
+      ],
+      "required_claims": 4,
+      "classified_preserved": 4
+    },
+    {
+      "seed_ids": [
+        "seed_014"
+      ],
+      "required_claims": 6,
+      "classified_preserved": 4
+    },
+    {
+      "seed_ids": [
+        "seed_020"
+      ],
+      "required_claims": 3,
+      "classified_preserved": 3
+    },
+    {
+      "seed_ids": [
+        "seed_022"
+      ],
+      "required_claims": 5,
+      "classified_preserved": 5
+    },
+    {
+      "seed_ids": [
+        "seed_027"
+      ],
+      "required_claims": 5,
+      "classified_preserved": 5
+    },
+    {
+      "seed_ids": [
+        "seed_032"
+      ],
+      "required_claims": 4,
+      "classified_preserved": 4
+    },
+    {
+      "seed_ids": [
+        "seed_034"
+      ],
+      "required_claims": 7,
+      "classified_preserved": 7
+    },
+    {
+      "seed_ids": [
+        "seed_049"
+      ],
+      "required_claims": 5,
+      "classified_preserved": 5
+    },
+    {
+      "seed_ids": [
+        "seed_050"
+      ],
+      "required_claims": 4,
+      "classified_preserved": 4
+    },
+    {
+      "seed_ids": [
+        "seed_004"
+      ],
+      "required_claims": 5,
+      "classified_preserved": 5
+    },
+    {
+      "seed_ids": [
+        "seed_009"
+      ],
+      "required_claims": 6,
+      "classified_preserved": 6
+    },
+    {
+      "seed_ids": [
+        "seed_010"
+      ],
+      "required_claims": 3,
+      "classified_preserved": 2
+    },
+    {
+      "seed_ids": [
+        "seed_013"
+      ],
+      "required_claims": 4,
+      "classified_preserved": 4
+    },
+    {
+      "seed_ids": [
+        "seed_015"
+      ],
+      "required_claims": 4,
+      "classified_preserved": 4
+    },
+    {
+      "seed_ids": [
+        "seed_018"
+      ],
+      "required_claims": 5,
+      "classified_preserved": 5
+    },
+    {
+      "seed_ids": [
+        "seed_023"
+      ],
+      "required_claims": 5,
+      "classified_preserved": 3
+    },
+    {
+      "seed_ids": [
+        "seed_026"
+      ],
+      "required_claims": 6,
+      "classified_preserved": 4
+    },
+    {
+      "seed_ids": [
+        "seed_029"
+      ],
+      "required_claims": 5,
+      "classified_preserved": 4
+    },
+    {
+      "seed_ids": [
+        "seed_031"
+      ],
+      "required_claims": 3,
+      "classified_preserved": 3
+    },
+    {
+      "seed_ids": [
+        "seed_035"
+      ],
+      "required_claims": 3,
+      "classified_preserved": 3
+    },
+    {
+      "seed_ids": [
+        "seed_036"
+      ],
+      "required_claims": 5,
+      "classified_preserved": 5
+    },
+    {
+      "seed_ids": [
+        "seed_042"
+      ],
+      "required_claims": 4,
+      "classified_preserved": 1
+    },
+    {
+      "seed_ids": [
+        "seed_043"
+      ],
+      "required_claims": 4,
+      "classified_preserved": 4
+    },
+    {
+      "seed_ids": [
+        "seed_048"
+      ],
+      "required_claims": 6,
+      "classified_preserved": 6
+    }
+  ],
+  "total_required_claims": 237,
+  "classified_preserved": 219,
+  "preservation_fraction": 0.9240506329113924,
+  "purpose": "Positive control: the original itself should support its own source-quoted required facts. This is not task omission accuracy."
+}

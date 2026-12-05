@@ -1,8 +1,9 @@
-# align — match child claims to reference claims
+# Claim candidates
 
-**In:** `data/claims/claims.jsonl`
-**Out:** `data/claims/alignments_parent.jsonl`, `alignments_root.jsonl` — `{target_claim_id, reference_claim_id | null, score}`
-**Owner:** Pipeline lead
+`claims.py` validates the complete frozen extraction cache, then uses frozen MiniLM embeddings to retrieve up to three candidate previous/original claims for each current claim.
 
-- SBERT (`all-MiniLM-L6-v2`) cosine + Hungarian matching; threshold tuned on the pilot.
-- Unmatched child claim → candidate `added`. Unmatched reference claim → `omitted`.
+Similarity chooses candidates, not factual verdicts. A candidate need not support the current claim. The detector can flag unsupported content even when candidates are present.
+
+Outputs: `data/claims/aligned_{train,dev,test}.jsonl` and `alignment_manifest.json`. Message order, split membership and existing answers remain unchanged. Each claim also has approximate number/date/negation/uncertainty checks against its highest-ranked candidate.
+
+This replaces the old unimplemented Hungarian-matching sketch. See [the guide](../../../docs/claimdriftnet.md).

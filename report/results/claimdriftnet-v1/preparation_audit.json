@@ -1,0 +1,47 @@
+{
+  "distinct_texts": 548,
+  "text_aliases": 550,
+  "originals": 50,
+  "hops": 500,
+  "distinct_claims": 2512,
+  "claims_per_text": {
+    "minimum": 2,
+    "median": 4.0,
+    "maximum": 12
+  },
+  "source_only_retry_counts": {
+    "0": 535,
+    "1": 11,
+    "2": 2
+  },
+  "dataset_sha256": "bde2fca5e41955776acf9ee4f1b254a8afd5a4a19263e44a1d9c6573388083d9",
+  "claims_sha256": "0857ee3db3d1f453cef015d04f7e18dc9d5ed2688d3a99fd24a3b44ef04212c6",
+  "extractor_sha256": "fe34e60c4c4898fe25c89c7c8c481f154d9340d4bef82f4ea5ef9c068f670093",
+  "method": "All cached source spans, standalone quantities and deterministic normalization checked; semantic inspection covered the training pilot only",
+  "split_messages": {
+    "train": 250,
+    "dev": 100,
+    "test": 150
+  },
+  "duplicate_texts": [
+    {
+      "aliases": [
+        "A_037_h4",
+        "B_037_h4"
+      ],
+      "splits": [
+        "train"
+      ]
+    },
+    {
+      "aliases": [
+        "A_040_h4",
+        "A_040_h5"
+      ],
+      "splits": [
+        "train"
+      ]
+    }
+  ],
+  "retry_count_scope": "Final successful generation per text; interrupted-run failures and formatting fixes are recorded separately in pilot_check.json"
+}

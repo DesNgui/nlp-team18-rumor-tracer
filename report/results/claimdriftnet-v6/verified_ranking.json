@@ -1,0 +1,238 @@
+{
+  "task": "four message warnings, 150 messages",
+  "raw_score_reload_matched": true,
+  "ranking": [
+    {
+      "f1": 0.383421631347461,
+      "path": "runs/claimdriftnet-v6/preds_test.jsonl"
+    },
+    {
+      "f1": 0.3823096185005156,
+      "path": "runs/fixed-split-v1/deberta_ft/parent/seed-13/preds_test.jsonl"
+    },
+    {
+      "f1": 0.38023330655614096,
+      "path": "runs/claimdriftnet-v4/preds_test.jsonl"
+    },
+    {
+      "f1": 0.35292647828362117,
+      "path": "runs/fixed-split-v1/alignscore/parent/seed-18/preds_test.jsonl"
+    },
+    {
+      "f1": 0.35140924787287736,
+      "path": "runs/claimdriftnet-v2/qwen_claims_test.jsonl"
+    },
+    {
+      "f1": 0.3468690514261349,
+      "path": "runs/claimdriftnet-v2/single_reference_test.jsonl"
+    },
+    {
+      "f1": 0.34637593223608076,
+      "path": "runs/claimdriftnet-v1/claims_root/seed-13/preds_test.jsonl"
+    },
+    {
+      "f1": 0.345930779781524,
+      "path": "runs/fixed-split-v1/deberta_ft/parent/seed-42/preds_test.jsonl"
+    },
+    {
+      "f1": 0.34439048346611373,
+      "path": "runs/fixed-split-v1/nli_zeroshot/root/seed-18/preds_test.jsonl"
+    },
+    {
+      "f1": 0.3432577703536778,
+      "path": "runs/fixed-split-v1/deberta_ft/both/seed-13/preds_test.jsonl"
+    },
+    {
+      "f1": 0.3410092883307169,
+      "path": "runs/fixed-split-v1/nli_zeroshot/parent/seed-18/preds_test.jsonl"
+    },
+    {
+      "f1": 0.3390746448673278,
+      "path": "runs/claimdriftnet-v3/preds_test.jsonl"
+    },
+    {
+      "f1": 0.3373584841743922,
+      "path": "runs/fixed-split-v1/deberta_ft/root/seed-42/preds_test.jsonl"
+    },
+    {
+      "f1": 0.3356914491368273,
+      "path": "runs/fixed-split-v1/alignscore/both/seed-18/preds_test.jsonl"
+    },
+    {
+      "f1": 0.3356914491368273,
+      "path": "runs/claimdriftnet-v2/alignscore_test.jsonl"
+    },
+    {
+      "f1": 0.3353912601626016,
+      "path": "runs/fixed-split-v1/hop4_indicator/both/seed-18/preds_test.jsonl"
+    },
+    {
+      "f1": 0.3308117808117808,
+      "path": "runs/fixed-split-v1/deberta_ft/both/seed-42/preds_test.jsonl"
+    },
+    {
+      "f1": 0.3305603752972174,
+      "path": "runs/claimdriftnet-v1/claims_nli_root/seed-18/preds_test.jsonl"
+    },
+    {
+      "f1": 0.32823189882013415,
+      "path": "runs/claimdriftnet-v2/both_references_test.jsonl"
+    },
+    {
+      "f1": 0.328144042707544,
+      "path": "runs/claimdriftnet-v1/claims_both/seed-13/preds_test.jsonl"
+    },
+    {
+      "f1": 0.3236202814459117,
+      "path": "runs/fixed-split-v1/nli_zeroshot/both/seed-18/preds_test.jsonl"
+    },
+    {
+      "f1": 0.3205103957531142,
+      "path": "runs/claimdriftnet-v1/claims_nli_parent/seed-18/preds_test.jsonl"
+    },
+    {
+      "f1": 0.32020584065050195,
+      "path": "runs/claimdriftnet-v1/claimdriftnet/seed-42/preds_test.jsonl"
+    },
+    {
+      "f1": 0.31734347271328583,
+      "path": "runs/claimdriftnet-v1/claims_root/seed-42/preds_test.jsonl"
+    },
+    {
+      "f1": 0.31503822732568876,
+      "path": "runs/fixed-split-v1/deberta_ft/parent/seed-87/preds_test.jsonl"
+    },
+    {
+      "f1": 0.311639477890931,
+      "path": "runs/fixed-split-v1/sbert_message_lr/parent/seed-87/preds_test.jsonl"
+    },
+    {
+      "f1": 0.311639477890931,
+      "path": "runs/fixed-split-v1/sbert_message_lr/parent/seed-42/preds_test.jsonl"
+    },
+    {
+      "f1": 0.311639477890931,
+      "path": "runs/fixed-split-v1/sbert_message_lr/parent/seed-13/preds_test.jsonl"
+    },
+    {
+      "f1": 0.3106318601060056,
+      "path": "runs/fixed-split-v1/deberta_ft/root/seed-13/preds_test.jsonl"
+    },
+    {
+      "f1": 0.31042326066597914,
+      "path": "runs/claimdriftnet-v1/claims_nli_both/seed-18/preds_test.jsonl"
+    },
+    {
+      "f1": 0.30590222575516696,
+      "path": "runs/fixed-split-v1/alignscore/root/seed-18/preds_test.jsonl"
+    },
+    {
+      "f1": 0.30573176823176823,
+      "path": "runs/fixed-split-v1/tfidf_message_lr/parent/seed-87/preds_test.jsonl"
+    },
+    {
+      "f1": 0.30573176823176823,
+      "path": "runs/fixed-split-v1/tfidf_message_lr/parent/seed-42/preds_test.jsonl"
+    },
+    {
+      "f1": 0.30573176823176823,
+      "path": "runs/fixed-split-v1/tfidf_message_lr/parent/seed-13/preds_test.jsonl"
+    },
+    {
+      "f1": 0.2990108722738409,
+      "path": "runs/claimdriftnet-v1/claims_parent/seed-87/preds_test.jsonl"
+    },
+    {
+      "f1": 0.29786902495642464,
+      "path": "runs/fixed-split-v1/deberta_ft/both/seed-87/preds_test.jsonl"
+    },
+    {
+      "f1": 0.2971988795518207,
+      "path": "runs/fixed-split-v1/tfidf_message_lr/both/seed-87/preds_test.jsonl"
+    },
+    {
+      "f1": 0.2971988795518207,
+      "path": "runs/fixed-split-v1/tfidf_message_lr/both/seed-42/preds_test.jsonl"
+    },
+    {
+      "f1": 0.2971988795518207,
+      "path": "runs/fixed-split-v1/tfidf_message_lr/both/seed-13/preds_test.jsonl"
+    },
+    {
+      "f1": 0.2942147895743663,
+      "path": "runs/fixed-split-v1/flag_every_message/both/seed-18/preds_test.jsonl"
+    },
+    {
+      "f1": 0.29039336636667,
+      "path": "runs/claimdriftnet-v1/claims_parent/seed-13/preds_test.jsonl"
+    },
+    {
+      "f1": 0.2853319482473404,
+      "path": "runs/claimdriftnet-v1/claims_both/seed-42/preds_test.jsonl"
+    },
+    {
+      "f1": 0.27710224558050645,
+      "path": "runs/fixed-split-v1/tfidf_message_lr/root/seed-87/preds_test.jsonl"
+    },
+    {
+      "f1": 0.27710224558050645,
+      "path": "runs/fixed-split-v1/tfidf_message_lr/root/seed-42/preds_test.jsonl"
+    },
+    {
+      "f1": 0.27710224558050645,
+      "path": "runs/fixed-split-v1/tfidf_message_lr/root/seed-13/preds_test.jsonl"
+    },
+    {
+      "f1": 0.2689698882570227,
+      "path": "runs/fixed-split-v1/deberta_ft/root/seed-87/preds_test.jsonl"
+    },
+    {
+      "f1": 0.26829008785193537,
+      "path": "runs/claimdriftnet-v1/claims_both/seed-87/preds_test.jsonl"
+    },
+    {
+      "f1": 0.2655407845210343,
+      "path": "runs/fixed-split-v1/sbert_message_lr/root/seed-87/preds_test.jsonl"
+    },
+    {
+      "f1": 0.2655407845210343,
+      "path": "runs/fixed-split-v1/sbert_message_lr/root/seed-42/preds_test.jsonl"
+    },
+    {
+      "f1": 0.2655407845210343,
+      "path": "runs/fixed-split-v1/sbert_message_lr/root/seed-13/preds_test.jsonl"
+    },
+    {
+      "f1": 0.2502788713910761,
+      "path": "runs/claimdriftnet-v1/claims_parent/seed-42/preds_test.jsonl"
+    },
+    {
+      "f1": 0.24761693404810886,
+      "path": "runs/claimdriftnet-v1/claimdriftnet/seed-87/preds_test.jsonl"
+    },
+    {
+      "f1": 0.24127043634071593,
+      "path": "runs/claimdriftnet-v1/claims_root/seed-87/preds_test.jsonl"
+    },
+    {
+      "f1": 0.23258616383616382,
+      "path": "runs/claimdriftnet-v1/claimdriftnet/seed-13/preds_test.jsonl"
+    },
+    {
+      "f1": 0.21808798471032512,
+      "path": "runs/claimdriftnet-v5/preds_test.jsonl"
+    },
+    {
+      "f1": 0.20087214894935979,
+      "path": "runs/fixed-split-v1/sbert_message_lr/both/seed-87/preds_test.jsonl"
+    },
+    {
+      "f1": 0.20087214894935979,
+      "path": "runs/fixed-split-v1/sbert_message_lr/both/seed-42/preds_test.jsonl"
+    },
+    {
+      "f1": 0.20087214894935979,
+      "path": "runs/fixed-split-v1/sbert_message_lr/both/seed-13/preds_test.jsonl"
+    }
+  ]
+}

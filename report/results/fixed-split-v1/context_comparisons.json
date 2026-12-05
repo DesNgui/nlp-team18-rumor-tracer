@@ -1,0 +1,276 @@
+[
+  {
+    "messages": 120,
+    "passages": 15,
+    "flags": [
+      "parent_contradiction",
+      "parent_addition",
+      "parent_omission"
+    ],
+    "both_f1": 0.3801247771836007,
+    "single_f1": 0.4651127819548872,
+    "difference": -0.08498800477128649,
+    "difference_ci95": [
+      -0.16493676028200296,
+      0.005011280515689885
+    ],
+    "model": "tfidf_message_lr",
+    "single_context": "parent",
+    "training_seeds": [
+      13,
+      42,
+      87
+    ],
+    "interpretation": "same task flags; later hops only; difference is both minus single"
+  },
+  {
+    "messages": 120,
+    "passages": 15,
+    "flags": [
+      "root_contradiction",
+      "root_addition",
+      "root_omission"
+    ],
+    "both_f1": 0.49437301473806466,
+    "single_f1": 0.47336593208978234,
+    "difference": 0.021007082648282327,
+    "difference_ci95": [
+      -0.09413226382381519,
+      0.13896992958231738
+    ],
+    "model": "tfidf_message_lr",
+    "single_context": "root",
+    "training_seeds": [
+      13,
+      42,
+      87
+    ],
+    "interpretation": "same task flags; later hops only; difference is both minus single"
+  },
+  {
+    "messages": 120,
+    "passages": 15,
+    "flags": [
+      "parent_contradiction",
+      "parent_addition",
+      "parent_omission"
+    ],
+    "both_f1": 0.3082706766917293,
+    "single_f1": 0.40820602534632516,
+    "difference": -0.09993534865459586,
+    "difference_ci95": [
+      -0.22242414418496537,
+      0.003989440498659111
+    ],
+    "model": "sbert_message_lr",
+    "single_context": "parent",
+    "training_seeds": [
+      13,
+      42,
+      87
+    ],
+    "interpretation": "same task flags; later hops only; difference is both minus single"
+  },
+  {
+    "messages": 120,
+    "passages": 15,
+    "flags": [
+      "root_contradiction",
+      "root_addition",
+      "root_omission"
+    ],
+    "both_f1": 0.456783686710694,
+    "single_f1": 0.510055135034109,
+    "difference": -0.053271448323415016,
+    "difference_ci95": [
+      -0.1360990846335462,
+      -0.0003218595781841584
+    ],
+    "model": "sbert_message_lr",
+    "single_context": "root",
+    "training_seeds": [
+      13,
+      42,
+      87
+    ],
+    "interpretation": "same task flags; later hops only; difference is both minus single"
+  },
+  {
+    "messages": 120,
+    "passages": 15,
+    "flags": [
+      "parent_addition",
+      "parent_omission"
+    ],
+    "both_f1": 0.2753623188405797,
+    "single_f1": 0.2753623188405797,
+    "difference": 0.0,
+    "difference_ci95": [
+      0.0,
+      0.0
+    ],
+    "model": "sbert_cosine",
+    "single_context": "parent",
+    "training_seeds": [
+      18
+    ],
+    "interpretation": "same task flags; later hops only; difference is both minus single"
+  },
+  {
+    "messages": 120,
+    "passages": 15,
+    "flags": [
+      "root_addition",
+      "root_omission"
+    ],
+    "both_f1": 0.5856050531914894,
+    "single_f1": 0.5856050531914894,
+    "difference": 0.0,
+    "difference_ci95": [
+      0.0,
+      0.0
+    ],
+    "model": "sbert_cosine",
+    "single_context": "root",
+    "training_seeds": [
+      18
+    ],
+    "interpretation": "same task flags; later hops only; difference is both minus single"
+  },
+  {
+    "messages": 120,
+    "passages": 15,
+    "flags": [
+      "parent_contradiction",
+      "parent_addition",
+      "parent_omission"
+    ],
+    "both_f1": 0.34927389395474506,
+    "single_f1": 0.34927389395474506,
+    "difference": 0.0,
+    "difference_ci95": [
+      0.0,
+      0.0
+    ],
+    "model": "nli_zeroshot",
+    "single_context": "parent",
+    "training_seeds": [
+      18
+    ],
+    "interpretation": "same task flags; later hops only; difference is both minus single"
+  },
+  {
+    "messages": 120,
+    "passages": 15,
+    "flags": [
+      "root_contradiction",
+      "root_addition",
+      "root_omission"
+    ],
+    "both_f1": 0.4863584296573988,
+    "single_f1": 0.4863584296573988,
+    "difference": 0.0,
+    "difference_ci95": [
+      0.0,
+      0.0
+    ],
+    "model": "nli_zeroshot",
+    "single_context": "root",
+    "training_seeds": [
+      18
+    ],
+    "interpretation": "same task flags; later hops only; difference is both minus single"
+  },
+  {
+    "messages": 120,
+    "passages": 15,
+    "flags": [
+      "parent_contradiction",
+      "parent_addition",
+      "parent_omission"
+    ],
+    "both_f1": 0.4707306988008742,
+    "single_f1": 0.4707306988008742,
+    "difference": 0.0,
+    "difference_ci95": [
+      0.0,
+      0.0
+    ],
+    "model": "alignscore",
+    "single_context": "parent",
+    "training_seeds": [
+      18
+    ],
+    "interpretation": "same task flags; later hops only; difference is both minus single"
+  },
+  {
+    "messages": 120,
+    "passages": 15,
+    "flags": [
+      "root_contradiction",
+      "root_addition",
+      "root_omission"
+    ],
+    "both_f1": 0.4794685990338164,
+    "single_f1": 0.4794685990338164,
+    "difference": 0.0,
+    "difference_ci95": [
+      0.0,
+      0.0
+    ],
+    "model": "alignscore",
+    "single_context": "root",
+    "training_seeds": [
+      18
+    ],
+    "interpretation": "same task flags; later hops only; difference is both minus single"
+  },
+  {
+    "messages": 120,
+    "passages": 15,
+    "flags": [
+      "parent_contradiction",
+      "parent_addition",
+      "parent_omission"
+    ],
+    "both_f1": 0.255560969303891,
+    "single_f1": 0.49997053480523695,
+    "difference": -0.24440956550134596,
+    "difference_ci95": [
+      -0.31856436347688666,
+      -0.17371212281424464
+    ],
+    "model": "deberta_ft",
+    "single_context": "parent",
+    "training_seeds": [
+      13,
+      42,
+      87
+    ],
+    "interpretation": "same task flags; later hops only; difference is both minus single"
+  },
+  {
+    "messages": 120,
+    "passages": 15,
+    "flags": [
+      "root_contradiction",
+      "root_addition",
+      "root_omission"
+    ],
+    "both_f1": 0.5843060700371563,
+    "single_f1": 0.5571070933693661,
+    "difference": 0.027198976667790142,
+    "difference_ci95": [
+      -0.04235625468675629,
+      0.11272456057242297
+    ],
+    "model": "deberta_ft",
+    "single_context": "root",
+    "training_seeds": [
+      13,
+      42,
+      87
+    ],
+    "interpretation": "same task flags; later hops only; difference is both minus single"
+  }
+]

@@ -1,0 +1,3 @@
+-r requirements-baselines.txt
+bitsandbytes==0.50.2
+hf_xet==1.8.0

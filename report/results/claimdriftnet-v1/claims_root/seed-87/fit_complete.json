@@ -1,0 +1,13 @@
+{
+  "thresholds_sha256": "1f73a45c5c55ea365cbbff9fcc7971a7af6c5a56caf8334aea71d535ee1e463e",
+  "checkpoint_sha256": {
+    "heads.safetensors": "68deeef2eb4fe4fb34b644b333b0c2cfe2a3db1ce482a51029215d501e77d4e6",
+    "model.safetensors": "5da33fd4616e94b2f1c7eaabc49ca271e875b7c9b81ddfb934527dd917020da9"
+  },
+  "variant": {
+    "name": "claims_root",
+    "context": "root",
+    "factual_features": false
+  },
+  "seed": 87
+}

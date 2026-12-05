@@ -1,0 +1,39 @@
+[
+  {
+    "epoch": 1,
+    "train_weighted_bce": 1.220640228509903,
+    "dev_bce": 0.5658582448959351,
+    "encoder_weight_max_change": 0.00022650137543678284,
+    "elapsed_seconds": 45.95370411872864,
+    "truncated_train_claim_inputs": 0,
+    "truncated_dev_claim_inputs": 0,
+    "selected": true
+  },
+  {
+    "epoch": 2,
+    "train_weighted_bce": 1.1305072388648987,
+    "dev_bce": 0.5984604358673096,
+    "encoder_weight_max_change": 0.00036115944385528564,
+    "elapsed_seconds": 92.63665699958801,
+    "truncated_train_claim_inputs": 0,
+    "truncated_dev_claim_inputs": 0
+  },
+  {
+    "epoch": 3,
+    "train_weighted_bce": 1.077461945414543,
+    "dev_bce": 0.5886966586112976,
+    "encoder_weight_max_change": 0.0004219561815261841,
+    "elapsed_seconds": 137.11844611167908,
+    "truncated_train_claim_inputs": 0,
+    "truncated_dev_claim_inputs": 0
+  },
+  {
+    "epoch": 4,
+    "train_weighted_bce": 1.0400947059392929,
+    "dev_bce": 0.5809235572814941,
+    "encoder_weight_max_change": 0.0004374561831355095,
+    "elapsed_seconds": 181.90725016593933,
+    "truncated_train_claim_inputs": 0,
+    "truncated_dev_claim_inputs": 0
+  }
+]

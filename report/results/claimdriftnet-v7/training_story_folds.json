@@ -1,0 +1,128 @@
+{
+  "histogram": {
+    "macro_f1": 0.27070179307841025,
+    "flags": {
+      "parent_contradiction": {
+        "caught": 18,
+        "false_alarms": 76,
+        "missed": 17,
+        "f1": 0.27906976744186046
+      },
+      "parent_addition": {
+        "caught": 6,
+        "false_alarms": 61,
+        "missed": 14,
+        "f1": 0.13793103448275862
+      },
+      "root_contradiction": {
+        "caught": 37,
+        "false_alarms": 91,
+        "missed": 23,
+        "f1": 0.39361702127659576
+      },
+      "root_addition": {
+        "caught": 23,
+        "false_alarms": 102,
+        "missed": 21,
+        "f1": 0.27218934911242604
+      }
+    },
+    "root_only": {
+      "contradiction": {
+        "caught": 11,
+        "actual": 29,
+        "false_alarms": 35
+      },
+      "addition": {
+        "caught": 8,
+        "actual": 26,
+        "false_alarms": 48
+      }
+    },
+    "root_only_caught": 19
+  },
+  "attention": {
+    "macro_f1": 0.2761133029240901,
+    "flags": {
+      "parent_contradiction": {
+        "caught": 16,
+        "false_alarms": 64,
+        "missed": 19,
+        "f1": 0.2782608695652174
+      },
+      "parent_addition": {
+        "caught": 8,
+        "false_alarms": 78,
+        "missed": 12,
+        "f1": 0.1509433962264151
+      },
+      "root_contradiction": {
+        "caught": 32,
+        "false_alarms": 65,
+        "missed": 28,
+        "f1": 0.40764331210191085
+      },
+      "root_addition": {
+        "caught": 19,
+        "false_alarms": 79,
+        "missed": 25,
+        "f1": 0.2676056338028169
+      }
+    },
+    "root_only": {
+      "contradiction": {
+        "caught": 9,
+        "actual": 29,
+        "false_alarms": 31
+      },
+      "addition": {
+        "caught": 3,
+        "actual": 26,
+        "false_alarms": 16
+      }
+    },
+    "root_only_caught": 12
+  },
+  "attention_separate": {
+    "macro_f1": 0.2763010477107502,
+    "flags": {
+      "parent_contradiction": {
+        "caught": 19,
+        "false_alarms": 60,
+        "missed": 16,
+        "f1": 0.3333333333333333
+      },
+      "parent_addition": {
+        "caught": 6,
+        "false_alarms": 63,
+        "missed": 14,
+        "f1": 0.1348314606741573
+      },
+      "root_contradiction": {
+        "caught": 25,
+        "false_alarms": 61,
+        "missed": 35,
+        "f1": 0.3424657534246575
+      },
+      "root_addition": {
+        "caught": 19,
+        "false_alarms": 66,
+        "missed": 25,
+        "f1": 0.29457364341085274
+      }
+    },
+    "root_only": {
+      "contradiction": {
+        "caught": 10,
+        "actual": 29,
+        "false_alarms": 31
+      },
+      "addition": {
+        "caught": 3,
+        "actual": 26,
+        "false_alarms": 30
+      }
+    },
+    "root_only_caught": 13
+  }
+}

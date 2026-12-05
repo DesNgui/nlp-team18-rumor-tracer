@@ -1,0 +1,53 @@
+{
+  "train": {
+    "parent": {
+      "messages": 250,
+      "exceeding_384_tokens": 0,
+      "maximum_tokens": 320
+    },
+    "root": {
+      "messages": 250,
+      "exceeding_384_tokens": 0,
+      "maximum_tokens": 307
+    },
+    "both": {
+      "messages": 250,
+      "exceeding_384_tokens": 50,
+      "maximum_tokens": 464
+    }
+  },
+  "dev": {
+    "parent": {
+      "messages": 100,
+      "exceeding_384_tokens": 0,
+      "maximum_tokens": 299
+    },
+    "root": {
+      "messages": 100,
+      "exceeding_384_tokens": 0,
+      "maximum_tokens": 299
+    },
+    "both": {
+      "messages": 100,
+      "exceeding_384_tokens": 12,
+      "maximum_tokens": 439
+    }
+  },
+  "test": {
+    "parent": {
+      "messages": 150,
+      "exceeding_384_tokens": 0,
+      "maximum_tokens": 310
+    },
+    "root": {
+      "messages": 150,
+      "exceeding_384_tokens": 0,
+      "maximum_tokens": 310
+    },
+    "both": {
+      "messages": 150,
+      "exceeding_384_tokens": 44,
+      "maximum_tokens": 467
+    }
+  }
+}

@@ -1,0 +1,529 @@
+{
+  "run": "fixed-split-v1",
+  "spec": {
+    "config": {
+      "models": [
+        "tfidf_message_lr",
+        "sbert_message_lr",
+        "sbert_cosine",
+        "nli_zeroshot",
+        "alignscore",
+        "deberta_ft"
+      ],
+      "contexts": [
+        "parent",
+        "root",
+        "both"
+      ],
+      "training_seeds": [
+        13,
+        42,
+        87
+      ],
+      "labels": [
+        "parent_contradiction",
+        "parent_addition",
+        "parent_omission",
+        "root_contradiction",
+        "root_addition",
+        "root_omission"
+      ],
+      "checkpoint": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+      "encoder": "sentence-transformers/all-MiniLM-L6-v2",
+      "alignscore_size": "base",
+      "epochs": 4,
+      "learning_rate": 2e-05,
+      "max_length": 512,
+      "batch_size": 2,
+      "gradient_accumulation": 8,
+      "both_batch_size": 1,
+      "both_gradient_accumulation": 16,
+      "gradient_checkpointing": true,
+      "threshold_selection": "dev_only_maximum_positive_class_f1_per_flag",
+      "checkpoint_selection": "lowest_dev_bce",
+      "bootstrap_passages": 2000
+    },
+    "dataset_sha256": "bde2fca5e41955776acf9ee4f1b254a8afd5a4a19263e44a1d9c6573388083d9",
+    "source_sha256": "2032de5eb7408ab79aa766f5568bfe93242c523a37df414671803e248f85fc6a",
+    "membership_sha256": "83b18a9bced89f11126628251578101f8c94321e8cf1efa358c3412f3f4e5f5d"
+  },
+  "aggregate_results": [
+    {
+      "model": "tfidf_message_lr",
+      "context": "parent",
+      "completed_training_seeds": 3,
+      "macro_f1_six": {
+        "mean": 0.42730900285888507,
+        "std": 0.0
+      },
+      "macro_f1_supported": {
+        "mean": 0.42730900285888507,
+        "std": 0.0
+      },
+      "macro_f1_common_four": {
+        "mean": 0.5450219458467691,
+        "std": 0.0
+      },
+      "mean_auroc_supported": {
+        "mean": 0.6803806141770982,
+        "std": 0.0
+      },
+      "mean_auroc_common_four": {
+        "mean": 0.7400993095440357,
+        "std": 0.0
+      }
+    },
+    {
+      "model": "tfidf_message_lr",
+      "context": "root",
+      "completed_training_seeds": 3,
+      "macro_f1_six": {
+        "mean": 0.3628384472002985,
+        "std": 0.0
+      },
+      "macro_f1_supported": {
+        "mean": 0.3628384472002985,
+        "std": 0.0
+      },
+      "macro_f1_common_four": {
+        "mean": 0.4335433850861621,
+        "std": 0.0
+      },
+      "mean_auroc_supported": {
+        "mean": 0.6584377940192679,
+        "std": 0.0
+      },
+      "mean_auroc_common_four": {
+        "mean": 0.7413659909882019,
+        "std": 0.0
+      }
+    },
+    {
+      "model": "tfidf_message_lr",
+      "context": "both",
+      "completed_training_seeds": 3,
+      "macro_f1_six": {
+        "mean": 0.41293498000239093,
+        "std": 0.0
+      },
+      "macro_f1_supported": {
+        "mean": 0.41293498000239093,
+        "std": 0.0
+      },
+      "macro_f1_common_four": {
+        "mean": 0.5007750190231942,
+        "std": 0.0
+      },
+      "mean_auroc_supported": {
+        "mean": 0.6997862715836572,
+        "std": 0.0
+      },
+      "mean_auroc_common_four": {
+        "mean": 0.7792903828197946,
+        "std": 0.0
+      }
+    },
+    {
+      "model": "sbert_message_lr",
+      "context": "parent",
+      "completed_training_seeds": 3,
+      "macro_f1_six": {
+        "mean": 0.4052343994020348,
+        "std": 0.0
+      },
+      "macro_f1_supported": {
+        "mean": 0.4052343994020348,
+        "std": 0.0
+      },
+      "macro_f1_common_four": {
+        "mean": 0.43384169811295314,
+        "std": 0.0
+      },
+      "mean_auroc_supported": {
+        "mean": 0.6502735549306994,
+        "std": 0.0
+      },
+      "mean_auroc_common_four": {
+        "mean": 0.6706345217869051,
+        "std": 0.0
+      }
+    },
+    {
+      "model": "sbert_message_lr",
+      "context": "root",
+      "completed_training_seeds": 3,
+      "macro_f1_six": {
+        "mean": 0.3457395565171879,
+        "std": 0.0
+      },
+      "macro_f1_supported": {
+        "mean": 0.3457395565171879,
+        "std": 0.0
+      },
+      "macro_f1_common_four": {
+        "mean": 0.3397737525668863,
+        "std": 0.0
+      },
+      "mean_auroc_supported": {
+        "mean": 0.6119186609870068,
+        "std": 0.0
+      },
+      "mean_auroc_common_four": {
+        "mean": 0.6308589302947822,
+        "std": 0.0
+      }
+    },
+    {
+      "model": "sbert_message_lr",
+      "context": "both",
+      "completed_training_seeds": 3,
+      "macro_f1_six": {
+        "mean": 0.33481469949387704,
+        "std": 0.0
+      },
+      "macro_f1_supported": {
+        "mean": 0.33481469949387704,
+        "std": 0.0
+      },
+      "macro_f1_common_four": {
+        "mean": 0.38723947084360305,
+        "std": 5.551115123125783e-17
+      },
+      "mean_auroc_supported": {
+        "mean": 0.6475857057136637,
+        "std": 0.0
+      },
+      "mean_auroc_common_four": {
+        "mean": 0.6669743054162426,
+        "std": 1.1102230246251565e-16
+      }
+    },
+    {
+      "model": "sbert_cosine",
+      "context": "parent",
+      "completed_training_seeds": 1,
+      "macro_f1_six": null,
+      "macro_f1_supported": {
+        "mean": 0.2801464254952627,
+        "std": 0.0
+      },
+      "macro_f1_common_four": null,
+      "mean_auroc_supported": {
+        "mean": 0.7106268714382304,
+        "std": 0.0
+      },
+      "mean_auroc_common_four": null
+    },
+    {
+      "model": "sbert_cosine",
+      "context": "root",
+      "completed_training_seeds": 1,
+      "macro_f1_six": null,
+      "macro_f1_supported": {
+        "mean": 0.4336675020885547,
+        "std": 0.0
+      },
+      "macro_f1_common_four": null,
+      "mean_auroc_supported": {
+        "mean": 0.6685503403640659,
+        "std": 0.0
+      },
+      "mean_auroc_common_four": null
+    },
+    {
+      "model": "sbert_cosine",
+      "context": "both",
+      "completed_training_seeds": 1,
+      "macro_f1_six": null,
+      "macro_f1_supported": {
+        "mean": 0.4063399778516057,
+        "std": 0.0
+      },
+      "macro_f1_common_four": {
+        "mean": 0.4063399778516057,
+        "std": 0.0
+      },
+      "mean_auroc_supported": {
+        "mean": 0.718799925658445,
+        "std": 0.0
+      },
+      "mean_auroc_common_four": {
+        "mean": 0.718799925658445,
+        "std": 0.0
+      }
+    },
+    {
+      "model": "nli_zeroshot",
+      "context": "parent",
+      "completed_training_seeds": 1,
+      "macro_f1_six": null,
+      "macro_f1_supported": {
+        "mean": 0.3850881324189595,
+        "std": 0.0
+      },
+      "macro_f1_common_four": null,
+      "mean_auroc_supported": {
+        "mean": 0.7692030103720435,
+        "std": 0.0
+      },
+      "mean_auroc_common_four": null
+    },
+    {
+      "model": "nli_zeroshot",
+      "context": "root",
+      "completed_training_seeds": 1,
+      "macro_f1_six": null,
+      "macro_f1_supported": {
+        "mean": 0.4014966387413949,
+        "std": 0.0
+      },
+      "macro_f1_common_four": null,
+      "mean_auroc_supported": {
+        "mean": 0.7389073834662069,
+        "std": 0.0
+      },
+      "mean_auroc_common_four": null
+    },
+    {
+      "model": "nli_zeroshot",
+      "context": "both",
+      "completed_training_seeds": 1,
+      "macro_f1_six": {
+        "mean": 0.41430098239968266,
+        "std": 0.0
+      },
+      "macro_f1_supported": {
+        "mean": 0.41430098239968266,
+        "std": 0.0
+      },
+      "macro_f1_common_four": {
+        "mean": 0.41071384521483684,
+        "std": 0.0
+      },
+      "mean_auroc_supported": {
+        "mean": 0.8023631053511885,
+        "std": 0.0
+      },
+      "mean_auroc_common_four": {
+        "mean": 0.8396440678761925,
+        "std": 0.0
+      }
+    },
+    {
+      "model": "alignscore",
+      "context": "parent",
+      "completed_training_seeds": 1,
+      "macro_f1_six": null,
+      "macro_f1_supported": {
+        "mean": 0.4156745159602303,
+        "std": 0.0
+      },
+      "macro_f1_common_four": null,
+      "mean_auroc_supported": {
+        "mean": 0.6887434813202225,
+        "std": 0.0
+      },
+      "mean_auroc_common_four": null
+    },
+    {
+      "model": "alignscore",
+      "context": "root",
+      "completed_training_seeds": 1,
+      "macro_f1_six": null,
+      "macro_f1_supported": {
+        "mean": 0.3896882235571537,
+        "std": 0.0
+      },
+      "macro_f1_common_four": null,
+      "mean_auroc_supported": {
+        "mean": 0.6894106773763637,
+        "std": 0.0
+      },
+      "mean_auroc_common_four": null
+    },
+    {
+      "model": "alignscore",
+      "context": "both",
+      "completed_training_seeds": 1,
+      "macro_f1_six": {
+        "mean": 0.4557107796631794,
+        "std": 0.0
+      },
+      "macro_f1_supported": {
+        "mean": 0.4557107796631794,
+        "std": 0.0
+      },
+      "macro_f1_common_four": {
+        "mean": 0.49853498446358413,
+        "std": 0.0
+      },
+      "mean_auroc_supported": {
+        "mean": 0.7310789694762536,
+        "std": 0.0
+      },
+      "mean_auroc_common_four": {
+        "mean": 0.779836216390476,
+        "std": 0.0
+      }
+    },
+    {
+      "model": "deberta_ft",
+      "context": "parent",
+      "completed_training_seeds": 3,
+      "macro_f1_six": {
+        "mean": 0.4703612303806513,
+        "std": 0.019270600383451596
+      },
+      "macro_f1_supported": {
+        "mean": 0.4703612303806513,
+        "std": 0.019270600383451596
+      },
+      "macro_f1_common_four": {
+        "mean": 0.5023319180487477,
+        "std": 0.019385531908847016
+      },
+      "mean_auroc_supported": {
+        "mean": 0.7079090944785201,
+        "std": 0.030156050506845347
+      },
+      "mean_auroc_common_four": {
+        "mean": 0.718143007927702,
+        "std": 0.0474791083277238
+      }
+    },
+    {
+      "model": "deberta_ft",
+      "context": "root",
+      "completed_training_seeds": 3,
+      "macro_f1_six": {
+        "mean": 0.39862675156483274,
+        "std": 0.04288063927979873
+      },
+      "macro_f1_supported": {
+        "mean": 0.39862675156483274,
+        "std": 0.04288063927979873
+      },
+      "macro_f1_common_four": {
+        "mean": 0.42404967605496596,
+        "std": 0.04263561361752339
+      },
+      "mean_auroc_supported": {
+        "mean": 0.6894539910554393,
+        "std": 0.021916983692503774
+      },
+      "mean_auroc_common_four": {
+        "mean": 0.7105061120749507,
+        "std": 0.03432463827170915
+      }
+    },
+    {
+      "model": "deberta_ft",
+      "context": "both",
+      "completed_training_seeds": 3,
+      "macro_f1_six": {
+        "mean": 0.39206424666051903,
+        "std": 0.012027385234996257
+      },
+      "macro_f1_supported": {
+        "mean": 0.39206424666051903,
+        "std": 0.012027385234996257
+      },
+      "macro_f1_common_four": {
+        "mean": 0.42115756533994425,
+        "std": 0.015041401948150276
+      },
+      "mean_auroc_supported": {
+        "mean": 0.6628346104763636,
+        "std": 0.009788604252324298
+      },
+      "mean_auroc_common_four": {
+        "mean": 0.6919402099306174,
+        "std": 0.018516467544829447
+      }
+    },
+    {
+      "model": "flag_every_message",
+      "context": "both",
+      "completed_training_seeds": 1,
+      "macro_f1_six": {
+        "mean": 0.37177248366742655,
+        "std": 0.0
+      },
+      "macro_f1_supported": {
+        "mean": 0.37177248366742655,
+        "std": 0.0
+      },
+      "macro_f1_common_four": {
+        "mean": 0.3894601960893751,
+        "std": 0.0
+      },
+      "mean_auroc_supported": {
+        "mean": 0.5,
+        "std": 0.0
+      },
+      "mean_auroc_common_four": {
+        "mean": 0.5,
+        "std": 0.0
+      }
+    },
+    {
+      "model": "length_change",
+      "context": "both",
+      "completed_training_seeds": 1,
+      "macro_f1_six": null,
+      "macro_f1_supported": {
+        "mean": 0.3377156327011679,
+        "std": 0.0
+      },
+      "macro_f1_common_four": {
+        "mean": 0.3377156327011679,
+        "std": 0.0
+      },
+      "mean_auroc_supported": {
+        "mean": 0.6315756310260621,
+        "std": 0.0
+      },
+      "mean_auroc_common_four": {
+        "mean": 0.6315756310260621,
+        "std": 0.0
+      }
+    },
+    {
+      "model": "hop4_indicator",
+      "context": "both",
+      "completed_training_seeds": 1,
+      "macro_f1_six": {
+        "mean": 0.467837594494366,
+        "std": 0.0
+      },
+      "macro_f1_supported": {
+        "mean": 0.467837594494366,
+        "std": 0.0
+      },
+      "macro_f1_common_four": {
+        "mean": 0.49238139174154905,
+        "std": 0.0
+      },
+      "mean_auroc_supported": {
+        "mean": 0.6667579166945292,
+        "std": 0.0
+      },
+      "mean_auroc_common_four": {
+        "mean": 0.6919866918916108,
+        "std": 0.0
+      }
+    }
+  ],
+  "completed_test_jobs": 39,
+  "split_messages": {
+    "train": 250,
+    "dev": 100,
+    "test": 150
+  },
+  "limitations": [
+    "Whole-message baseline, not ClaimDriftNet",
+    "Only seven messages received targeted annotation corrections",
+    "Reserved test passages had been inspected in prior exploratory work"
+  ],
+  "individual_metrics_location": "runs/fixed-split-v1/<model>/<context>/seed-<n>/metrics_test.json"
+}

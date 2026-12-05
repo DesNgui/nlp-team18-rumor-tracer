@@ -1,0 +1,14 @@
+{
+  "primary": "stacked",
+  "methods": [
+    "v6_rank",
+    "histogram",
+    "attention",
+    "attention_separate",
+    "median_rank",
+    "expanded_rank",
+    "stacked"
+  ],
+  "model": "4df442bf9abb645cbb6a3218622b7518a4472d10c6f3359e1bc04f94b97d4487",
+  "code": "8192894b6d62099197ccaaf3cc2bea923ea196347f1c0a70103768fc5edc37c6"
+}

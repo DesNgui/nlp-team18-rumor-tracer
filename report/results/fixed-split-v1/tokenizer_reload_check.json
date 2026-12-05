@@ -1,0 +1,14 @@
+{
+  "parent": {
+    "checked_messages": 500,
+    "different_encodings": 0
+  },
+  "root": {
+    "checked_messages": 500,
+    "different_encodings": 0
+  },
+  "both": {
+    "checked_messages": 500,
+    "different_encodings": 0
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "dataset_sha256": "bde2fca5e41955776acf9ee4f1b254a8afd5a4a19263e44a1d9c6573388083d9",
+  "extractions_sha256": "0857ee3db3d1f453cef015d04f7e18dc9d5ed2688d3a99fd24a3b44ef04212c6",
+  "extractor_prompt_sha256": "7b2d1ce5dab03540878fcbd19950a4f7d2536d81e44f9b55bc6eb3b63ba0c3dd",
+  "encoder": "sentence-transformers/all-MiniLM-L6-v2",
+  "encoder_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+  "required_claims_sha256": "d1d6409bc7e5be09bb7e0e340dbd91766bd318f6b2f4a5a97bba8d3187e26038",
+  "top_k": 3,
+  "no_match_allowed": true,
+  "matching_is_support": false,
+  "counts": {
+    "train": {
+      "messages": 250,
+      "child_claims": 1179,
+      "sha256": "b560cc39dd06513074c055e67eda17620734a80afeedc866894c1cbbddfb6c6e"
+    },
+    "dev": {
+      "messages": 100,
+      "child_claims": 443,
+      "sha256": "4c292ee1e901212aa7c980039363ece81e4f0a21c9bdf9ea6684f86c49d82c15"
+    },
+    "test": {
+      "messages": 150,
+      "child_claims": 653,
+      "sha256": "c5c98a862540d3bda5ab7a921a1db09495aa97454065dfb75f6d54a114ae415c"
+    }
+  }
+}

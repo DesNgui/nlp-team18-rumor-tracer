@@ -230,3 +230,46 @@ def test_analyze_submitted_chain(client_with_run):
     assert c.post("/api/analyze", json={"root_text": "  ", "hops": ["x"]}).status_code == 422
     assert c.post("/api/analyze", json={"root_text": "x", "hops": ["ok", " "]}).status_code == 422
     assert c.post("/api/analyze", json={"root_text": "x", "hops": ["a"] * 11}).status_code == 422
+
+
+# ---------------------------------------------------------------- Ko Ko's fixed-split work, from the committed files
+
+FINAL_FILES = ("data/review/annotation_corrections.json", "data/splits/family_splits.json",
+               "data/claims/aligned_test.jsonl", "report/results/review-workload/test_scores.jsonl")
+
+
+@pytest.fixture()
+def real_client(monkeypatch):
+    from rumor_tracer import paths
+    if not all((paths.ROOT / f).exists() for f in FINAL_FILES):
+        pytest.skip("fixed-split results not in this checkout")
+    monkeypatch.setattr(api_app, "store", api_app.Store())          # the committed, corrected data/sheet
+    return TestClient(api_app.app)
+
+
+def test_hop_has_split_corrections_claims_and_v7(real_client):
+    h = real_client.get("/api/hops/A_001_h1").json()
+    assert h["split"] == "train" and h["v7"] is None                  # V7 is published for dev/test only
+    assert {(c["field"], c["new"]) for c in h["corrections"]} >= {("parent_contradiction", 1), ("root_contradiction", 1)}
+    assert h["corrected"] is True and h["claims"]
+    c = h["claims"][0]
+    assert c["root_matches"] and 0 <= c["root_matches"][0]["similarity"] <= 1
+    assert set(c["root_mismatch"]) <= {"numbers", "dates", "negation", "hedging"}
+    v = real_client.get("/api/hops/B_004_h4").json()["v7"]
+    assert v["split"] == "test" and v["queue_position"] == 4 and v["queue_slots"] == 30 and v["in_queue"]
+    assert set(v["ranks"]) == {"parent_contradiction", "parent_addition", "root_contradiction", "root_addition"}
+
+
+def test_key_claims_and_results_match_the_report(real_client):
+    k = real_client.get("/api/seeds/seed_004/keyclaims").json()
+    assert k["rows"] and len(k["cols"]) == 10 and all(len(c["cells"]) == len(k["rows"]) for c in k["cols"])
+    r = real_client.get("/api/results").json()
+    assert r["available"] and r["split"] == {"train": 25, "dev": 10, "test": 15}
+    assert r["corrections"] == {"messages": 7, "flags": 13}
+    w = r["workload"]
+    assert (w["n"], w["positives"], w["V7"][30], w["V6"][30]) == (150, 64, 24, 20)   # report: 24 vs 20 at 30 reviews
+    v7 = next(v for v in r["versions"] if v.get("primary"))
+    assert round(v7["test_f1"], 4) == 0.3965
+    assert any(p["group"] == "ClaimDriftNet" for p in r["paired"])
+    seeds = real_client.get("/api/seeds").json()
+    assert sum(s["split"] == "test" for s in seeds) == 15

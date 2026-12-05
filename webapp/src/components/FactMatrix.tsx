@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import type { ChangeStatus, FactKind, FactMatrix as Matrix, Lane } from "../api";
-import { STATUS } from "../colour";
+import type { ChangeStatus, FactKind, FactMatrix as Matrix, KeyClaims, Lane } from "../api";
+import { STATUS, V7_RAMP_CSS, v7Colour } from "../colour";
 
 const KIND: Record<FactKind, string> = { number: "Number", time: "Date", name: "Name" };
 const STATUS_WORD = { kept: "kept", changed: "changed to", dropped: "dropped" } as const;
@@ -10,14 +10,17 @@ function readOpen() {
 }
 
 /** Bottom strip under the graph: each fact of the original (rows) through every hop (columns). */
-export default function FactMatrix({ matrix: m, selected, onSelect, status }: {
+export default function FactMatrix({ matrix: m, selected, onSelect, status, keyClaims }: {
   matrix: Matrix | null;
   selected: string | null;
   onSelect: (rowId: string) => void;
   /** Change status per hop (row_id), from the team flags; omitted for submitted chains. */
   status?: Record<string, ChangeStatus | null>;
+  /** Key claims of the original with closest-match similarity per hop; team chains only. */
+  keyClaims?: KeyClaims | null;
 }) {
   const [open, setOpen] = useState(readOpen);
+  const [mode, setMode] = useState<"facts" | "keys">("facts");
   useEffect(() => { try { localStorage.setItem("facts-open", open ? "1" : "0"); } catch { /* private mode */ } }, [open]);
 
   const lanes = (["A", "B", "U"] as Lane[]).filter((l) => m?.chains[l]?.length);
@@ -47,6 +50,13 @@ export default function FactMatrix({ matrix: m, selected, onSelect, status }: {
 
       {open && m && (
         <div className="matrix-body" id="matrix-body">
+          {keyClaims && (
+            <div className="seg seg--sm matrix-mode" role="group" aria-label="Rows">
+              <button aria-pressed={mode === "facts"} onClick={() => setMode("facts")}>Facts</button>
+              <button aria-pressed={mode === "keys"} onClick={() => setMode("keys")}>Key claims</button>
+            </div>
+          )}
+          {mode === "keys" && keyClaims ? <KeyTable k={keyClaims} lanes={lanes} selected={selected} onSelect={onSelect} /> : <>
           {!m.rows.length ? (
             <p className="note matrix-empty">No numbers, dates or names found in the original, so there is nothing to follow.</p>
           ) : (
@@ -106,8 +116,55 @@ export default function FactMatrix({ matrix: m, selected, onSelect, status }: {
             <span><i className="cell kept" />Kept</span><span><i className="cell changed" />Changed</span>
             <span><i className="cell dropped" />Dropped</span>
           </div>
+          </>}
         </div>
       )}
     </section>
+  );
+}
+
+/** Key claims of the original (Ko Ko's required claims) through every hop, shaded by closest-match similarity. */
+function KeyTable({ k, lanes, selected, onSelect }: {
+  k: KeyClaims; lanes: Lane[]; selected: string | null; onSelect: (rowId: string) => void;
+}) {
+  if (!k.rows.length) return <p className="note matrix-empty">No key claims were selected for this original.</p>;
+  const cols = lanes.flatMap((l) => k.cols.filter((c) => c.chain_label === l));
+  return (
+    <>
+      <table>
+        <thead>
+          <tr>
+            <th className="fact-col" scope="col"><span className="sr-only">Key claim</span></th>
+            {cols.map((c, i) => (
+              <th key={c.row_id} scope="col" className={`${i === 0 || cols[i - 1].chain_label !== c.chain_label ? "lane-start " : ""}${c.row_id === selected ? "sel" : ""}`}>
+                <button onClick={() => onSelect(c.row_id)} aria-label={`Open hop ${c.hop} of chain ${c.chain_label}`}>{c.chain_label}{c.hop}</button>
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {k.rows.map((r, ri) => (
+            <tr key={r.claim_id}>
+              <th scope="row" className="fact-col key-col"><span className="kind">Key {ri + 1}</span><span className="ft" title={r.text}>{r.text}</span></th>
+              {cols.map((c, i) => {
+                const v = c.cells ? c.cells[ri] : null;
+                const tip = `${c.chain_label}${c.hop}: ${v == null ? "no close match among its claims" : `closest claim ${Math.round(v * 100)}% similar`}`;
+                return (
+                  <td key={c.row_id} className={`${i === 0 || cols[i - 1].chain_label !== c.chain_label ? "lane-start " : ""}${c.row_id === selected ? "sel" : ""}`}>
+                    <button className={`cell sim${v == null ? " none" : ""}`} style={v == null ? undefined : { background: v7Colour(v) }}
+                      title={tip} aria-label={tip} onClick={() => onSelect(c.row_id)} />
+                  </td>
+                );
+              })}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <div className="matrix-key" aria-hidden>
+        <span>Closest-match similarity</span><span className="ramp-key" style={{ background: V7_RAMP_CSS }} /><span>High</span>
+        <span><i className="cell sim none" />No close match</span>
+        <span className="muted">Similarity, not a verdict that the claim survived</span>
+      </div>
+    </>
   );
 }

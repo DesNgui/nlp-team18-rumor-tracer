@@ -19,11 +19,47 @@ export interface BaselineSummary {
     ci95: [number, number] | null; macro_f1: number | null }[];
 }
 
+/* Ko Ko's fixed-split work (annotation review, frozen split, Qwen claims, ClaimDriftNet V7). */
+export type SplitName = "train" | "dev" | "test";
+export interface Correction {
+  row_id: string; field: string; old: number; new: number; reason: string;
+  reference_evidence: string; child_evidence: string;
+}
+export interface ClaimMatch { claim_id: string; text: string; similarity: number }
+export type Mismatch = "numbers" | "dates" | "negation" | "hedging";
+export interface Claim {
+  claim_id: string; text: string; evidence: { start: number; end: number; text: string } | null;
+  parent_matches: ClaimMatch[]; root_matches: ClaimMatch[];
+  parent_mismatch: Mismatch[]; root_mismatch: Mismatch[];
+}
+/** V7 seven-family average: warning ranks (0-1, higher = more suspicious) and its 20% review queue. */
+export interface V7Scores {
+  split: "dev" | "test"; ranks: Record<string, number>; max: number;
+  queue_position: number; queue_size: number; queue_slots: number; in_queue: boolean;
+}
+export interface KeyClaims {
+  rows: { claim_id: string; text: string; why: string[] }[];
+  cols: { row_id: string; hop: number; chain_label: Lane; cells: (number | null)[] | null }[];
+}
+export interface Results {
+  available: boolean;
+  versions?: { name: string; dev_f1: number | null; test_f1: number | null; kind: "baseline" | "claimdriftnet"; primary?: boolean }[];
+  v7_flags?: Record<string, { caught: number; false_alarms: number; missed: number; f1: number }>;
+  v7_without_hop4?: number;
+  workload?: { n: number; positives: number; V6: number[]; V7: number[] };
+  paired?: { label: string; group: string; model?: string; single_context?: "parent" | "root"; difference: number; ci95: [number, number]; messages: number }[];
+  v7_vs_v6?: { difference: number; ci95: [number, number] };
+  split?: Record<string, number>;
+  corrections?: { messages: number; flags: number };
+}
+
 export interface HopSummary {
   row_id: string;
   chain_id: string;
   chain_label: Lane;
   change: Change;
+  v7_max?: number | null;
+  corrected?: boolean;
   hop: number;
   author: string;
   model: string;
@@ -51,6 +87,7 @@ export interface Source {
   published_date: string;
   root_text: string;
   root_words: string;
+  split?: SplitName | null;
 }
 
 export interface ChainSummary {
@@ -99,6 +136,10 @@ export interface HopDetail extends HopSummary {
   facts_vs_parent: FactCompare;
   facts_vs_root: FactCompare;
   baselines: HopBaselines | null;
+  split?: SplitName | null;
+  corrections?: Correction[];
+  claims: Claim[] | null;
+  v7?: V7Scores | null;
 }
 
 export type FactKind = "number" | "time" | "name";
@@ -137,6 +178,7 @@ export interface Meta {
   scorers: { name: string; description: string; kind: string }[];
   baselines: BaselineSummary | null;
   live_models: BaselineModel[];
+  final?: { split: Record<SplitName, number>; corrections: { messages: number; flags: number }; claims: number; v7_messages: number };
 }
 
 export interface Agg {
@@ -183,6 +225,8 @@ export const api = {
   seed: (id: string) => get<SeedDetail>(`/api/seeds/${id}`),
   hop: (id: string) => get<HopDetail>(`/api/hops/${id}`),
   facts: (seedId: string) => get<FactMatrix>(`/api/seeds/${seedId}/facts`),
+  keyClaims: (seedId: string) => get<KeyClaims>(`/api/seeds/${seedId}/keyclaims`),
+  results: () => get<Results>("/api/results"),
   stats: () => get<Stats>("/api/stats"),
   score: (id: string, scorer: string) => get<ScoreResult>(`/api/hops/${id}/score?scorer=${scorer}`),
   analyze: async (root_text: string, hops: string[], labels: string[]): Promise<AnalyzeResult> => {

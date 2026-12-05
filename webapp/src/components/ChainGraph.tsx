@@ -5,7 +5,7 @@ import {
 } from "@xyflow/react";
 import "@xyflow/react/dist/style.css";
 import type { HopSummary, Lane, SeedDetail } from "../api";
-import { COLOUR_BY_LABEL, STATUS, STATUS_ORDER, hopColour, pct, type ColourBy } from "../colour";
+import { COLOUR_BY_LABEL, STATUS, STATUS_ORDER, V7_RAMP_CSS, hopColour, pct, type ColourBy } from "../colour";
 
 type HopData = { hop: HopSummary; colour: string; dim: boolean; selected: boolean };
 type RootData = { text: string; words: number; selected: boolean };
@@ -20,6 +20,7 @@ function HopNode({ data }: NodeProps<Node<HopData>>) {
       style={{ ["--c" as string]: data.colour }}>
       <Handle type="target" position={Position.Left} />
       <div className="h"><span className="hop-name"><i className="dot" aria-hidden />Hop {h.hop}</span><span className="who">{who}</span></div>
+      {h.corrected && <div className="corr-tag" title="A flag on this hop was corrected in the annotation review">Corrected</div>}
       <div className="k"><span>Wording kept</span><b>{pct(h.root_similarity)}</b></div>
       <div className="k"><span>Numbers kept</span><b>{pct(h.number_retention)}</b></div>
       <div className="k"><span>Words</span><b>{h.child_words}</b></div>
@@ -152,7 +153,12 @@ export default function ChainGraph({ detail, selected, onSelect, lead, footer, c
           <Background gap={24} color="rgba(29, 35, 41, .08)" />
           <Controls showInteractive={false} position="bottom-left" />
         </ReactFlow>
-        {colourBy === "change" ? (
+        {colourBy === "v7" ? (
+          <div className="legend" aria-hidden>
+            <span>Reviewed last</span><span className="ramp" style={{ background: V7_RAMP_CSS }} /><span>First</span>
+            <span className="legend-item"><i style={{ background: "#d6d5d0" }} />Train set, not scored</span>
+          </div>
+        ) : colourBy === "change" ? (
           <div className="legend" aria-hidden>
             {STATUS_ORDER.map((s) => <span key={s} className="legend-item"><i style={{ background: STATUS[s].colour }} />{STATUS[s].label}</span>)}
           </div>

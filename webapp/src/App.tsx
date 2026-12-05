@@ -1,18 +1,21 @@
 import { useEffect, useMemo, useState } from "react";
-import { api, type ChangeStatus, type FactMatrix as Matrix, type Meta, type SeedDetail, type SeedRow } from "./api";
+import { api, type ChangeStatus, type FactMatrix as Matrix, type KeyClaims, type Meta, type SeedDetail, type SeedRow } from "./api";
 import SeedList from "./components/SeedList";
 import ChainGraph from "./components/ChainGraph";
 import Inspector from "./components/Inspector";
 import StatsView from "./components/StatsView";
 import FactMatrix from "./components/FactMatrix";
 import TryView from "./components/TryView";
+import ResultsView from "./components/ResultsView";
+import Tour from "./components/Tour";
+import { SplitTag } from "./components/FinalSections";
 
-type View = "chains" | "drift" | "try";
+type View = "chains" | "drift" | "results" | "try";
 
-/** URL hash holds the view: #/chains/<seed_id>/<row_id?>, #/drift or #/try */
+/** URL hash holds the view: #/chains/<seed_id>/<row_id?>, #/drift, #/results or #/try */
 function readHash() {
   const [, v, seed, hop] = window.location.hash.split("/");
-  const view: View = v === "drift" ? "drift" : v === "try" ? "try" : "chains";
+  const view: View = v === "drift" || v === "results" || v === "try" ? v : "chains";
   return { view, seed: seed || null, hop: hop || null };
 }
 
@@ -22,8 +25,10 @@ export default function App() {
   const [seeds, setSeeds] = useState<SeedRow[]>([]);
   const [detail, setDetail] = useState<SeedDetail | null>(null);
   const [matrix, setMatrix] = useState<Matrix | null>(null);
+  const [keyClaims, setKeyClaims] = useState<KeyClaims | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [listOpen, setListOpen] = useState(false);
+  const [tour, setTour] = useState(false);
 
   useEffect(() => {
     const on = () => setRoute(readHash());
@@ -40,9 +45,10 @@ export default function App() {
   const seedId = route.seed ?? seeds[0]?.seed_id ?? null;
   useEffect(() => {
     if (!seedId) return;
-    setDetail(null); setMatrix(null);
+    setDetail(null); setMatrix(null); setKeyClaims(null);
     api.seed(seedId).then(setDetail).catch((e) => setError(String(e.message ?? e)));
     api.facts(seedId).then(setMatrix).catch(() => setMatrix(null));
+    api.keyClaims(seedId).then(setKeyClaims).catch(() => setKeyClaims(null));
   }, [seedId]);
 
   const go = (view: View, seed?: string | null, hop?: string | null) => {
@@ -67,7 +73,7 @@ export default function App() {
   }, [detail]);
 
   const s = detail?.source;
-  const views: [View, string][] = [["chains", "Chains"], ["drift", "Drift by hop"], ["try", "Try your own"]];
+  const views: [View, string][] = [["chains", "Chains"], ["drift", "Drift by hop"], ["results", "Results"], ["try", "Try your own"]];
   return (
     <div className="shell">
       <header className="topbar">
@@ -82,11 +88,17 @@ export default function App() {
               onClick={() => go(v, v === "chains" ? seedId : null)}>{label}</button>
           ))}
         </nav>
+        <button className="btn btn--secondary tour-btn" onClick={() => setTour(true)} disabled={tour}>
+          <svg viewBox="0 0 14 14" aria-hidden><path d="M3 1.8v10.4L12 7z" fill="currentColor" /></svg>
+          Example walkthrough
+        </button>
       </header>
 
       {error && <p className="error" role="alert">{error}</p>}
 
       {!error && route.view === "drift" && <main className="main" id="top"><StatsView meta={meta} /></main>}
+
+      {!error && route.view === "results" && <main className="main" id="top"><ResultsView /></main>}
 
       {!error && route.view === "try" && <TryView />}
 
@@ -96,7 +108,7 @@ export default function App() {
           {detail && s && (
             <ChainGraph key={s.seed_id} detail={detail} selected={route.hop}
               onSelect={(h) => go("chains", seedId, h)}
-              footer={<FactMatrix matrix={matrix} status={status} selected={route.hop} onSelect={(h) => go("chains", seedId, h)} />}
+              footer={<FactMatrix matrix={matrix} status={status} keyClaims={keyClaims} selected={route.hop} onSelect={(h) => go("chains", seedId, h)} />}
               lead={
                 <div className="passage-head">
                   <button className="btn btn--secondary" onClick={() => setListOpen(true)} aria-expanded={listOpen}
@@ -107,8 +119,10 @@ export default function App() {
                   <div className="passage-title">
                     <h1 title={s.title}>{s.title}</h1>
                     <span className="byline">
-                      {s.publisher}, <span className="num">{s.published_date}</span>{" · "}
-                      <a href={s.source_url} target="_blank" rel="noreferrer">Source</a>
+                      <SplitTag split={s.split} />{s.split && " "}
+                      {s.publisher}, <span className="num">{s.published_date}</span>
+                      {/* 11 source cells hold a title instead of a URL (a known data issue): link only real URLs */}
+                      {/^https?:\/\//.test(s.source_url) && <>{" · "}<a href={s.source_url} target="_blank" rel="noreferrer">Source</a></>}
                     </span>
                   </div>
                 </div>
@@ -126,6 +140,8 @@ export default function App() {
           onClose={() => setListOpen(false)}
           onPick={(id) => { setListOpen(false); go("chains", id); }} />
       )}
+
+      {tour && <Tour onClose={() => setTour(false)} />}
     </div>
   );
 }

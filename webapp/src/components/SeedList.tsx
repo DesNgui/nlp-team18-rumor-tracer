@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { SeedRow } from "../api";
 import { pct, ramp } from "../colour";
+import { SplitTag } from "./FinalSections";
 
 /** Left drawer: every source passage, with wording kept after the last hop of each chain. */
 export default function SeedList({ open, seeds, current, onPick, onClose }: {
@@ -12,13 +13,14 @@ export default function SeedList({ open, seeds, current, onPick, onClose }: {
 }) {
   const [q, setQ] = useState("");
   const [member, setMember] = useState("");
+  const [split, setSplit] = useState("");
   const members = useMemo(() => [...new Set(seeds.map((s) => s.assigned_to))].sort(), [seeds]);
   const search = useRef<HTMLInputElement | null>(null);
 
   useEffect(() => { if (open) search.current?.focus(); }, [open]);
 
   const shown = seeds.filter((s) =>
-    (!member || s.assigned_to === member) &&
+    (!member || s.assigned_to === member) && (!split || s.split === split) &&
     (!q || `${s.title} ${s.publisher} ${s.root_text}`.toLowerCase().includes(q.toLowerCase())));
 
   return (
@@ -44,12 +46,21 @@ export default function SeedList({ open, seeds, current, onPick, onClose }: {
               {members.map((m) => <option key={m} value={m}>{m}</option>)}
             </select>
           </div>
+          <div className="field">
+            <label htmlFor="seed-split">Set</label>
+            <select id="seed-split" value={split} onChange={(e) => setSplit(e.target.value)}>
+              <option value="">All sets</option>
+              <option value="train">Train</option>
+              <option value="dev">Dev</option>
+              <option value="test">Test</option>
+            </select>
+          </div>
         </div>
         <ul>
           {shown.map((s) => (
             <li key={s.seed_id}>
               <button aria-current={s.seed_id === current} onClick={() => onPick(s.seed_id)}>
-                <div className="t">{s.title}</div>
+                <div className="t">{s.split && <SplitTag split={s.split} />}{s.title}</div>
                 <div className="drift-pair" aria-label="Wording kept after the last hop">
                   {(["A", "B"] as const).map((k) => {
                     const c = s.chains[k];

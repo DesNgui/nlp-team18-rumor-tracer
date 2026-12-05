@@ -3,6 +3,7 @@ import { api, type BaselineModel, type ChangeKind, type HopDetail, type SeedDeta
 import { KIND_LABEL, STATUS, pct } from "../colour";
 import BaselineScores from "./BaselineScores";
 import FactTracker from "./FactTracker";
+import { ClaimsSection, CorrectionNote, SplitTag, V7Section } from "./FinalSections";
 
 type Ref = "parent" | "root";
 const KINDS: ChangeKind[] = ["contradiction", "addition", "omission"];
@@ -115,10 +116,10 @@ export default function Inspector({ rowId, detail, onClose, provided, baselineMo
   const title = submitted ? `Retelling ${hop.hop}` : `Chain ${hop.chain_label}, hop ${hop.hop}`;
 
   return shell(title,
-    <>{who && <>{who} · </>}<span className="num">{hop.child_words} words</span>
+    <>{!submitted && <><SplitTag split={hop.split} /> </>}{who && <>{who} · </>}<span className="num">{hop.child_words} words</span>
       {hop.words_vs_parent !== null && <span className="num">{` (${hop.words_vs_parent > 0 ? "+" : ""}${pct(hop.words_vs_parent)})`}</span>}</>,
     <>
-      <section>
+      <section id="sec-facts">
         <div className="seg" role="group" aria-label="Compare with">
           <button aria-pressed={ref === "parent"} onClick={() => setRef("parent")}>Vs previous</button>
           <button aria-pressed={ref === "root"} onClick={() => setRef("root")}>Vs original</button>
@@ -128,9 +129,24 @@ export default function Inspector({ rowId, detail, onClose, provided, baselineMo
       </section>
 
       {!submitted && (
-        <section>
+        <section id="sec-change">
           <h3>Change status</h3>
           <ChangeSection hop={hop} />
+          <CorrectionNote items={hop.corrections} />
+        </section>
+      )}
+
+      {!submitted && (
+        <section id="sec-claims">
+          <h3>Claims <span className="muted num">{hop.claims ? `${hop.claims.length} · ` : ""}{ref === "parent" ? "vs previous" : "vs original"}</span></h3>
+          <ClaimsSection claims={hop.claims} against={ref} />
+        </section>
+      )}
+
+      {!submitted && (
+        <section id="sec-v7">
+          <h3>ClaimDriftNet V7</h3>
+          <V7Section v7={hop.v7} split={hop.split} flags={hop.labels} />
         </section>
       )}
 

@@ -21,7 +21,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
 from rumor_tracer import paths
-from rumor_tracer.api import baselines_view, scorers
+from rumor_tracer.api import baselines_view, final_view, scorers
 from rumor_tracer.api.facts import chain_matrix, compare as fact_compare
 from rumor_tracer.api.textdiff import number_check, similarity, word_diff
 from rumor_tracer.sheet import FLAG_COLS, SHEET_DIR
@@ -134,6 +134,9 @@ def _summary(h: dict) -> dict:
         "new_numbers": h["root_numbers"]["new"],
         "labels": h["labels"], "parent_change": h["parent_change"], "root_change": h["root_change"],
         "status": h["status"], "change": change_status(h["labels"]),
+        # Ko Ko's fixed-split work: V7 review priority (dev/test only) and whether a flag was corrected
+        "v7_max": final_view.store.priority(h["row_id"]),
+        "corrected": h["row_id"] in final_view.store.corrections,
     }
 
 
@@ -141,8 +144,10 @@ def _source(seed_id: str) -> dict:
     s = store.sources.get(seed_id)
     if not s:
         raise HTTPException(404, f"unknown seed {seed_id}")
-    return {k: s.get(k, "") for k in ("seed_id", "assigned_to", "source_group", "source_url", "publisher",
-                                      "title", "published_date", "root_text", "root_words")}
+    out = {k: s.get(k, "") for k in ("seed_id", "assigned_to", "source_group", "source_url", "publisher",
+                                     "title", "published_date", "root_text", "root_words")}
+    out["split"] = final_view.store.split_of.get(seed_id)
+    return out
 
 
 def _avg(xs):
@@ -172,9 +177,18 @@ app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:5173", "http
                    allow_methods=["*"], allow_headers=["*"])
 
 
+@app.middleware("http")
+async def _load_final(request, call_next):
+    """Ko Ko's committed results are read once and reloaded when they change (cheap stat check per request)."""
+    if request.url.path.startswith("/api/"):
+        final_view.store.load()
+    return await call_next(request)
+
+
 @app.get("/api/meta")
 def meta():
     store.load()
+    fv = final_view.store
     models = sorted({(h["model"], h["model_version"]) for h in store.hops if h["author"] == "ai"})
     return {
         "report": store.report,
@@ -187,6 +201,11 @@ def meta():
         "baselines": runs.load().summary(),
         "live_models": [{"model": m, "name": baselines_view.display_name(m)}
                         for m in baselines_view.live_available()],
+        "final": {
+            "split": {s: sum(v == s for v in fv.split_of.values()) for s in final_view.SPLITS},
+            "corrections": {"messages": len(fv.corrections), "flags": sum(len(v) for v in fv.corrections.values())},
+            "claims": len(fv.claims), "v7_messages": len(fv.v7),
+        },
     }
 
 
@@ -275,8 +294,28 @@ def hop_detail(row_id: str):
         "facts_vs_parent": fact_compare(h["parent_text"], h["child_text"]),
         "facts_vs_root": fact_compare(h["root_text"], h["child_text"]),
         "baselines": runs.load().for_hop(h["chain_id"], h["hop"]),
-        "claims": None,  # filled once Esther's claim splits land in data/claims/
+        # split, corrections, Qwen claims with closest matches, and V7 warning ranks (claims is null without data)
+        **final_view.store.hop(h["row_id"], h["seed_id"]),
     }
+
+
+@app.get("/api/seeds/{seed_id}/keyclaims")
+def seed_key_claims(seed_id: str):
+    """Key claims of the original, followed through every hop by closest match (not a preserved verdict)."""
+    store.load()
+    _source(seed_id)
+    hops = [h for label, hs in sorted(store.chains_for(seed_id).items()) for h in hs]
+    return final_view.store.key_claims(seed_id, hops)
+
+
+@app.get("/api/results")
+def results():
+    """Ko Ko's fixed-split results: test F1 by version, review workload, both-vs-one reference, dataset facts."""
+    store.load()
+    test = {r for r, v in final_view.store.v7.items() if v["split"] == "test"}
+    labels = {h["row_id"]: any(h["labels"].get(k) == 1 for k in final_view.FLAGS4)
+              for h in store.hops if h["row_id"] in test}
+    return final_view.store.results(labels)
 
 
 @app.get("/api/stats")

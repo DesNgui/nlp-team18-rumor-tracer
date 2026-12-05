@@ -61,7 +61,8 @@ function ABChart({ title, data, k, pct }: { title: string; data: Row[]; k: strin
 /** Short, computed statements about the current data; nothing here is hand-written. */
 function findings(stats: Stats) {
   const row = (c: "A" | "B", hop: number) => stats.by_hop.find((r) => r.chain_label === c && r.hop === hop);
-  const off = (c: "A" | "B", hop: number) => { const r = row(c, hop); return r ? r.n - (r.change_counts?.faithful ?? 0) : 0; };
+  // differs from the original = at least one root flag = new or inherited (corrected hops match the original)
+  const off = (c: "A" | "B", hop: number) => { const k = row(c, hop)?.change_counts; return k ? k.new + k.inherited : 0; };
   const n = (c: "A" | "B", hop: number) => row(c, hop)?.n ?? 0;
   const out: { lead: string; text: string }[] = [];
 

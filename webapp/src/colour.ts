@@ -1,12 +1,22 @@
 import type { ChangeStatus, HopSummary } from "./api";
 
-export type ColourBy = "root_similarity" | "number_retention" | "change";
+export type ColourBy = "root_similarity" | "number_retention" | "change" | "v7";
 
 export const COLOUR_BY_LABEL: Record<ColourBy, string> = {
   root_similarity: "Wording kept from the original",
   number_retention: "Numbers kept from the original",
   change: "Change status (team flags)",
+  v7: "ClaimDriftNet V7 review priority",
 };
+
+/* One-hue sequential ramp (dataviz reference blue, steps 250-650) for V7's warning rank: light = low, dark = high. */
+const V7_STOPS = ["#84b9f3", "#519ced", "#257de0", "#1b64be", "#0f4a96"];
+export const V7_RAMP_CSS = `linear-gradient(90deg, ${V7_STOPS.join(", ")})`;
+export function v7Colour(v: number | null | undefined): string {
+  if (v == null) return "#d6d5d0";
+  const x = Math.max(0, Math.min(1, v)) * (V7_STOPS.length - 1);
+  return V7_STOPS[Math.round(x)];
+}
 
 /* Change status: what the team flags say happened at a hop (report, Section 3). */
 export const STATUS: Record<ChangeStatus, { label: string; colour: string; tip: string }> = {
@@ -48,6 +58,7 @@ export function ramp(v: number | null | undefined): string {
 /** The colour a hop node takes under the chosen measure. */
 export function hopColour(h: HopSummary, by: ColourBy): string {
   if (by === "change") return h.change?.overall ? STATUS[h.change.overall].colour : "#d6d5d0";
+  if (by === "v7") return v7Colour(h.v7_max);
   // Similarity scores rarely reach 1 even for faithful retellings; stretch 0..0.7 onto the ramp.
   if (by === "root_similarity") return ramp(Math.min(1, h.root_similarity / 0.7));
   return ramp(h.number_retention);

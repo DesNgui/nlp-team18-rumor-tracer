@@ -1,3 +1,4 @@
+# Original architecture sketch. Executed v1 settings are in claimdriftnet_v1.yaml.
 name: claimdriftnet
 encoder: MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli
 context: both

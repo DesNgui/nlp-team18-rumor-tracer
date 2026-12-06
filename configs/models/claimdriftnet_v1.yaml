@@ -1,0 +1,18 @@
+encoder: MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli
+encoder_revision: 6f5cf0a2b59cabb106aca4c287eed12e357e90eb
+variants:
+  - {name: claims_parent, context: parent, factual_features: false}
+  - {name: claims_root, context: root, factual_features: false}
+  - {name: claims_both, context: both, factual_features: false}
+  - {name: claimdriftnet, context: both, factual_features: true}
+seeds: [13, 42, 87]
+epochs: 4
+lr: 2.0e-5
+max_length: 512
+effective_batch_size: 16
+claim_chunk_size: 4
+bootstrap_passages: 2000
+pooling: maximum_claim_logit_per_flag
+labels: [parent_contradiction, parent_addition, root_contradiction, root_addition]
+checkpoint_selection: lowest_unweighted_dev_bce
+threshold_selection: dev_only_per_flag_f1

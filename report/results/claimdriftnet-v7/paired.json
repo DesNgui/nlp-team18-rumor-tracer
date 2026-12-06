@@ -1,0 +1,36 @@
+{
+  "stacked_vs_v6_rank": {
+    "messages": 150,
+    "passages": 15,
+    "flags": [
+      "parent_contradiction",
+      "parent_addition",
+      "root_contradiction",
+      "root_addition"
+    ],
+    "both_f1": 0.30403726708074535,
+    "single_f1": 0.383421631347461,
+    "difference": -0.07938436426671563,
+    "difference_ci95": [
+      -0.15204177530755203,
+      -0.000907817083860213
+    ]
+  },
+  "attention_vs_attention_separate": {
+    "messages": 120,
+    "passages": 15,
+    "flags": [
+      "parent_contradiction",
+      "parent_addition",
+      "root_contradiction",
+      "root_addition"
+    ],
+    "both_f1": 0.33794651036030343,
+    "single_f1": 0.3561030390417036,
+    "difference": -0.018156528681400164,
+    "difference_ci95": [
+      -0.07840241165694885,
+      0.05819265814524793
+    ]
+  }
+}

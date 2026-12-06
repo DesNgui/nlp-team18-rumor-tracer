@@ -1,4 +1,4 @@
-"""Stage 1: data-pack seeds -> data/seeds/seeds.csv (one row per seed, one family per seed)."""
+"""Rebuild the original seed CSV under archive/initial-data-scaffold/seeds/."""
 import pandas as pd
 
 from rumor_tracer import schema

@@ -1,0 +1,13 @@
+{
+  "thresholds_sha256": "9e48f6c218c1454895c5243c236484793ae6e85586bdefe6df5f02f2319a575d",
+  "checkpoint_sha256": {
+    "heads.safetensors": "83bb56cf649739209bb9d8ba9fe947832182dd2956c83bbea71ac2153db6da62",
+    "model.safetensors": "9f5c451dd272915e625a1a67b40fb9a8ad1150c28c12cf959745377fdd34a128"
+  },
+  "variant": {
+    "name": "claimdriftnet",
+    "context": "both",
+    "factual_features": true
+  },
+  "seed": 13
+}

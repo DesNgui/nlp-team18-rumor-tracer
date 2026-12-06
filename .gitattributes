@@ -1,0 +1,16 @@
+# Experiment locks fingerprint the original file bytes on disk.
+data/sheet/** -text
+data/raw/sheet/** -text
+data/splits/** -text
+data/claims/** -text
+prompts/*.txt -text
+configs/**/*.yaml -text
+src/rumor_tracer/models/*.py -text
+src/rumor_tracer/align/claims.py -text
+src/rumor_tracer/extract/claims.py -text
+src/rumor_tracer/eval/*.py -text
+src/rt_baselines/alignscore.py -text
+src/rt_baselines/schema.py -text
+src/rt_baselines/text.py -text
+src/rt_baselines/nli.py -text
+report/results/**/*.json -text

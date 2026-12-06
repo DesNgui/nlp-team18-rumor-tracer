@@ -1,0 +1,222 @@
+{
+  "dev": {
+    "max_10%": {
+      "V6": {
+        "slots": 10,
+        "caught": 6,
+        "false_alarms": 4,
+        "missed": 34
+      },
+      "V7": {
+        "slots": 10,
+        "caught": 7,
+        "false_alarms": 3,
+        "missed": 33
+      },
+      "v7_minus_v6_caught_ci95": [
+        -2.0,
+        3.0
+      ]
+    },
+    "max_20%": {
+      "V6": {
+        "slots": 20,
+        "caught": 13,
+        "false_alarms": 7,
+        "missed": 27
+      },
+      "V7": {
+        "slots": 20,
+        "caught": 13,
+        "false_alarms": 7,
+        "missed": 27
+      },
+      "v7_minus_v6_caught_ci95": [
+        -2.0,
+        4.0
+      ]
+    },
+    "max_30%": {
+      "V6": {
+        "slots": 30,
+        "caught": 18,
+        "false_alarms": 12,
+        "missed": 22
+      },
+      "V7": {
+        "slots": 30,
+        "caught": 19,
+        "false_alarms": 11,
+        "missed": 21
+      },
+      "v7_minus_v6_caught_ci95": [
+        -2.0,
+        3.0
+      ]
+    },
+    "mean_top_two_10%": {
+      "V6": {
+        "slots": 10,
+        "caught": 8,
+        "false_alarms": 2,
+        "missed": 32
+      },
+      "V7": {
+        "slots": 10,
+        "caught": 8,
+        "false_alarms": 2,
+        "missed": 32
+      },
+      "v7_minus_v6_caught_ci95": [
+        -3.0,
+        2.0
+      ]
+    },
+    "mean_top_two_20%": {
+      "V6": {
+        "slots": 20,
+        "caught": 13,
+        "false_alarms": 7,
+        "missed": 27
+      },
+      "V7": {
+        "slots": 20,
+        "caught": 14,
+        "false_alarms": 6,
+        "missed": 26
+      },
+      "v7_minus_v6_caught_ci95": [
+        -3.0,
+        2.0
+      ]
+    },
+    "mean_top_two_30%": {
+      "V6": {
+        "slots": 30,
+        "caught": 17,
+        "false_alarms": 13,
+        "missed": 23
+      },
+      "V7": {
+        "slots": 30,
+        "caught": 17,
+        "false_alarms": 13,
+        "missed": 23
+      },
+      "v7_minus_v6_caught_ci95": [
+        -2.0,
+        2.0
+      ]
+    }
+  },
+  "test": {
+    "max_10%": {
+      "V6": {
+        "slots": 15,
+        "caught": 10,
+        "false_alarms": 5,
+        "missed": 54
+      },
+      "V7": {
+        "slots": 15,
+        "caught": 10,
+        "false_alarms": 5,
+        "missed": 54
+      },
+      "v7_minus_v6_caught_ci95": [
+        -2.0,
+        4.0
+      ]
+    },
+    "max_20%": {
+      "V6": {
+        "slots": 30,
+        "caught": 20,
+        "false_alarms": 10,
+        "missed": 44
+      },
+      "V7": {
+        "slots": 30,
+        "caught": 24,
+        "false_alarms": 6,
+        "missed": 40
+      },
+      "v7_minus_v6_caught_ci95": [
+        0.0,
+        6.0
+      ]
+    },
+    "max_30%": {
+      "V6": {
+        "slots": 45,
+        "caught": 30,
+        "false_alarms": 15,
+        "missed": 34
+      },
+      "V7": {
+        "slots": 45,
+        "caught": 33,
+        "false_alarms": 12,
+        "missed": 31
+      },
+      "v7_minus_v6_caught_ci95": [
+        -1.0,
+        6.0
+      ]
+    },
+    "mean_top_two_10%": {
+      "V6": {
+        "slots": 15,
+        "caught": 10,
+        "false_alarms": 5,
+        "missed": 54
+      },
+      "V7": {
+        "slots": 15,
+        "caught": 10,
+        "false_alarms": 5,
+        "missed": 54
+      },
+      "v7_minus_v6_caught_ci95": [
+        -1.0,
+        4.0
+      ]
+    },
+    "mean_top_two_20%": {
+      "V6": {
+        "slots": 30,
+        "caught": 22,
+        "false_alarms": 8,
+        "missed": 42
+      },
+      "V7": {
+        "slots": 30,
+        "caught": 22,
+        "false_alarms": 8,
+        "missed": 42
+      },
+      "v7_minus_v6_caught_ci95": [
+        -1.0,
+        5.0
+      ]
+    },
+    "mean_top_two_30%": {
+      "V6": {
+        "slots": 45,
+        "caught": 31,
+        "false_alarms": 14,
+        "missed": 33
+      },
+      "V7": {
+        "slots": 45,
+        "caught": 32,
+        "false_alarms": 13,
+        "missed": 32
+      },
+      "v7_minus_v6_caught_ci95": [
+        -2.0,
+        4.0
+      ]
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "messages": 150,
+  "passages": 15,
+  "flags": [
+    "parent_contradiction",
+    "parent_addition",
+    "root_contradiction",
+    "root_addition"
+  ],
+  "both_f1": 0.383421631347461,
+  "single_f1": 0.3823096185005156,
+  "difference": 0.0011120128469453983,
+  "difference_ci95": [
+    -0.10703473258800383,
+    0.10851127374135655
+  ]
+}

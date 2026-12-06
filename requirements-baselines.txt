@@ -1,0 +1,6 @@
+# Installed in a venv with --system-site-packages to reuse this machine's CUDA torch.
+# Other project dependencies remain in pyproject.toml.
+transformers==4.57.6
+sentence-transformers==5.2.0
+accelerate==1.16.0
+sentencepiece==0.2.3

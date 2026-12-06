@@ -1,0 +1,53 @@
+{
+  "macro_f1": 0.2663019250253293,
+  "flags": {
+    "parent_contradiction": {
+      "caught": 7,
+      "false_alarms": 23,
+      "missed": 13,
+      "f1": 0.28
+    },
+    "parent_addition": {
+      "caught": 4,
+      "false_alarms": 3,
+      "missed": 10,
+      "f1": 0.38095238095238093
+    },
+    "root_contradiction": {
+      "caught": 19,
+      "false_alarms": 33,
+      "missed": 23,
+      "f1": 0.40425531914893614
+    },
+    "root_addition": {
+      "caught": 0,
+      "false_alarms": 0,
+      "missed": 30,
+      "f1": 0.0
+    }
+  },
+  "root_only": {
+    "contradiction": {
+      "caught": 9,
+      "actual": 25,
+      "false_alarms": 22
+    },
+    "addition": {
+      "caught": 0,
+      "actual": 17,
+      "false_alarms": 0
+    }
+  },
+  "root_only_caught": 9,
+  "dev_matches": 96,
+  "test_matches": 150,
+  "thresholds": [
+    0.023866666666666665,
+    0.3483666666666667,
+    null,
+    0.04081363537629623,
+    0.9637711922420001,
+    null
+  ],
+  "source_commit": "b03a5db3f1c0473d4852ed3c8657e020831c26e8"
+}

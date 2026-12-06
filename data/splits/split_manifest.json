@@ -1,0 +1,58 @@
+{
+  "dataset": "data/sheet",
+  "random_seed": 18,
+  "grouped_by": "seed_id: root + both chains + all five hops",
+  "balanced_by": "source_group",
+  "counts": {
+    "train": {
+      "passages": 25,
+      "chains": 50,
+      "messages": 250,
+      "distinct_parent_root_messages": 200
+    },
+    "dev": {
+      "passages": 10,
+      "chains": 20,
+      "messages": 100,
+      "distinct_parent_root_messages": 80
+    },
+    "test": {
+      "passages": 15,
+      "chains": 30,
+      "messages": 150,
+      "distinct_parent_root_messages": 120
+    }
+  },
+  "source_group_counts": {
+    "Australian Government media releases": {
+      "train": 5,
+      "dev": 2,
+      "test": 3
+    },
+    "European Commission Press Corner": {
+      "train": 5,
+      "dev": 2,
+      "test": 3
+    },
+    "GOV.UK": {
+      "train": 5,
+      "dev": 2,
+      "test": 3
+    },
+    "Singapore Government (gov.sg, MOH, MOM)": {
+      "train": 5,
+      "dev": 2,
+      "test": 3
+    },
+    "US federal agencies (NASA, NIH, CDC, NOAA)": {
+      "train": 5,
+      "dev": 2,
+      "test": 3
+    }
+  },
+  "source_sha256": "2032de5eb7408ab79aa766f5568bfe93242c523a37df414671803e248f85fc6a",
+  "hops_sha256": "bde2fca5e41955776acf9ee4f1b254a8afd5a4a19263e44a1d9c6573388083d9",
+  "annotation_scope": "Only seven messages have targeted corrections; original review statuses retained.",
+  "test_status": "Reserved for future model choices. This existing dataset was inspected and previously scored; it is not newly collected unseen data.",
+  "training_status": "Split created only; no models trained on this split."
+}

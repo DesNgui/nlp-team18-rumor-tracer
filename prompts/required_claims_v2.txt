@@ -1,0 +1,9 @@
+Task: retell the original's main factual findings, preserving important quantities, directions, conditions and uncertainty.
+Select the main factual claims using ONLY their IDs, from the original alone. Never inspect or imagine a retelling.
+Include the central outcome/action and its timing/scope, contrasting findings, eligibility/exception conditions, and uncertainty, including possible future benefits.
+Exclude decorative details, attribution and optional historical colour. Shortening alone is not a failure.
+Fixed task rules will also retain the first finding/context, all quantified findings and their scope, and conditional/uncertain findings. Your selection supplements those rules for important nonnumeric findings. Do not automatically select every claim.
+Return only JSON: {"required_claim_ids":["c1", "c2"]}.
+
+ORIGINAL CLAIMS:
+{claims}

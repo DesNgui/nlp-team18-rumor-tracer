@@ -1,0 +1,79 @@
+{
+  "passed": true,
+  "checked_on": "2026-12-04",
+  "review_method": "Assistant compared all 55 source messages and extracted clauses; not independent human annotation",
+  "training_seed_ids": [
+    "seed_001",
+    "seed_011",
+    "seed_021",
+    "seed_033",
+    "seed_041"
+  ],
+  "messages_checked": 55,
+  "claims_checked": 274,
+  "required_roots_checked": 5,
+  "prompt_sha256": "7b2d1ce5dab03540878fcbd19950a4f7d2536d81e44f9b55bc6eb3b63ba0c3dd",
+  "extractor_sha256": "fe34e60c4c4898fe25c89c7c8c481f154d9340d4bef82f4ea5ef9c068f670093",
+  "required_policy_sha256": "442801d2a22741cf7ec6abfcf8b81cbe7f5ceefff91983aa289a25490f768d11",
+  "checked_cache_sha256": "34190f5e3c290add9bfa8e09e99469bbe6ab5e795129c50d2d689f1a5cc4ab64",
+  "checked_required_sha256": "225fd4e1779b6b67660ce32bc19be3389362855c7f1ef9974b13ff7cb73dddbf",
+  "checks": {
+    "invented_facts_in_checked_outputs": 0,
+    "changed_critical_quantities_conditions_or_uncertainty_in_checked_outputs": 0,
+    "missing_required_original_facts_in_checked_outputs": 0
+  },
+  "corrections_to_pipeline": [
+    {
+      "issue": "Earlier extraction invented a resident category for total employment",
+      "change": "Source-quote grounding; invented subjects rejected; earlier attempts archived"
+    },
+    {
+      "issue": "Independent splitting detached a possible fine from its condition",
+      "change": "Group source clauses sharing a condition or modal before alignment"
+    },
+    {
+      "issue": "Pasted retelling instruction was extracted as a claim in B_033_h3",
+      "change": "Reject instruction wrapper and retry extracting factual text; original message unchanged"
+    },
+    {
+      "issue": "Qwen required selection omitted rail ownership date and possible medical benefit",
+      "change": "Fixed primary/quantitative/condition/uncertainty rules supplement selector"
+    }
+  ],
+  "limits": [
+    "Some qualified claims remain whole sentences to preserve scope. Not every claim is a standalone sentence.",
+    "Minor extraction incompleteness remains: A_021_h2 omits the noncentral benefiting-millions clause; central ownership, route and staff changes remain.",
+    "Required selection is an explicit task policy, not independently labelled coverage truth. It can retain broad background facts.",
+    "This training-only pilot does not certify all subsequent outputs. Message labels/status fields have not been changed."
+  ],
+  "post_freeze_format_fix": {
+    "trigger": "A_037_h2, training only",
+    "change": "Tolerate damaged quotation/dash punctuation and return original source span; no inferred digits or currency",
+    "all_55_pilot_claims_identical": true,
+    "no_prompt_or_model_change": true
+  },
+  "source_only_error_detail_fix": {
+    "trigger": "seed_038 original, training only",
+    "change": "Retry validation error identifies the non-source quote and tells Qwen to keep original typos/web-link markers",
+    "all_55_pilot_claims_identical": true,
+    "no_model_or_main_prompt_change": true
+  },
+  "linewrap_format_fix": {
+    "trigger": "B_032_h4, development text; source formatting only, no drift labels used",
+    "change": "Tolerate whitespace around source quote punctuation and preserve conditions across hard-wrapped lines",
+    "all_55_pilot_claims_identical": true,
+    "no_model_or_prompt_change": true
+  },
+  "punctuation_spacing_fix": {
+    "trigger": "B_004_h1, reserved source text only; no labels or detector scores inspected",
+    "change": "Ignore whitespace adjacent to literal punctuation, preserving original source words, values and punctuation",
+    "all_55_pilot_claims_identical": true,
+    "no_model_or_prompt_change": true
+  },
+  "terminal_quote_format_fix": {
+    "trigger": "A_043_h1, reserved source text only; no labels or detector scores inspected",
+    "change": "Permit moving terminal punctuation across a closing quote and return the exact original source span",
+    "all_55_pilot_claims_identical": true,
+    "no_model_or_prompt_change": true
+  }
+}

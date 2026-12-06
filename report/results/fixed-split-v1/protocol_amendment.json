@@ -1,0 +1,8 @@
+{
+  "before_test": true,
+  "reason": "Input-length audit found both-reference truncation. No performance-based test selection.",
+  "old_max_length": 384,
+  "new_max_length": 512,
+  "single_reference_reuse": "Actual token sequences unchanged: all parent/root inputs fit below 384; dynamic padding unchanged.",
+  "both_reference_training": "Restart from initial pretrained model, microbatch 1 and accumulation 16; effective batch remains 16."
+}

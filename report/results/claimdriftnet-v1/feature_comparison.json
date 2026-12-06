@@ -1,0 +1,18 @@
+{
+  "messages": 150,
+  "passages": 15,
+  "flags": [
+    "parent_contradiction",
+    "parent_addition",
+    "root_contradiction",
+    "root_addition"
+  ],
+  "difference": -0.027119046757348386,
+  "difference_ci95": [
+    -0.08832226244841909,
+    0.03502826236351426
+  ],
+  "with_features_f1": 0.26680297951159154,
+  "without_features_f1": 0.29392202626893993,
+  "interpretation": "Same both-reference inputs, four flags and 150 test messages; only explicit factual checks differ."
+}

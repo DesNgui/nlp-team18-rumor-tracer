@@ -1,0 +1,20 @@
+# One protocol for whole-message labels. Historical sentence baselines stay separate.
+models: [tfidf_message_lr, sbert_message_lr, sbert_cosine, nli_zeroshot, alignscore, deberta_ft]
+contexts: [parent, root, both]
+training_seeds: [13, 42, 87]
+labels: [parent_contradiction, parent_addition, parent_omission, root_contradiction, root_addition, root_omission]
+checkpoint: MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli
+encoder: sentence-transformers/all-MiniLM-L6-v2
+alignscore_size: base
+epochs: 4
+learning_rate: 2.0e-5
+max_length: 512
+batch_size: 2
+gradient_accumulation: 8
+both_batch_size: 1
+both_gradient_accumulation: 16
+gradient_checkpointing: true
+threshold_selection: dev_only_maximum_positive_class_f1_per_flag
+checkpoint_selection: lowest_dev_bce
+bootstrap_passages: 2000
+# Base checkpoints fit this machine; large variants are not silently substituted.

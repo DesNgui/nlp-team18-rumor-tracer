@@ -1,0 +1,79 @@
+{
+  "macro_f1": 0.38023330655614096,
+  "flags": {
+    "parent_contradiction": {
+      "caught": 16,
+      "false_alarms": 65,
+      "missed": 4,
+      "f1": 0.31683168316831684
+    },
+    "parent_addition": {
+      "caught": 7,
+      "false_alarms": 4,
+      "missed": 7,
+      "f1": 0.56
+    },
+    "root_contradiction": {
+      "caught": 22,
+      "false_alarms": 34,
+      "missed": 20,
+      "f1": 0.4489795918367347
+    },
+    "root_addition": {
+      "caught": 4,
+      "false_alarms": 7,
+      "missed": 26,
+      "f1": 0.1951219512195122
+    }
+  },
+  "root_only": {
+    "contradiction": {
+      "caught": 5,
+      "actual": 25,
+      "false_alarms": 10
+    },
+    "addition": {
+      "caught": 2,
+      "actual": 17,
+      "false_alarms": 7
+    }
+  },
+  "root_only_caught": 7,
+  "without_hop4": 0.33689273689273685,
+  "comparisons": {
+    "qwen_claims": {
+      "messages": 150,
+      "passages": 15,
+      "flags": [
+        "parent_contradiction",
+        "parent_addition",
+        "root_contradiction",
+        "root_addition"
+      ],
+      "both_f1": 0.38023330655614096,
+      "single_f1": 0.35140924787287736,
+      "difference": 0.028824058683263598,
+      "difference_ci95": [
+        -0.08240954623788861,
+        0.14753683375619814
+      ]
+    },
+    "deberta_parent_seed13": {
+      "messages": 150,
+      "passages": 15,
+      "flags": [
+        "parent_contradiction",
+        "parent_addition",
+        "root_contradiction",
+        "root_addition"
+      ],
+      "both_f1": 0.38023330655614096,
+      "single_f1": 0.3823096185005156,
+      "difference": -0.0020763119443746314,
+      "difference_ci95": [
+        -0.08914400388360033,
+        0.11552217417187102
+      ]
+    }
+  }
+}

@@ -1,0 +1,70 @@
+[
+  {
+    "messages": 120,
+    "passages": 15,
+    "flags": [
+      "parent_contradiction",
+      "parent_addition"
+    ],
+    "both_f1": 0.15951675812852154,
+    "single_f1": 0.1554910171972085,
+    "difference": 0.004025740931313027,
+    "difference_ci95": [
+      -0.04301485426588646,
+      0.04285165010106933
+    ],
+    "both_variant": "claims_both",
+    "single_variant": "claims_parent"
+  },
+  {
+    "messages": 120,
+    "passages": 15,
+    "flags": [
+      "root_contradiction",
+      "root_addition"
+    ],
+    "both_f1": 0.43483716719010834,
+    "single_f1": 0.3964187808012833,
+    "difference": 0.038418386388825054,
+    "difference_ci95": [
+      -0.02146708096523144,
+      0.10853337455390319
+    ],
+    "both_variant": "claims_both",
+    "single_variant": "claims_root"
+  },
+  {
+    "messages": 120,
+    "passages": 15,
+    "flags": [
+      "parent_contradiction",
+      "parent_addition"
+    ],
+    "both_f1": 0.15572626913035717,
+    "single_f1": 0.1554910171972085,
+    "difference": 0.00023525193314866133,
+    "difference_ci95": [
+      -0.08380442908475956,
+      0.07910848649041613
+    ],
+    "both_variant": "claimdriftnet",
+    "single_variant": "claims_parent"
+  },
+  {
+    "messages": 120,
+    "passages": 15,
+    "flags": [
+      "root_contradiction",
+      "root_addition"
+    ],
+    "both_f1": 0.40407261288103785,
+    "single_f1": 0.3964187808012833,
+    "difference": 0.007653832079754563,
+    "difference_ci95": [
+      -0.07555170275958939,
+      0.08890282348573939
+    ],
+    "both_variant": "claimdriftnet",
+    "single_variant": "claims_root"
+  }
+]

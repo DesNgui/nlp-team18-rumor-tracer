@@ -1,0 +1,52 @@
+seed_id,split,source_group,assigned_to,title
+seed_001,train,"Singapore Government (gov.sg, MOH, MOM)",Shani,Labour Market Report - Second Quarter 2026
+seed_002,train,"Singapore Government (gov.sg, MOH, MOM)",Shani,Nationwide Voluntary Safety Time-Out Among Enhanced Workplace Safety Measures
+seed_003,train,"Singapore Government (gov.sg, MOH, MOM)",Shani,Record-low workplace fatality and major injury rates in 2025 place Singapore’s workplaces among the safest globally
+seed_004,test,"Singapore Government (gov.sg, MOH, MOM)",Shani,"More Than 7,600 In-House Security Officers Covered by Security Progressive Wage Model Recommendations for Sustained Wage Increases"
+seed_005,train,"Singapore Government (gov.sg, MOH, MOM)",Shani,Government Accepts the National Wages Council Guidelines for 2026/2027
+seed_006,dev,"Singapore Government (gov.sg, MOH, MOM)",Shani,Implementation Date of Platform Worker Protections and Enhancements to Platform Workers CPF Transition Support
+seed_007,dev,"Singapore Government (gov.sg, MOH, MOM)",Shani,Joint MOM-MOE Statement on Merger of WSG and SSG
+seed_008,train,"Singapore Government (gov.sg, MOH, MOM)",Shani,"ONE-TIME 1,500 HEALTHIER SG HEALTHPOINTS BENEFIT TO ENCOURAGE REGULAR HEALTH PLAN CHECK-INS"
+seed_009,test,"Singapore Government (gov.sg, MOH, MOM)",Shani,ENHANCING QUALITY AND COORDINATION OF CARE
+seed_010,test,"Singapore Government (gov.sg, MOH, MOM)",Shani,"NATIONAL HEALTH SURVEYS SHOW SINGAPOREANS ARE EMBRACING HEALTHIER LIFESTYLES, WITH A NEED TO IMPROVE OUR DIET QUALITY"
+seed_011,train,European Commission Press Corner,Esther,Commission preliminarily finds Temu in breach of the Digital Services Act for failure to tackle the sale of illegal products
+seed_012,train,European Commission Press Corner,Esther,Commission greenlights Lithuania's seventh and final payment request for €993 million under NextGenerationEU
+seed_013,test,European Commission Press Corner,Esther,Commission approves €9.5 billion Dutch State aid to support offshore wind energy
+seed_014,dev,European Commission Press Corner,Esther,Commission restricts lead gunshot to protect people and the environment
+seed_015,test,European Commission Press Corner,Esther,Commission disburses €4.36 billion to Ukraine under the €90 billion Ukraine Support Loan
+seed_016,train,European Commission Press Corner,Esther,EU announces an additional €22.5 million to reinforce humanitarian assistance in Yemen
+seed_017,train,European Commission Press Corner,Esther,Commission invests €3.4 billion in net-zero technology projects
+seed_018,test,European Commission Press Corner,Esther,EU invests over €390 million in 135 new climate and environment projects
+seed_019,train,European Commission Press Corner,Esther,Commission fines Kingspan €40 million for providing incorrect and misleading information during merger investigation
+seed_020,dev,European Commission Press Corner,Esther,EU support to research and innovation increases with additional €500 million for research programme Horizon Europe*
+seed_021,train,GOV.UK,Zhi Kai,Britain's biggest train operator’s services enter public ownership this weekend
+seed_022,dev,GOV.UK,Zhi Kai,Survey reveals 1 in 3 parents believe children always need antibiotics for ear infections
+seed_023,test,GOV.UK,Zhi Kai,240 crypto millionaires revealed in new government data
+seed_024,train,GOV.UK,Zhi Kai,Manchester to host world leaders at the 2027 G20 Summit
+seed_025,train,GOV.UK,Zhi Kai,Getting winter ready: Northwich defences put to the test
+seed_026,test,GOV.UK,Zhi Kai,Warning as investors lose hundreds of thousands of pounds to “Ponzi-style” crypto scheme
+seed_027,dev,GOV.UK,Zhi Kai,First regional solar breakdown as installations hit record highs
+seed_028,train,GOV.UK,Zhi Kai,Over 900 young people visit Bristol's first Youth Guarantee Jobs Fair
+seed_029,test,GOV.UK,Zhi Kai,Cheers! Football fans to raise a glass for the World Cup
+seed_030,train,GOV.UK,Zhi Kai,MSK patients to get faster care and help returning to work
+seed_031,test,"US federal agencies (NASA, NIH, CDC, NOAA)",Ko Ko,NASA-funded Study Details One of Oldest Mars Metereorits Ever Found
+seed_032,dev,"US federal agencies (NASA, NIH, CDC, NOAA)",Ko Ko,NASA-Funded Research Finds Complex Life Defying Record Heat
+seed_033,train,"US federal agencies (NASA, NIH, CDC, NOAA)",Ko Ko,Large NIH-supported study identifies key underlying pathways in endometriosis
+seed_034,dev,"US federal agencies (NASA, NIH, CDC, NOAA)",Ko Ko,CDC Data Show Encouraging Progress in Youth Health
+seed_035,test,"US federal agencies (NASA, NIH, CDC, NOAA)",Ko Ko,NOAA and partners find smaller-than-anticipated hypoxic zone in Gulf of America
+seed_036,test,"US federal agencies (NASA, NIH, CDC, NOAA)",Ko Ko,"Sugars, ‘Gum,’ Stardust Found in NASA’s Asteroid Bennu Samples"
+seed_037,train,"US federal agencies (NASA, NIH, CDC, NOAA)",Ko Ko,Measles Symptoms and Complications
+seed_038,train,"US federal agencies (NASA, NIH, CDC, NOAA)",Ko Ko,Ocean acidification
+seed_039,train,"US federal agencies (NASA, NIH, CDC, NOAA)",Ko Ko,"Our Solar System
+Saturn Facts"
+seed_040,train,"US federal agencies (NASA, NIH, CDC, NOAA)",Ko Ko,Mars Facts
+seed_041,train,Australian Government media releases,Desmond,Unemployment rate rises to 4.9%
+seed_042,test,Australian Government media releases,Desmond,Highest quarterly wage growth since December quarter 2023
+seed_043,test,Australian Government media releases,Desmond,AI has low impact on job vacancies in August
+seed_044,train,Australian Government media releases,Desmond,Public sector employment and earnings growth moderates in 2025-26
+seed_045,train,Australian Government media releases,Desmond,Major milestone in support of Australian Defence industry and jobs
+seed_046,train,Australian Government media releases,Desmond,Bureau of Meteorology releases Annual Climate Statement 2025
+seed_047,train,Australian Government media releases,Desmond,Communities receive $200m to get disaster ready
+seed_048,test,Australian Government media releases,Desmond,Ocean drones set to brave the Southern Ocean for science
+seed_049,dev,Australian Government media releases,Desmond,Australia invests $53 million to help unlock the critical minerals of the future
+seed_050,dev,Australian Government media releases,Desmond,Major investment to enhance national research infrastructure

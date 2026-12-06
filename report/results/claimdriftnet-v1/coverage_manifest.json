@@ -1,0 +1,9 @@
+{
+  "dataset_sha256": "bde2fca5e41955776acf9ee4f1b254a8afd5a4a19263e44a1d9c6573388083d9",
+  "required_claims_sha256": "d1d6409bc7e5be09bb7e0e340dbd91766bd318f6b2f4a5a97bba8d3187e26038",
+  "verifier": "frozen DeBERTa NLI",
+  "verifier_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+  "original_identity_preservation_fraction": 0.9240506329113924,
+  "decision": "argmax entailment/neutral/contradiction; no threshold tuning without coverage gold",
+  "limit": "Not-supported is not proof of omission. No coverage/omission accuracy claimed without task-specific gold labels."
+}

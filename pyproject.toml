@@ -17,15 +17,22 @@ dependencies = [
   "sentence-transformers>=3.0",
   "scipy>=1.11",
   "tqdm>=4.66",
+  "openpyxl>=3.1",        # eval writes the score workbook
+  "sentencepiece",        # DeBERTa-v3 tokenizer (NLI baseline)
+  "protobuf",
 ]
 
 [project.optional-dependencies]
 gen = ["accelerate>=0.33", "bitsandbytes>=0.43"]   # local 4-bit Qwen; skip if using an API
 demo = ["gradio>=4.40", "networkx>=3.2"]
-dev = ["pytest>=8.0"]
+web = ["fastapi>=0.115", "uvicorn[standard]>=0.30", "openpyxl>=3.1"]
+dev = ["pytest>=8.0", "httpx>=0.27"]
 
 [project.scripts]
 rumor_tracer = "rumor_tracer.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+rt_baselines = ["data/*.jsonl"]   # GOV.UK passages for synthetic training (never the sheet's passages)
